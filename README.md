@@ -20,6 +20,8 @@ please don't ask the Gordon's Reloading Tool team for help with it.
 
 ![GRTMultiPlatform on macOS: a ladder with imported chronograph sessions](docs/screenshots/macos.png)
 
+![The Report Designer: built-in reports (GMP standard, CIP Cartridge Legend, CIP Chamber Legend) as blue buttons, your own reports as orange buttons](docs/screenshots/report-designer.png)
+
 ## Download
 
 Get the zip for your system from the [latest release](../../releases/latest):
