@@ -131,11 +131,12 @@ public sealed class HelpMenuTests : IDisposable
         {
             var help = w.FindControl<Menu>("MainMenu")!.Items.OfType<MenuItem>().Last();
             var items = help.Items.OfType<MenuItem>().ToList();
-            Assert.Equal(new[] { "Cmd_Documentation", "Cmd_DocumentationPdf", "Cmd_DokuSyntax", "Cmd_Translate", "Cmd_KeyboardShortcuts", "Cmd_Discord", "Cmd_CharlieTribute", "Cmd_GordonMemorial", "Cmd_CheckUpdate", "Cmd_About" }
+            Assert.Equal(new[] { "Cmd_Documentation", "Cmd_DocumentationPdf", "Cmd_Legend", "Cmd_DokuSyntax", "Cmd_Translate", "Cmd_KeyboardShortcuts", "Cmd_Discord", "Cmd_CharlieTribute", "Cmd_GordonMemorial", "Cmd_CheckUpdate", "Cmd_About" }
                 .Select(Strings.Get), items.Select(i => (string?)i.Header));
             Assert.Same(vm.OpenManualCommand, items[1].Command);
             Assert.Equal(new KeyGesture(Key.F1, KeyModifiers.Shift), items[1].InputGesture);
-            Assert.Same(vm.OpenTranslateCommand, items[3].Command);
+            Assert.Same(vm.OpenTranslateCommand, items[4].Command);
+            items.RemoveAt(2);   // Symbols and abbreviations, a help page (SmokeTests)
             items.RemoveAt(4);   // Keyboard shortcuts (ShortcutsWindowTests)
             Assert.Same(vm.OpenLinkCommand, items[4].Command);
             Assert.Equal(MainWindowViewModel.DiscordUrl, items[4].CommandParameter);

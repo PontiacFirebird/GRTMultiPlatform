@@ -87,6 +87,7 @@ public partial class MainWindow : Window
         [nameof(OnReport)] = OnReport,
         [nameof(OnReportDesigner)] = OnReportDesigner,
         [nameof(OnDocumentation)] = OnDocumentation,
+        [nameof(OnLegend)] = OnLegend,
         [nameof(OnDokuSyntax)] = OnDokuSyntax,
         [nameof(OnCharlieTribute)] = OnCharlieTribute,
         [nameof(OnKeyboardShortcuts)] = OnKeyboardShortcuts,
@@ -217,6 +218,7 @@ public partial class MainWindow : Window
     void OnReport(object? sender, RoutedEventArgs e) => OpenReport();
     void OnReportDesigner(object? sender, RoutedEventArgs e) => OpenReportDesigner(null);
     void OnDocumentation(object? sender, RoutedEventArgs e) => Help.Open(HelpViewModel.StartId);
+    void OnLegend(object? sender, RoutedEventArgs e) => Help.Open(HelpViewModel.LegendId);
     void OnDokuSyntax(object? sender, RoutedEventArgs e) => Help.Open(HelpViewModel.SyntaxId);
     void OnCharlieTribute(object? sender, RoutedEventArgs e) => Help.Open(HelpViewModel.TributeId);
 

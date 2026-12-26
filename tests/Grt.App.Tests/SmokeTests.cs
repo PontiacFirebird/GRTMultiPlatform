@@ -2753,6 +2753,8 @@ public class SmokeTests
             Assert.Equal("doku:start", ((HelpViewModel)Help.Window!.DataContext!).CurrentId);
             Item("Cmd_DokuSyntax").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             Assert.Equal("syntax", ((HelpViewModel)Help.Window!.DataContext!).CurrentId);
+            Item("Cmd_Legend").RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(HelpViewModel.LegendId, ((HelpViewModel)Help.Window!.DataContext!).CurrentId);
             Assert.Equal(Strings.Get("Cmd_About"), help.Items.OfType<MenuItem>().Last().Header);
         }
         finally { Help.Window?.Close(); }

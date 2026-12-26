@@ -253,6 +253,8 @@ public static class MenuModel
             [
                 new("Cmd_Documentation") { Click = "OnDocumentation", Gesture = "F1" },
                 new("Cmd_DocumentationPdf") { Command = "OpenManualCommand", Gesture = "Shift+F1", Binds = true, Visible = "HasManualFolder" },
+                // The symbols and abbreviations GMP shows, a help page (HelpViewModel.LegendId)
+                new("Cmd_Legend") { Click = "OnLegend" },
                 new("Cmd_DokuSyntax") { Click = "OnDokuSyntax" },
                 new("Cmd_Translate") { Name = "TranslateItem", Command = "OpenTranslateCommand" },
                 // Every shortcut in one window (ViewModels/Shortcuts.cs); the window binds the key in code

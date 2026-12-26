@@ -539,6 +539,7 @@ Put the file in one of these folders.</value></data>
   <data name="Update_Discord" xml:space="preserve"><value>Discord</value></data>
   <data name="Update_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Cmd_Documentation" xml:space="preserve"><value>_Documentation…</value></data>
+  <data name="Cmd_Legend" xml:space="preserve"><value>_Symbols and abbreviations…</value></data>
   <data name="Cmd_DokuSyntax" xml:space="preserve"><value>_Help page syntax…</value></data>
   <data name="Cmd_DocumentationPdf" xml:space="preserve"><value>Documentation (_PDF)…</value></data>
   <data name="Cmd_Discord" xml:space="preserve"><value>_GRTMultiPlatform on Discord…</value></data>

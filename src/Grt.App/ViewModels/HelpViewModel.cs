@@ -15,6 +15,8 @@ public sealed partial class HelpViewModel : ObservableObject
 {
     public const string StartId = "doku:start";
     public const string SyntaxId = "syntax";
+    /// <summary>Help ▸ Symbols and abbreviations (help/en/doku/legend.txt).</summary>
+    public const string LegendId = "doku:legend";
     /// <summary>A tester's tribute to Gordon (help/en/tribute.txt), English only, opened from the Help menu.</summary>
     public const string TributeId = "tribute";
 
