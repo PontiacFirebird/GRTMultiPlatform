@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.44 (2026-12-26)
+
+- Fixed: Measurement ▸ Import ▸ Garmin Xero now reads files saved by the ShotView app in another language, such as German (Tempo, Durchschnitt, decimal commas like "826,9" and "7.642,6"). Before, GMP said it could not find any data in them (#22, reported by dingolino)
+
 ## 1.1.43 (2026-12-26)
 
 - New: the Report Designer has two more built-in reports, **CIP Cartridge Legend** and **CIP Chamber Legend**: the symbol references for the cartridge and chamber drawings in the GMP report format, every section with the same column widths so the meanings line up. Like GMP standard they can't be changed, but Duplicate makes your own copy. The old symbol-reference pages stay as they were (Charlie)

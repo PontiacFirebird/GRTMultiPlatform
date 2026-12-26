@@ -7,13 +7,14 @@ namespace Grt.Core.Import;
 
 /// <summary>Garmin Xero C1 Pro / C1 / C2 CSV and C2 .xlsx from the ShotView app. Every
 /// U+FEFF is dropped (files have one at each end, C1 one per line); C2's U+202F before AM/PM becomes a space. The header is the 9-field #,SPEED (&lt;unit&gt),Δ AVG …
-/// in any case, split on ',' (or ';', which also takes a ',' decimal), on the first line or below a session name line; FPS is converted (unless speedsInMs: a session recorded with the
-/// Xero on m/s and the app on FPS), M/S and MPS stored as they are, and any other unit refuses the file (<see cref="ImportResult.UnknownUnit"/>), never guessed from the speeds. One
-/// group per file, named after the session name line, else the file without its extension. Shot rows (field 1 &gt; 0, speed &gt; 0; "1,118.0" has a thousands
+/// in any case, or the same in the app's other languages (German: #,Tempo (MPS),Δ Durchschnitt (MPS) …: a word and the unit, then Δ and a word), split on ',' (or ';', which also takes a ',' decimal), on the first line or below a session name
+/// line; FPS is converted (unless speedsInMs: a session recorded with the Xero on m/s and the app on FPS), M/S and MPS stored as they are, and any other unit refuses the file (<see cref="ImportResult.UnknownUnit"/>), never guessed from the
+/// speeds. One group per file, named after the session name line, else the file without its extension. Shot rows (field 1 &gt; 0, speed &gt; 0; "1,118.0" has a thousands
 /// comma) run until the "-" separator or the first average row: name "Shot #n" as ProChrono's, note = time, " cold bore" / " clean bore" when set,
-/// the shot note. Δ AVG, KE and power factor are left out. The group note names the file, then the Session Note, the
+/// the shot note. Δ AVG, KE and power factor are left out. Another language's "2.835,8" (thousands point, decimal comma) is read too. The group note names the file, then the Session Note, the
 /// Date and a footer other than "All shots included in the calculations"; the averages, projectile weight and energy rows
-/// are left out. All shots are imported either way. A file with no shots gives no group.</summary>
+/// are left out; in another language, rows below the shots whose value is a number are left out, a row's text value
+/// (session note, date) goes in the note, as does a last line with no value (the footer). All shots are imported either way. A file with no shots gives no group.</summary>
 public static partial class GarminXeroImport
 {
     const string AllIncluded = "All shots included in the calculations";
@@ -66,8 +67,9 @@ public static partial class GarminXeroImport
         var charge = MeasurementEdit.NewCharge(name, "Garmin Xero");
         List<string> note = [$"Garmin Xero \"{fileName}\""];
         var shots = true;
-        foreach (var f in rows.Skip(at + 1))
+        for (var r = at + 1; r < rows.Count; r++)
         {
+            var f = rows[r];
             string Col(int i) => i < f.Count ? f[i] : "";
             if (shots && ImportText.TryInt(f[0], out var n) && n > 0 && Number(Col(1), sep, out var v) && v > 0)
                 charge.Add(MeasurementEdit.NewShot($"Shot #{n}", v * factor, ShotNote(Col(5), Col(6), Col(7), Col(8))));
@@ -75,8 +77,10 @@ public static partial class GarminXeroImport
             else
             {
                 shots = false;
+                if (f[0] == "-" || Summary().IsMatch(f[0]) || ImportText.Is(f[0], AllIncluded)) continue;
                 if (ImportText.Is(f[0], "Session Note") || ImportText.Is(f[0], "Date")) note.Add(Col(1));
-                else if (!(f[0] == "-" || Summary().IsMatch(f[0]) || ImportText.Is(f[0], AllIncluded))) note.Add(f[0]);
+                else if (Col(1).Length == 0) { if (!rows.Skip(r + 1).Any(x => x.Any(c => c.Length > 0))) note.Add(f[0]); }   // footer
+                else if (!Number(Col(1), sep, out _)) note.Add(Col(1));   // another language's session note or date
             }
         }
         if (!charge.Elements("shot").Any()) return new([]);
@@ -107,23 +111,26 @@ public static partial class GarminXeroImport
     static Header? HeaderOf(List<string> f)
     {
         if (f.Count != 9 || f[0] != "#" || SpeedHeader().Match(f[1]) is not { Success: true } m
-            || !(f[2].StartsWith('Δ') || f[2].StartsWith('D') || f[2].StartsWith('d'))
-            || !f[2].Contains("AVG", StringComparison.OrdinalIgnoreCase)) return null;
+            || !(f[2].StartsWith('Δ') || f[2].StartsWith('∆')
+                 || (f[2].StartsWith('D') || f[2].StartsWith('d')) && f[2].Contains("AVG", StringComparison.OrdinalIgnoreCase))) return null;
         var unit = m.Groups[1].Value.Trim();
         return new(unit.ToUpperInvariant() switch { "FPS" => ImportText.FtToM, "M/S" or "MPS" => 1, _ => 0 }, unit);
     }
 
     // A ',' decimal in a ',' file can only come quoted ("2835,8"); a ';' file takes it in TryNumber.
     // C1 writes speeds over 999 quoted with a thousands comma ("1,118.0").
+    // Other languages quote "2.835,8" (thousands point, decimal comma).
     static bool Number(string s, char sep, out double v) =>
         ImportText.TryNumber(sep == ',' && Thousands().IsMatch(s) ? s.Replace(",", "")
+            : sep == ',' && PointThousands().IsMatch(s) ? s.Replace(".", "").Replace(',', '.')
             : sep == ',' && CommaDecimal().IsMatch(s) ? s.Replace(',', '.') : s, sep, out v);
 
     internal static string ShotNote(string time, string cleanBore, string coldBore, string note) =>
         string.Join(" ", new[] { time, coldBore.Length > 0 ? "cold bore" : "", cleanBore.Length > 0 ? "clean bore" : "", note }
             .Where(p => p.Length > 0));
 
-    [GeneratedRegex(@"^SPEED \((.+)\)$", RegexOptions.IgnoreCase)]
+    // SPEED (FPS), or another language's word: Tempo (MPS).
+    [GeneratedRegex(@"^\p{L}[^()]* \(([^()]+)\)$", RegexOptions.IgnoreCase)]
     private static partial Regex SpeedHeader();
 
     [GeneratedRegex(@"^-?\d+,\d+$")]
@@ -131,6 +138,9 @@ public static partial class GarminXeroImport
 
     [GeneratedRegex(@"^-?\d{1,3}(,\d{3})+\.\d+$")]
     private static partial Regex Thousands();
+
+    [GeneratedRegex(@"^-?\d{1,3}(\.\d{3})+,\d+$")]
+    private static partial Regex PointThousands();
 
     // AVERAGE, AVERAGE SPEED, AVERAGE POWER FACTOR, STD DEV, SPREAD, Projectile Weight (GRAINS), AVG KINETIC ENERGY
     [GeneratedRegex(@"^(AVERAGE|AVG |STD DEV|SPREAD|PROJECTILE WEIGHT)", RegexOptions.IgnoreCase)]

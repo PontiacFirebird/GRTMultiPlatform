@@ -214,6 +214,41 @@ public class GarminXeroImportTests
         Assert.Null(result.UnknownUnit);
     }
 
+    // The app in German: words in the header and footer, a second BOM on the header line, decimal commas,
+    // a thousands point, a zero-width space in a label.
+    const string German = Bom + "Testlauf\n" + Bom
+        + "#,Tempo (MPS),Δ Durchschnitt (MPS),KE (J),Leistungsfaktor (N⋅s),Zeit,Ölschuss,Erstschuss,Schussnotizen\n"
+        + "1,\"826,9\",\"-12,7\",\"7.642,6\",\"18,5\",09:50:14,X,X,\n"
+        + "2,\"1.035,3\",\"4,3\",\"7.798,3\",\"18,7\",09:50:52,,,Neues Pulver Los\n"
+        + "-,,,,,,\n"
+        + "Ø GESCHWINDIG\u200bKEIT,\"931,1\",,,,,\n"
+        + "STANDARDABWEICHUNG,\"5,2\",,,,,\n"
+        + "Gewicht des Projektils (GRAN),\"345,0\",,,,,\n"
+        + "Ø KINETISCHE ENERGIE,\"7.879,4\",,,,,\n"
+        + "Sitzungshinweis,,,,,,\n"
+        + "-,,,,,,\n"
+        + "Datum,\"NOVEMBER 12, 2026 14:54\",,,,,\n"
+        + "Alle Schüsse sind in den Berechnungen enthalten,,,,,,\n" + Bom;
+
+    [Fact]
+    public void GermanApp_ShotsRead_NotesKept_AveragesLeftOut()
+    {
+        Assert.True(GarminXeroImport.Detect(German));
+        var charge = One(German, "g.csv");
+        Assert.Equal("Testlauf", Attr(charge, "name"));
+        Near([826.9, 1035.3], Velocities(charge));
+        Assert.Equal(["09:50:14 cold bore clean bore", "09:50:52 Neues Pulver Los"], Shots(charge).Select(s => Attr(s, "note")));
+        Assert.Equal("Garmin Xero \"g.csv\" – NOVEMBER 12, 2026 14:54 – Alle Schüsse sind in den Berechnungen enthalten",
+            Attr(charge, "note"));
+    }
+
+    [Fact]
+    public void GermanApp_Fps_Converted()
+    {
+        var charge = One(German.Replace("(MPS)", "(FPS)"));
+        Near([826.9 * 0.3048, 1035.3 * 0.3048], Velocities(charge));
+    }
+
     [Fact]
     public void Detect_TheHeaderRule()
     {
@@ -223,6 +258,9 @@ public class GarminXeroImportTests
         Assert.True(GarminXeroImport.Detect(Header.Replace("(FPS)", "(mps)")));
         Assert.False(GarminXeroImport.Detect(Header.Replace("(FPS)", "(KM/H)")));         // not readable: refused by Read
         Assert.False(GarminXeroImport.Detect(Header.Replace("Δ AVG", "DELTA")));
+        Assert.True(GarminXeroImport.Detect(Header.Replace("SPEED", "Vitesse").Replace("Δ AVG", "∆ Moyenne")));
+        Assert.False(GarminXeroImport.Detect(Header.Replace("Δ AVG", "AVG")));
+        Assert.False(GarminXeroImport.Detect(Header.Replace("SPEED (FPS)", "(FPS)")));
         Assert.False(GarminXeroImport.Detect(Header + ",EXTRA"));
         Assert.False(GarminXeroImport.Detect(Header.Replace("#,", "No,")));
         Assert.False(GarminXeroImport.Detect(""));
