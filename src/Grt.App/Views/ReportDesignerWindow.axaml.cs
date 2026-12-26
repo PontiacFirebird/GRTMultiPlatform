@@ -1,10 +1,12 @@
 // Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
 
 using Avalonia.Controls;
+using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Grt.App.ViewModels;
+using Grt.Core.Report;
 
 namespace Grt.App.Views;
 
@@ -13,6 +15,9 @@ namespace Grt.App.Views;
 public partial class ReportDesignerWindow : Window
 {
     bool _decided;   // the close is settled: no unsaved-changes question
+
+    /// <summary>A built-in design's button is blue, the user's own are orange.</summary>
+    public static readonly FuncValueConverter<string?, bool> IsBuiltIn = new(ReportDesigns.IsBuiltInName);
 
     public ReportDesignerWindow()
     {

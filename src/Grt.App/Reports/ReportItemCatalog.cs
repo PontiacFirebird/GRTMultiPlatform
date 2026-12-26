@@ -6,7 +6,7 @@ using Grt.Core.Report;
 
 namespace Grt.App.Reports;
 
-public enum ReportItemKind { Value, Image, Notes, Tabs }
+public enum ReportItemKind { Value, Image, Notes, Tabs, Text }
 
 /// <summary>A value a report design can show: its key (<see cref="ReportItem.Key"/>), the picker's group and the
 /// report's label, and the report markup that prints it. <see cref="HasDecimals"/>: the design can set its decimals.</summary>
@@ -17,7 +17,7 @@ public sealed record ReportItemDef(string Key, string Group, string Label, Repor
 }
 
 /// <summary>Every value a report design can show, by picker group: the four input groups' inputs, the Results panel's
-/// values, the file, the load's names and ladder, the tabs marked Show in report, the drawing and charts, and the Picture tabs marked Show in report.</summary>
+/// values, the file, the load's names and ladder, the tabs marked Show in report, the drawing and charts, the Picture tabs marked Show in report, and a line of fixed text.</summary>
 public sealed class ReportItemCatalog
 {
     const string PicturePrefix = "picture:";
@@ -71,6 +71,8 @@ public sealed class ReportItemCatalog
         // The Show in report box alone picks the pictures, for any load; pictures by name are no longer offered
         items.Add(new("pictures:marked", Strings.Get("Rd_GroupPictures"), Strings.Get("Rd_MarkedPictures"), ReportItemKind.Tabs, false,
             _ => "~~gmp.pictures~~"));
+        // a line of your own text (the CIP legends are made of them): the label left, the text right
+        items.Add(new(ReportItem.TextKey, Strings.Get("Rd_GroupText"), Strings.Get("Rd_TextLine"), ReportItemKind.Text, false, _ => ""));
         Items = items;
         _byKey = items.GroupBy(i => i.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
     }

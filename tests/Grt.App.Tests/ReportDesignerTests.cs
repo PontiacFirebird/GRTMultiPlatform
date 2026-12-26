@@ -115,7 +115,7 @@ public sealed class ReportDesignerTests : IDisposable
         vm.NameText = "B";
         await vm.RenameCommand.ExecuteAsync(null);
         Assert.Equal("B", vm.Current);
-        Assert.Equal([ReportDesigns.BuiltInName, "B"], vm.Names);
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "B"], vm.Names);
 
         _dialogs.Confirms.Enqueue(false);
         await vm.DeleteCommand.ExecuteAsync(null);
@@ -509,7 +509,7 @@ public sealed class ReportDesignerTests : IDisposable
         var doc = new DocumentViewModel(ws, GrtLoadFile.Open(Samples.First), noDb, TestUserDb.Unused(), _dialogs, a => a());
         var pages = new ReportPages(Path.Combine(AppContext.BaseDirectory, "doku"), "en", Path.Combine(_folder, "pages"));
         var r = new ReportViewModel(doc, pages, _store);
-        Assert.Equal([ReportDesigns.BuiltInName, "Mine"], r.DesignNames);
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "Mine"], r.DesignNames);
         Assert.False(r.IsDesignPage);
 
         r.SelectedDesign = "Mine";
@@ -541,7 +541,7 @@ public sealed class ReportDesignerTests : IDisposable
         _store.Delete("Mine");
         r.ShowDesign("Mine");
         r.RefreshDesigns();
-        Assert.Equal([ReportDesigns.BuiltInName], r.DesignNames);
+        Assert.Equal([.. ReportDesigns.BuiltInNames], r.DesignNames);
         Assert.Contains("design:Mine", string.Concat(r.Blocks.OfType<DokuParagraph>().SelectMany(p => p.Inlines).OfType<DokuText>().Select(t => t.Text)));
     }
 

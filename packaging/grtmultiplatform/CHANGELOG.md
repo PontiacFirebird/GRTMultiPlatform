@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 1.1.43 (2026-12-26)
+
+- New: the Report Designer has two more built-in reports, **CIP Cartridge Legend** and **CIP Chamber Legend**: the symbol references for the cartridge and chamber drawings in the GMP report format, every section with the same column widths so the meanings line up. Like GMP standard they can't be changed, but Duplicate makes your own copy. The old symbol-reference pages stay as they were (Charlie)
+- New: in the Report Designer's list the built-in reports are blue buttons and your own reports orange (Charlie)
+- New: report designs can hold a **Text line** (in the item list under Text): a label and a line of your own text, with **//x//** for bold italic
+
 ## 1.1.42 (2026-12-26)
 
 - New: Help ▸ **Symbols and abbreviations…**: one page that explains the short names and symbols GMP shows in its fields, results, diagrams and measurements (V₀, Pmax, Ba, a0, z1, Aeff, OBT, BT, CBTO, BBTO, ES, SD and more), with links to the pages that go into detail. Also in the help Contents and the FAQ (Scotty-B's request)

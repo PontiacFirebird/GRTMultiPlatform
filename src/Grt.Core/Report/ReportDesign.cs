@@ -36,14 +36,20 @@ public sealed class ReportSection
 }
 
 /// <summary>One value: <see cref="Key"/> names it (<c>field:caliber.casevol</c>, <c>result:MaxPressure</c>,
-/// <c>file:name</c>, <c>load:ladderlist</c>, <c>notes</c>, <c>image:drawing</c>, <c>picture:&lt;name&gt;</c>);
-/// a key this version doesn't know is kept and skipped. <see cref="Label"/> and <see cref="Decimals"/> override the
-/// panel's (null: as the panel).</summary>
+/// <c>file:name</c>, <c>load:ladderlist</c>, <c>notes</c>, <c>image:drawing</c>, <c>picture:&lt;name&gt;</c>,
+/// <c>text</c>); a key this version doesn't know is kept and skipped. <see cref="Label"/> and <see cref="Decimals"/>
+/// override the panel's (null: as the panel).</summary>
 public sealed class ReportItem
 {
+    /// <summary>A line of fixed text: <see cref="Label"/> on the left, <see cref="Text"/> on the right (the CIP legends).</summary>
+    public const string TextKey = "text";
+
     public string Key { get; set; } = "";
     public string? Label { get; set; }
     public int? Decimals { get; set; }
+    /// <summary>A <see cref="TextKey"/> item's text; <c>**//x//**</c> in it prints bold italic, nothing else is markup.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? Text { get; set; }
 
-    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals };
+    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals, Text = Text };
 }

@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:l="using:Grt.App"
         xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:v="using:Grt.App.Views"
         x:Class="Grt.App.Views.ReportDesignerWindow"
         x:DataType="vm:ReportDesignerViewModel"
         Title="{Binding Title}" Width="{l:Scaled 1000}" Height="{l:Scaled 640}" MinWidth="{l:Scaled 760}" MinHeight="{l:Scaled 400}"
@@ -37,6 +38,44 @@
       <Setter Property="FontSize" Value="15" />
       <Setter Property="Foreground" Value="{DynamicResource GrtAccent}" />
     </Style>
+    <!-- The reports as buttons, built-in blue and the user's own orange; the open one has a frame -->
+    <Style Selector="ListBox#DesignList > ListBoxItem">
+      <Setter Property="Padding" Value="2" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem:selected:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.design">
+      <Setter Property="Background" Value="{DynamicResource GrtUserFile}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="Border.design.builtin">
+      <Setter Property="Background" Value="{DynamicResource GrtAccent}" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem:pointerover Border.design">
+      <Setter Property="Opacity" Value="0.85" />
+    </Style>
+    <Style Selector="ListBox#DesignList > ListBoxItem:selected Border.design">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtText}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Border.design > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtSelectedText}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
     <Style Selector="ListBox#PickerList ListBoxItem" x:DataType="vm:ReportPickerRow">
       <Setter Property="IsEnabled" Value="{Binding !IsGroup}" />
     </Style>
@@ -59,7 +98,16 @@
           <Button x:Name="DeleteButton" Content="{l:Str Rd_Delete}" HorizontalAlignment="Stretch" IsEnabled="{Binding IsEditable}"
                   Command="{Binding DeleteCommand}" />
         </StackPanel>
-        <ListBox x:Name="DesignList" ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName}" />
+        <ListBox x:Name="DesignList" ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Border Classes="design" Classes.builtin="{Binding Converter={x:Static v:ReportDesignerWindow.IsBuiltIn}}"
+                      ToolTip.Tip="{Binding}">
+                <TextBlock Text="{Binding}" />
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
       </DockPanel>
       <!-- the open design -->
       <DockPanel Grid.Column="2">
@@ -120,6 +168,12 @@
               <Button x:Name="ItemDownButton" Content="{l:Str Rd_Down}" IsEnabled="{Binding HasItem}" Command="{Binding ItemDownCommand}" />
               <Button x:Name="RemoveItemButton" Content="{l:Str Rd_Remove}" IsEnabled="{Binding HasItem}" Command="{Binding RemoveItemCommand}" />
             </WrapPanel>
+            <!-- a text line's text (the CIP legends are made of them), under its label -->
+            <StackPanel DockPanel.Dock="Bottom" Spacing="2" Margin="0,6,0,0" IsVisible="{Binding SelectedItem.IsText, FallbackValue=False}">
+              <TextBlock x:Name="ItemTextLabel" Text="{l:Str Rd_GroupText}" ToolTip.Tip="{l:Str Rd_TextTip}" />
+              <TextBox AutomationProperties.Name="{l:Str Rd_GroupText}" x:Name="TextBox" Text="{Binding SelectedItem.Text, FallbackValue=''}"
+                       ToolTip.Tip="{l:Str Rd_TextTip}" />
+            </StackPanel>
             <!-- label over box, like the section settings, so the boxes keep their width when narrow -->
             <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,6,0,0" IsVisible="{Binding HasItem}">
               <StackPanel Grid.Column="0" Spacing="2">
@@ -127,7 +181,7 @@
                 <TextBox AutomationProperties.Name="{l:Str Rd_Label}" x:Name="LabelBox" Text="{Binding SelectedItem.Label, FallbackValue=''}"
                          PlaceholderText="{Binding SelectedItem.Name, FallbackValue=''}" />
               </StackPanel>
-              <StackPanel Grid.Column="1" Spacing="2" Margin="12,0,0,0">
+              <StackPanel Grid.Column="1" Spacing="2" Margin="12,0,0,0" IsVisible="{Binding !SelectedItem.IsText, FallbackValue=True}">
                 <TextBlock x:Name="DecimalsLabel" Text="{l:Str Rd_Decimals}" />
                 <TextBox AutomationProperties.Name="{l:Str Rd_Decimals}" x:Name="DecimalsBox" Width="64" HorizontalAlignment="Left" Text="{Binding SelectedItem.Decimals, FallbackValue=''}"
                          IsEnabled="{Binding SelectedItem.HasDecimals, FallbackValue=False}" MaxLength="1"

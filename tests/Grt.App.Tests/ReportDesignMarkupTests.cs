@@ -178,7 +178,7 @@ public class ReportDesignMarkupTests
     public void Catalog_HasEveryGroup()
     {
         var groups = Catalog.Items.Select(i => i.Group).Distinct().ToList();
-        Assert.Equal(new[] { "Caliber", "Gun", "Projectile", "Propellant", "Results", "File", "Tabs", "Images", "Pictures" }, groups);
+        Assert.Equal(new[] { "Caliber", "Gun", "Projectile", "Propellant", "Results", "File", "Tabs", "Images", "Pictures", "Text" }, groups);
         Assert.Equal(ReportItemKind.Tabs, Catalog.Find("tabs:marked")!.Kind);
         Assert.All(Catalog.Items, i => Assert.False(string.IsNullOrWhiteSpace(i.Label)));
         Assert.Equal(Catalog.Items.Count, Catalog.Items.Select(i => i.Key).Distinct().Count());

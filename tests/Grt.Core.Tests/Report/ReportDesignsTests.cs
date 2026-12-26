@@ -32,7 +32,7 @@ public sealed class ReportDesignsTests : IDisposable
     [Fact]
     public void List_StartsWithTheBuiltIn()
     {
-        Assert.Equal([ReportDesigns.BuiltInName], Store().List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames], Store().List());
         Assert.True(Store().IsBuiltIn("gmp STANDARD"));
     }
 
@@ -61,7 +61,7 @@ public sealed class ReportDesignsTests : IDisposable
         {
             try { Directory.GetFiles(_folder); return; }   // running as root: nothing to test
             catch (UnauthorizedAccessException) { }
-            Assert.Equal([ReportDesigns.BuiltInName], Store().List());
+            Assert.Equal([.. ReportDesigns.BuiltInNames], Store().List());
         }
         finally
         {
@@ -95,7 +95,7 @@ public sealed class ReportDesignsTests : IDisposable
         Assert.Equal("Pmax", sec.Items[1].Label);
         Assert.Equal(1, sec.Items[1].Decimals);
         Assert.Null(sec.Items[0].Label);
-        Assert.Equal([ReportDesigns.BuiltInName, "My report 1.5"], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "My report 1.5"], s.List());
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public sealed class ReportDesignsTests : IDisposable
         Assert.Equal("a_b_c [1].x", ReportDesigns.SafeName(" a/b:c [1].x "));
         var s = Store();
         s.Save(Sample("x/y"));
-        Assert.Equal([ReportDesigns.BuiltInName, "x_y"], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "x_y"], s.List());
         Assert.Equal("x_y", s.Load("x_y")!.Name);
     }
 
@@ -191,7 +191,7 @@ public sealed class ReportDesignsTests : IDisposable
         var s = Store();
         s.Save(Sample("A"));
         Assert.Equal("B", s.Rename("A", "B"));
-        Assert.Equal([ReportDesigns.BuiltInName, "B"], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "B"], s.List());
         Assert.Equal("B", s.Load("B")!.Name);
     }
 
@@ -213,7 +213,7 @@ public sealed class ReportDesignsTests : IDisposable
         var s = Store();
         s.Save(Sample("abc"));
         Assert.Equal("ABC", s.Rename("abc", "ABC"));
-        Assert.Equal([ReportDesigns.BuiltInName, "ABC"], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames, "ABC"], s.List());
     }
 
     [Fact]
@@ -242,14 +242,14 @@ public sealed class ReportDesignsTests : IDisposable
         var s = Store();
         s.Save(Sample("A"));
         s.Delete("A");
-        Assert.Equal([ReportDesigns.BuiltInName], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames], s.List());
     }
 
     [Fact]
     public void NoFolder_OnlyTheBuiltIn()
     {
         var s = new ReportDesigns(null);
-        Assert.Equal([ReportDesigns.BuiltInName], s.List());
+        Assert.Equal([.. ReportDesigns.BuiltInNames], s.List());
         Assert.Throws<InvalidOperationException>(() => s.Save(Sample("A")));
     }
 

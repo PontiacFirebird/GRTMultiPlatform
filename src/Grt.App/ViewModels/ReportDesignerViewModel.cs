@@ -13,7 +13,8 @@ namespace Grt.App.ViewModels;
 
 /// <summary>The Report Designer (GMP's own): the saved designs on the left, the open design's sections
 /// and items in the middle, the values to add on the right. The built-in design is read-only (Duplicate it). Edits
-/// stay in the window until Save; switching designs, Show and closing ask first when there are unsaved edits.</summary>
+/// stay in the window until Save; switching designs, Show and closing ask first when there are unsaved edits.
+/// The built-ins (GMP standard and the two CIP legends) show as blue buttons, your own as orange.</summary>
 public sealed partial class ReportDesignerViewModel : ObservableObject
 {
     readonly ReportDesigns _store;
@@ -431,6 +432,8 @@ public sealed partial class ReportItemViewModel : ObservableObject
 
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Shown))] string _label;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(DecimalsInvalid))] string _decimals;
+    /// <summary>A text line's text (<see cref="IsText"/>).</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(Shown))] string _text;
 
     public ReportItemViewModel(ReportItem item, ReportItemCatalog catalog, Action touched)
     {
@@ -439,18 +442,24 @@ public sealed partial class ReportItemViewModel : ObservableObject
         Def = catalog.Find(item.Key ?? "");
         _label = item.Label ?? "";
         _decimals = item.Decimals?.ToString(CultureInfo.InvariantCulture) ?? "";
+        _text = item.Text ?? "";
     }
 
     public ReportItemDef? Def { get; }
     public string Key => _item.Key ?? "";
     public bool IsKnown => Def != null;
     public bool HasDecimals => Def?.HasDecimals == true;
+    /// <summary>A line of fixed text: the label and the text are what it prints.</summary>
+    public bool IsText => Def?.Kind == ReportItemKind.Text;
     /// <summary>The value's own name (the label the report uses when the design has none).</summary>
     public string Name => Def?.Label ?? Strings.Format("Rd_Unknown", Key);
     public string Group => Def?.Group ?? "";
-    public string Shown => (Label.Trim().Length > 0 ? Label.Trim() : Name) + (Group.Length > 0 ? "  (" + Group + ")" : "");
+    public string Shown => IsText
+        ? (Label.Trim() + "  " + Text.Replace("**//", "").Replace("//**", "")).Trim() is { Length: > 0 } t ? t : Name
+        : (Label.Trim().Length > 0 ? Label.Trim() : Name) + (Group.Length > 0 ? "  (" + Group + ")" : "");
 
     partial void OnLabelChanged(string value) => _touched();
+    partial void OnTextChanged(string value) => _touched();
     partial void OnDecimalsChanged(string value) => _touched();
 
     /// <summary>The decimals box holds text that is not a digit 0-9 (shown red; the item keeps its old value).</summary>
@@ -464,5 +473,6 @@ public sealed partial class ReportItemViewModel : ObservableObject
         Key = Key,
         Label = Label.Trim().Length > 0 ? Label.Trim() : null,
         Decimals = HasDecimals && ParsedDecimals is { } d ? d : Def == null ? _item.Decimals : null,
+        Text = IsText ? Text : Def == null ? _item.Text : null,
     };
 }

@@ -1751,6 +1751,9 @@ The picture is too big or of invalid size.</value></data>
   <data name="Rd_MarkedPictures" xml:space="preserve"><value>Pictures marked Show in report</value></data>
   <data name="Rd_GroupImages" xml:space="preserve"><value>Images</value></data>
   <data name="Rd_GroupPictures" xml:space="preserve"><value>Pictures</value></data>
+  <data name="Rd_GroupText" xml:space="preserve"><value>Text</value></data>
+  <data name="Rd_TextLine" xml:space="preserve"><value>Text line</value></data>
+  <data name="Rd_TextTip" xml:space="preserve"><value>What the line says, right of its label. **//x//** prints x bold italic.</value></data>
   <data name="Rd_ProjectileName" xml:space="preserve"><value>Projectile</value></data>
   <data name="Rd_PropellantName" xml:space="preserve"><value>Propellant</value></data>
   <data name="Rd_LadderList" xml:space="preserve"><value>Load steps</value></data>

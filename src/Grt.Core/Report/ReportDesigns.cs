@@ -6,8 +6,8 @@ using System.Text.Json;
 namespace Grt.Core.Report;
 
 /// <summary>The user's report designs, <c>&lt;folder&gt;/&lt;name&gt;.gmpreport</c> (JSON), after the built-in read-only
-/// <see cref="BuiltInName"/>. A null folder has only the built-in. Names are file names: only characters a file name
-/// can't hold are replaced (<see cref="SafeName"/>); names compare ignoring case. <paramref name="text"/> gives the
+/// ones (<see cref="BuiltInNames"/>: <see cref="BuiltInName"/> and a tester's two CIP legends). A null folder has only the built-in. Names are file names: only characters a file
+/// name can't hold are replaced (<see cref="SafeName"/>); names compare ignoring case. <paramref name="text"/> gives the
 /// built-in's section headings in the GUI language (by string key; null: English).</summary>
 public sealed class ReportDesigns(string? folder, Func<string, string>? text = null)
 {
@@ -22,12 +22,19 @@ public sealed class ReportDesigns(string? folder, Func<string, string>? text = n
 
     public string? Folder => folder;
 
-    public bool IsBuiltIn(string name) => string.Equals(name.Trim(), BuiltInName, StringComparison.OrdinalIgnoreCase);
+    /// <summary>The read-only designs every user has, in list order.</summary>
+    public static IReadOnlyList<string> BuiltInNames { get; } = [BuiltInName, CipLegends.CartridgeName, CipLegends.ChamberName];
 
-    /// <summary>The built-in first, then the saved designs by name. A folder that can't be read: just the built-in.</summary>
+    public bool IsBuiltIn(string name) => IsBuiltInName(name);
+
+    /// <summary>One of <see cref="BuiltInNames"/> (ignoring case and outer spaces).</summary>
+    public static bool IsBuiltInName(string? name) =>
+        name != null && BuiltInNames.Any(n => string.Equals(name.Trim(), n, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>The built-ins first, then the saved designs by name. A folder that can't be read: just the built-ins.</summary>
     public IReadOnlyList<string> List()
     {
-        var names = new List<string> { BuiltInName };
+        var names = new List<string>(BuiltInNames);
         if (folder is not null && Directory.Exists(folder))
             try
             {
@@ -45,7 +52,10 @@ public sealed class ReportDesigns(string? folder, Func<string, string>? text = n
     /// <summary>The design, named as its file; null when missing or unreadable.</summary>
     public ReportDesign? Load(string name)
     {
-        if (IsBuiltIn(SafeName(name))) return BuiltIn(text);
+        var safe = SafeName(name);
+        if (string.Equals(safe, CipLegends.CartridgeName, StringComparison.OrdinalIgnoreCase)) return CipLegends.Cartridge();
+        if (string.Equals(safe, CipLegends.ChamberName, StringComparison.OrdinalIgnoreCase)) return CipLegends.Chamber();
+        if (IsBuiltIn(safe)) return BuiltIn(text);
         if (PathOf(name) is not { } path || !File.Exists(path)) return null;
         try
         {
@@ -158,7 +168,7 @@ public sealed class ReportDesigns(string? folder, Func<string, string>? text = n
 
     string WritablePath(string name)
     {
-        if (IsBuiltIn(SafeName(name))) throw new InvalidOperationException($"{BuiltInName} can't be changed.");
+        if (IsBuiltIn(SafeName(name))) throw new InvalidOperationException($"{SafeName(name)} can't be changed.");
         if (folder is null) throw new InvalidOperationException("There is no folder for reports.");
         if (IsReserved(SafeName(name))) throw new InvalidOperationException($"{SafeName(name)} can't be used as a name on Windows.");
         return PathOf(name) ?? throw new InvalidOperationException("The report needs a name.");
