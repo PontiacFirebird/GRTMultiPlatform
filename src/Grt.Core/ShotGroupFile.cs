@@ -74,7 +74,8 @@ public static class ShotGroupFile
         Attr("showES", g.ShowEs), Attr("showStatsText", g.ShowStatsText),
         Attr("showOscillationTendency", g.ShowOscillationTendency), Attr("showFlyerTendency", g.ShowFlyerTendency),
         Attr("showSizeRect", g.ShowSizeRect), Attr("showPointCaption", g.ShowPointCaption),
-        Attr("statsTextLeft", g.StatsTextLeft), Attr("statsTextTop", g.StatsTextTop), Color("foreColor", g.ForeColor), Ref(r),
+        Attr("statsTextLeft", g.StatsTextLeft), Attr("statsTextTop", g.StatsTextTop),
+        g.StatisticSize is { } size ? Attr("statisticSize", size) : null, Color("foreColor", g.ForeColor), Ref(r),
         g.Points.Select(p => new XElement("point", Attr("x", p.X), Attr("y", p.Y), Attr("flyer", p.Flyer),
             Attr("score", p.Score), Color("foreColor", p.ForeColor), Attr("PointOfAim", p.PointOfAim), Attr("caption", p.Caption))),
         g.Notes.Select(n => new XElement("note", Attr("x", n.X), Attr("y", n.Y), Attr("w", n.W), Attr("h", n.H),
@@ -178,6 +179,7 @@ public static class ShotGroupFile
             ShowPointCaption = Bool(e, "showPointCaption", d.ShowPointCaption),
             StatsTextLeft = Num(e, "statsTextLeft", d.StatsTextLeft),
             StatsTextTop = Num(e, "statsTextTop", d.StatsTextTop),
+            StatisticSize = Num(e, "statisticSize", double.NaN) is var size && double.IsFinite(size) ? size : null,
             ForeColor = Str(e, "foreColor", d.ForeColor),
             Points = e.Elements("point").Select(p => new ShotPoint(Num(p, "x", 0), Num(p, "y", 0))
             {

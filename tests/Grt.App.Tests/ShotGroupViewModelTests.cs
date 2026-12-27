@@ -515,7 +515,7 @@ public sealed class ShotGroupViewModelTests : IDisposable
     [InlineData(2.5, 2.5)]
     [InlineData(0.1, 0.5)]    // the smallest
     [InlineData(99, 20)]      // the largest
-    public async Task ResizeStatsBox_SetsTheSheetsTextSize_AndMovesTheBox(double size, double expected)
+    public async Task ResizeStatsBox_SetsTheGroupsTextSize_AndMovesTheBox(double size, double expected)
     {
         var vm = await Scaled();
         var edits = 0;
@@ -524,11 +524,28 @@ public sealed class ShotGroupViewModelTests : IDisposable
         vm.ResizeStatsBox(size, 0.2, 0.3);
         vm.ResizeStatsBox(size, 0.25, 0.35);
         vm.EndDrag();
-        Assert.Equal(expected, vm.Sheet.StatisticSize);
+        Assert.Equal(expected, vm.Group!.StatisticSize);
+        Assert.Equal(1, vm.Sheet.StatisticSize);   // the sheet's (Gordon's files) stays
         Assert.Equal((0.25, 0.35), (vm.Group!.StatsTextLeft, vm.Group.StatsTextTop));
         Assert.Equal(1, edits);
         vm.UndoCommand.Execute(null);
-        Assert.Equal(1, vm.Sheet.StatisticSize);
+        Assert.Null(vm.Group!.StatisticSize);
+    }
+
+    /// <summary>Several groups on one picture: resizing one group's stats box leaves the others' as they were.</summary>
+    [Fact]
+    public async Task ResizeStatsBox_OnlyTheSelectedGroupsBox()
+    {
+        var vm = await Scaled();
+        vm.AddGroupCommand.Execute(null);
+        vm.AddGroupCommand.Execute(null);
+        vm.GroupSelection = 1;
+        vm.BeginDrag();
+        vm.ResizeStatsBox(3, 0.2, 0.3);
+        vm.EndDrag();
+        var sizes = vm.Sheet.Groups.Select(g => vm.Sheet.StatisticSizeOf(g)).ToList();
+        Assert.Equal(3, sizes[1]);
+        Assert.All(sizes.Where((_, i) => i != 1), s => Assert.Equal(1, s));
     }
 
     /// <summary>A group added before there is a reference shares the one set later, whichever group it is set on.</summary>

@@ -802,18 +802,42 @@ public sealed class ShotGroupWindowTests : IDisposable
         var c = StatsCorners();
         var (left, top) = (_vm.Group!.StatsTextLeft, _vm.Group.StatsTextTop);
         Drag(c[2], c[2] + (c[2] - c[0]));   // bottom-right out by the box's own size: twice as big
-        Assert.Equal(2, _vm.Sheet.StatisticSize, 1);
+        Assert.Equal(2, _vm.Sheet.StatisticSizeOf(_vm.Group), 1);
         Assert.Equal((left, top), (_vm.Group!.StatsTextLeft, _vm.Group.StatsTextTop));
         var big = StatsCorners();
         Assert.Equal(2, (big[2].X - big[0].X) / (c[2].X - c[0].X), 1);
         _vm.UndoCommand.Execute(null);
-        Assert.Equal(1, _vm.Sheet.StatisticSize);
+        Assert.Equal(1, _vm.Sheet.StatisticSizeOf(_vm.Group));
 
         c = StatsCorners();
         Drag(c[0], c[0] + (c[2] - c[0]) / 2);   // top-left in by half: half the size, bottom-right stays
-        Assert.Equal(0.5, _vm.Sheet.StatisticSize, 1);
+        Assert.Equal(0.5, _vm.Sheet.StatisticSizeOf(_vm.Group), 1);
         var small = StatsCorners();
         Assert.True(Point.Distance(small[2], c[2]) < 2, $"{small[2]} vs {c[2]}");
+    }
+
+    /// <summary>Several groups on one picture: dragging one group's stats box corner sizes that box only.</summary>
+    [AvaloniaFact]
+    public void DragStatsCorner_SizesOnlyThatGroupsBox()
+    {
+        LoadPicture();
+        TwoShots();
+        var first = StatsCorners();
+        _vm.AddGroupCommand.Execute(null);
+        _vm.IsShotsMode = true;
+        ClickAt(0.6, 0.7);
+        ClickAt(0.65, 0.72);
+        _vm.IsShotsMode = false;
+        Assert.Equal(1, _vm.GroupIndex);
+        var c = StatsCorners();
+        Drag(c[2], c[2] + (c[2] - c[0]));   // the second group's box twice as big
+        Assert.Equal(1, _vm.GroupIndex);
+        Assert.Equal(2, _vm.Sheet.StatisticSizeOf(_vm.Group), 1);
+        _vm.GroupSelection = 0;
+        var again = StatsCorners();
+        Assert.Equal(first[2].X - first[0].X, again[2].X - again[0].X, 1);
+        Assert.Equal(first[2].Y - first[0].Y, again[2].Y - again[0].Y, 1);
+        Assert.Equal(1, _vm.Sheet.StatisticSizeOf(_vm.Group));
     }
 
     [AvaloniaFact]
@@ -823,7 +847,7 @@ public sealed class ShotGroupWindowTests : IDisposable
         TwoShots();
         var c = StatsCorners();
         Drag(c[1], c[3] + (c[3] - c[1]));
-        Assert.Equal(ShotGroupViewModel.MinStatisticSize, _vm.Sheet.StatisticSize);
+        Assert.Equal(ShotGroupViewModel.MinStatisticSize, _vm.Sheet.StatisticSizeOf(_vm.Group));
         Assert.True(double.IsFinite(_vm.Group!.StatsTextLeft) && double.IsFinite(_vm.Group.StatsTextTop));
     }
 
@@ -836,7 +860,7 @@ public sealed class ShotGroupWindowTests : IDisposable
         var mid = c[0] + (c[2] - c[0]) / 2;
         var (left, top) = (_vm.Group!.StatsTextLeft, _vm.Group.StatsTextTop);
         Drag(mid, mid + new Vector(30, 20));
-        Assert.Equal(1, _vm.Sheet.StatisticSize);
+        Assert.Equal(1, _vm.Sheet.StatisticSizeOf(_vm.Group));
         Assert.True(_vm.Group!.StatsTextLeft > left && _vm.Group.StatsTextTop > top);
     }
 

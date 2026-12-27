@@ -58,6 +58,9 @@ public sealed record ShotGroup(string Name)
     /// <summary>Top-left of the stats box, normalized to the picture.</summary>
     public double StatsTextLeft { get; init; } = 0.6;
     public double StatsTextTop { get; init; } = 0.1;
+    /// <summary>GMP's own (GRT skips it, as a group's own reference): the group's stats box size, so each group's box
+    /// is sized on its own; null = the sheet's <see cref="ShotGroupSheet.StatisticSize"/>.</summary>
+    public double? StatisticSize { get; init; }
     public IReadOnlyList<ShotPoint> Points { get; init; } = [];
     public IReadOnlyList<ShotNote> Notes { get; init; } = [];
     /// <summary>The group's own scale; null = the sheet's.</summary>
@@ -115,6 +118,9 @@ public sealed record ShotGroupSheet(string Title)
     /// <summary>Point diameter on the picture in mm (help: the projectile diameter).</summary>
     public double PointSize { get; init; } = 6.5;
     public double StatisticSize { get; init; } = 1;
+
+    /// <summary>The stats box size of <paramref name="g"/>: its own, else the sheet's.</summary>
+    public double StatisticSizeOf(ShotGroup? g) => g?.StatisticSize ?? StatisticSize;
     public double DarkenImageAlpha { get; init; }
     public bool ShowQuickHelp { get; init; } = true;
     public ShotGroupPicture? Picture { get; init; }

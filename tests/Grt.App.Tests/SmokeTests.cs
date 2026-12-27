@@ -1010,6 +1010,25 @@ public class SmokeTests
         });
     }
 
+    /// <summary>The chart's text has no font fallback: the band labels' "−" showed as a box on KDE until they got a
+    /// font with every character, as the marker labels have; the axis titles too.</summary>
+    [SampleAvaloniaFact]
+    public void BandLabelsAndAxisTitles_UseAFontWithEveryCharacter()
+    {
+        using var r = new Rig();
+        Dispatcher.UIThread.RunJobs();
+        var plot = r.W.GetVisualDescendant<ChartView>()!.Plot.Plot;
+        var lines = plot.GetPlottables<ScottPlot.Plottables.HorizontalLine>().ToList();
+        Assert.Contains(lines, h => h.LabelText.Contains('\u2212'));
+        foreach (var (text, font) in lines.Select(h => (h.LabelText, h.LabelFontName))
+                     .Concat(new[] { plot.Axes.Bottom.Label, plot.Axes.Left.Label, plot.Axes.Right.Label }.Select(l => (l.Text, l.FontName))))
+        {
+            Assert.Equal(ChartView.LabelFont(text), font);
+            using var face = SkiaSharp.SKTypeface.FromFamilyName(font);
+            Assert.True(face.ContainsGlyphs(text), $"{font} lacks a character of {text}");
+        }
+    }
+
     [SampleAvaloniaFact]
     public void LadderStrip_ClickingABox_ShowsThatStep()
     {

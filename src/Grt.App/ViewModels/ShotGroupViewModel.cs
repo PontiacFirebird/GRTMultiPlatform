@@ -652,14 +652,16 @@ public sealed partial class ShotGroupViewModel : ObservableObject
     /// <summary>The stats text's size factor (the sheet's statisticSize, as in GRT's files): 0.5 to 20.</summary>
     public const double MinStatisticSize = 0.5, MaxStatisticSize = 20;
 
-    /// <summary>A stats box corner dragged: the sheet's stats text size becomes <paramref name="size"/> (0.5 to
-    /// 20, so the text scales with the box) and the selected group's box moves to (<paramref name="x"/>,
-    /// <paramref name="y"/>). The undo step was taken by BeginDrag.</summary>
+    /// <summary>A stats box corner dragged: the selected group's stats text size becomes <paramref name="size"/>
+    /// (0.5 to 20, so the text scales with the box) and its box moves to (<paramref name="x"/>, <paramref name="y"/>).
+    /// Only that group's box: the other groups' boxes keep their size. The undo step was taken by BeginDrag.</summary>
     public void ResizeStatsBox(double size, double x, double y) =>
         Apply(s => s with
         {
-            StatisticSize = Math.Clamp(size, MinStatisticSize, MaxStatisticSize),
-            Groups = Replace(s.Groups, GroupIndex, Group! with { StatsTextLeft = x, StatsTextTop = y }),
+            Groups = Replace(s.Groups, GroupIndex, Group! with
+            {
+                StatsTextLeft = x, StatsTextTop = y, StatisticSize = Math.Clamp(size, MinStatisticSize, MaxStatisticSize),
+            }),
         }, read: false);
 
     public void MoveNote(int index, double x, double y) =>

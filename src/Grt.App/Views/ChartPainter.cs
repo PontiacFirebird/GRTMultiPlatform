@@ -205,6 +205,8 @@ public sealed class ChartPainter
             h.LineColor = ColorOf(ResultsChartRole.Danger, null, b.Alpha);
             h.LinePattern = b.Dashed ? LinePattern.Dashed : LinePattern.Solid;
             h.LabelText = b.Label;
+            // its "−" (Pmax −15 %) is not in every default font: KDE's showed a box (LabelFont)
+            h.LabelFontName = ChartView.LabelFont(b.Label);
             // Plain notes on the line: no box, small, light gray.
             h.LabelBackgroundColor = ScottPlot.Colors.Transparent;
             h.LabelFontColor = c0.BandText;
@@ -242,6 +244,9 @@ public sealed class ChartPainter
         plot.Axes.Left.Label.Text = layout.PressureLabel;
         plot.Axes.Right.Label.Text = layout.VelocityLabel;
         _energyAxis.Label.Text = layout.EnergyLabel;
+        // the axis titles are translated (Greek, Russian, Japanese, …): a font with all their characters too
+        foreach (var label in new[] { plot.Axes.Bottom.Label, plot.Axes.Left.Label, plot.Axes.Right.Label, _energyAxis.Label })
+            label.FontName = ChartView.LabelFont(label.Text);
         Cross = plot.Add.Crosshair(0, 0);
         Cross.IsVisible = false;
         if (kept != null) SetLimits(kept);

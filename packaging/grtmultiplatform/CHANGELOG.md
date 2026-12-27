@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.52 (2026-12-27)
+
+- Fixed: on Linux the results chart's **Pmax −15%** and **Pmax −25%** labels could show a box instead of the minus sign. They (and the axis titles) now use a font that has every character (#29, reported by Bofhenator)
+- Fixed: in **Shot Group**, with several groups on one picture, resizing one group's Summary box resized every group's box. Each group's box now has its own size; a file from Gordon's Reloading Tool still opens with its one size for all (#28, reported by Scotty-B)
+
 ## 1.1.51 (2026-12-27)
 
 - Fixed: **Save as** can save a load as **.gmpload** as well as .grtload. The file type list now has one entry for each (on a Mac, the File format menu), and the load's own extension comes first (#26, reported by George (ZA))

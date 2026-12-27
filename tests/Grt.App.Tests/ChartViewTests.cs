@@ -18,6 +18,7 @@ public class ChartViewTests
     [InlineData("◉")]
     [InlineData("▣")]
     [InlineData("Gap")]
+    [InlineData("Pmax \u221215%")]
     public void LabelFont_HasEveryCharacterOfTheLabel(string label)
     {
         using var face = SkiaSharp.SKTypeface.FromFamilyName(ChartView.LabelFont(label));

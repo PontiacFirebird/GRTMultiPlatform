@@ -232,6 +232,23 @@ public sealed class ShotGroupFileTests : IDisposable
         Assert.Equal(r1, back.Reference);
     }
 
+    /// <summary>A group's own stats box size is written on its &lt;group&gt; and read back; a group without one (as in
+    /// a Gordon's file) takes the sheet's.</summary>
+    [Fact]
+    public void GroupStatisticSize_RoundTrip_ElseTheSheets()
+    {
+        var s = new ShotGroupSheet("t") { StatisticSize = 1.5, Groups = [new ShotGroup("a"), new ShotGroup("b") { StatisticSize = 3 }] };
+        var e = ShotGroupFile.Element(s, 0);
+        var g = e.Elements("group").ToList();
+        Assert.Null(g[0].Attribute("statisticSize"));
+        Assert.Equal("3", g[1].Attribute("statisticSize")!.Value);
+        var back = ShotGroupFile.Sheet(e);
+        Assert.Equal([null, 3.0], back.Groups.Select(x => x.StatisticSize));
+        Assert.Equal([1.5, 3.0], back.Groups.Select(back.StatisticSizeOf));
+        var grt = ShotGroupFile.Load(Write("a.shotgroup", GrtSample)).Sheets[0];
+        Assert.All(grt.Groups, x => Assert.Null(x.StatisticSize));
+    }
+
     /// <summary>A GRT file has one reference per sheet: every group takes it.</summary>
     [Fact]
     public void GroupReference_GrtFile_EveryGroupTakesTheSheets()

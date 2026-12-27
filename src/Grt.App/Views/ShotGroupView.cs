@@ -133,9 +133,9 @@ public sealed class ShotGroupView : Control
     /// <summary>A file number in range: <paramref name="fallback"/> when it isn't finite.</summary>
     static double Sane(double v, double lo, double hi, double fallback) => double.IsFinite(v) ? Math.Clamp(v, lo, hi) : fallback;
 
-    // the stats text's size factor (the file's statisticSize)
-    static double StatScale(ShotGroupSheet s) =>
-        Sane(s.StatisticSize, ShotGroupViewModel.MinStatisticSize, ShotGroupViewModel.MaxStatisticSize, 1);
+    // the stats text's size factor (the file's statisticSize); a group's stats box has its own
+    static double StatScale(ShotGroupSheet s, ShotGroup? g = null) =>
+        Sane(s.StatisticSizeOf(g), ShotGroupViewModel.MinStatisticSize, ShotGroupViewModel.MaxStatisticSize, 1);
 
     internal static Bitmap? Decode(ShotGroupPicture pic)
     {
@@ -290,7 +290,7 @@ public sealed class ShotGroupView : Control
                 if (isSel) ctx.DrawEllipse(null, P(White, lw * 1.5), c, r + 3 * px, r + 3 * px);
             }
 
-            if (st != null && g.ShowStatsText) DrawStatsBox(ctx, vm, g, pic, fs, lw, color);
+            if (st != null && g.ShowStatsText) DrawStatsBox(ctx, vm, g, pic, 12 * px * StatScale(s, g), lw, color);
             foreach (var n in g.Notes) DrawNote(ctx, vm, g, n, pic, px);
         }
     }
@@ -382,7 +382,7 @@ public sealed class ShotGroupView : Control
     internal Rect? StatsBoxPx(ShotGroupViewModel vm)
     {
         if (_shown is not { } pic || vm.Group is not { ShowStatsText: true } g || vm.Stats == null) return null;
-        return StatsBox(vm, g, pic, 12 / _zoom * StatScale(vm.Sheet), out _, out _, out _, out _);
+        return StatsBox(vm, g, pic, 12 / _zoom * StatScale(vm.Sheet, g), out _, out _, out _, out _);
     }
 
     /// <summary>The corners of a rectangle in picture pixels, on screen: 0 top-left, 1 top-right, 2 bottom-right,
@@ -604,7 +604,7 @@ public sealed class ShotGroupView : Control
             (_dragCorner, _cornerStart) = (corner, new Point(corner is 0 or 3 ? n.X : n.X + n.W, corner is 0 or 1 ? n.Y : n.Y + n.H));
         }
         if (kind == DragKind.StatsCorner && StatsBoxPx(vm) is { } box)
-            (_dragCorner, _statsStart, _statsSizeStart) = (corner, box, StatScale(vm.Sheet));
+            (_dragCorner, _statsStart, _statsSizeStart) = (corner, box, StatScale(vm.Sheet, vm.Group));
         if (kind != DragKind.None) (_drag, _dragIndex) = (kind, index);
         e.Handled = true;
     }
