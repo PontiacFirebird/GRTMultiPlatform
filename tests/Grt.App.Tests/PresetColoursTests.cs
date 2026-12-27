@@ -22,18 +22,20 @@ public sealed class PresetColoursTests
         Assert.Equal(("#112233", "#445566", "#778899"), (p.AreaPmax.ToHex(), p.AreaPmax15.ToHex(), p.AreaPmax25.ToHex()));
     }
 
-    /// <summary>The two extra shipped themes: Gordon's Classic is light, Amber Dark is dark, and both read as shipped
+    /// <summary>The two extra shipped themes: both dark (Gordon's Classic in Gordon's slate), and both read as shipped
     /// names a user preset can't take.</summary>
     [Fact]
-    public void Shipped_Themes_LightAndDark()
+    public void Shipped_Themes_Dark()
     {
         var all = ColorPresets.Default().All;
         Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark"], PresetColours.ShippedNames);
         var classic = PresetColours.Of(all[2]);
         var amber = PresetColours.Of(all[3]);
-        Assert.True(classic.Light);
+        Assert.False(classic.Light);
         Assert.False(amber.Light);
-        Assert.Equal("#ffffe1", classic.Hex("color_diagram_mousetip_bg"));   // the classic yellow tip
+        Assert.Equal("#2d3643", classic.Hex("color_tabpanel_bg"));   // Gordon's slate
+        Assert.Equal("#394454", classic.Hex("color_listbox_bg"));
+        Assert.Equal("#50364f", classic.Hex("color_diagram_area_pmax"));
         Assert.False(UserColorPresets.IsValidName("gordon's classic", []));
         Assert.False(UserColorPresets.IsValidName("AMBER DARK", []));
         Assert.True(UserColorPresets.IsValidName("Amber Dark 2", []));

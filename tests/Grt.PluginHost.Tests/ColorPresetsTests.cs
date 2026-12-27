@@ -21,9 +21,9 @@ public class ColorPresetsTests
         Assert.Equal((false, false, false), (c.All[0].ColoredTabPanel, c.All[0].ColoredScrollbars, c.All[0].ColoredWindowBg));
         Assert.Equal((true, true, true), (c.All[1].ColoredTabPanel, c.All[1].ColoredScrollbars, c.All[1].ColoredWindowBg));
         Assert.All(c.All.Take(2), p => Assert.Null(p.Light));
-        // the extra themes color the whole window and carry their standard: Gordon's Classic light, Amber Dark dark
+        // the extra themes color the whole window and carry their standard: both dark
         Assert.All(c.All.Skip(2), p => Assert.Equal((true, true, true), (p.ColoredTabPanel, p.ColoredScrollbars, p.ColoredWindowBg)));
-        Assert.Equal(new bool?[] { true, false }, c.All.Skip(2).Select(p => p.Light));
+        Assert.Equal(new bool?[] { false, false }, c.All.Skip(2).Select(p => p.Light));
     }
 
     /// <summary>Every colour key either of GRT 2020.1892's two presets has; plugins and the app read them.</summary>

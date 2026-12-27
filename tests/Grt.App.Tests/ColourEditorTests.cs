@@ -229,7 +229,8 @@ public sealed class ColourEditorTests : IDisposable
         Assert.False(ViewLook.Current.Light);
         main.LoadViewLook(LastOpen.None with { ColorPresetActiveName = "Gordon's Classic" });
         Assert.Equal("Gordon's Classic", main.ColorPresets.Current.Name);
-        Assert.True(ViewLook.Current.Light);
+        Assert.False(ViewLook.Current.Light);   // Gordon's slate is dark
+        Assert.Equal("#2d3643", main.ColorPresets.Current.Values.First(kv => kv.Key == "color_tabpanel_bg").Value);
 
         main.LoadViewLook(LastOpen.None with { ColorPresetActive = 2, ColorPresetsUser = ["Mine:0:0:0;color_diagram_bg::#000000"] });
         Assert.Equal("Mine", main.ColorPresets.Current.Name);

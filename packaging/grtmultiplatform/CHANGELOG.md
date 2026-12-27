@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.48 (2026-12-26)
+
+- Fixed: the **Gordon's Classic** colour theme now looks like Gordon's Reloading Tool: dark slate panels and lists, its soft red, violet and teal diagram lines, its Pmax bands, and its salmon and green labels (it was a light theme) (#25)
+
 ## 1.1.47 (2026-12-26)
 
 - New: two more colour themes in **View ▸ Appearance**: **Gordon's Classic**, a light look in the classic Windows greys and steel blue with yellow tips, and **Amber Dark**, a dark look with amber highlights. Pick one, press Apply; both colour the window, tabs and scroll bars. A preset of your own that already had one of these names keeps its colours as "Name (2)"

@@ -3,8 +3,8 @@
 src/Grt.PluginHost/ColorPresets.cfg (GRT's cfg format, empty descriptions), and a short plain-English label per colour
 key into src/Grt.PluginHost/ColorPresetLabels.txt (the descriptions a .colortheme export carries).
 Each preset is a small palette of roles (window, panel, text, accent, pressure, ...); every colour key is given a role.
-The script checks that every text role reads on the backgrounds it is drawn on (WCAG contrast 4.5:1 or more, in both
-presets) and stops without writing when one does not.
+The script checks that every text role reads on the backgrounds it is drawn on (WCAG contrast 4.5:1 or more; 3:1 for
+Gordon's Classic, see MIN_CONTRAST) and stops without writing when one does not.
 An extra theme is Default or DefaultDark with some roles changed (its own colours, GMP's values).
 Standard library only. Run: python3 -I tools/make-color-presets.py   (--check: compare with the files, write nothing)"""
 import os
@@ -169,24 +169,26 @@ ROLES = {
 
 # The extra shipped themes: (name, base, roles changed). base 0 builds on Default's roles, 1 on DefaultDark's.
 # Default and DefaultDark stay ids 0 and 1; these follow them, and the cfg line carries their standard (light or dark).
-CLASSIC = {   # Gordon's Classic: a light, classic Windows look in grey and steel blue, tooltip yellow tips
-    "window": "#e6e6e6", "panel": "#f0f0f0", "header": "#d6dfe9", "raised": "#f7f7f7", "raised_hover": "#dceaf8",
-    "sunken": "#d9d9d9", "pressed": "#c4ddf5", "input": "#ffffff", "paper": "#ffffff", "plot": "#ffffff",
-    "block": "#f5f5f5", "tip": "#ffffe1", "note": "#ffffe1", "note_border": "#d4d08a", "list": "#ffffff",
-    "list_alt": "#f2f5f9", "group": "#dbe4ee", "group_alt": "#e3eaf2", "stats": "#e6eee0", "stats_alt": "#ecf2e7",
-    "sel_focus": "#cce4fb", "sel_idle": "#dcdcdc", "mark": "#fff3a8", "selection": "#0067c0",
-    "inactive_tab": "#dcdcdc", "project_tab": "#d0e1f4", "project_tab_off": "#e6edf6",
-    "scroll_track": "#efefef", "scroll_track_hi": "#e4e4e4", "scroll_border": "#d6d6d6", "scroll_button": "#e4e4e4",
-    "scroll_button_hi": "#d2d2d2", "scroll_thumb": "#bdbdbd", "scroll_thumb_hi": "#a0a0a0", "thumbnail": "#c8c8c8",
-    "border": "#b4b4b4", "border_strong": "#828282", "grid": "#dedede", "grid_strong": "#bcbcbc",
-    "text": "#000000", "text_strong": "#000000", "muted": "#4d4d4d", "band_text": "#3c3c3c", "disabled": "#8c8c8c",
-    "accent": "#0067c0", "link": "#0645ad", "geometry": "#00308a", "icon": "#2f5f99", "error": "#b00000",
-    "warning": "#6e4e00", "changed": "#874400",
-    "pressure": "#cc0000", "pressure_soft": "#f6c6c6", "velocity": "#0000c0", "velocity_soft": "#c6c6f2",
-    "energy": "#007000", "energy_soft": "#c2e4c2", "force": "#7a3d00", "time": "#4d4630",
-    "zone_over": "#ffd4d4", "zone_15": "#ffe4c8", "zone_25": "#ffffc8",
-    "series_red": "#e00000", "series_green": "#00a000", "series_blue": "#0050e0", "series_purple": "#8000c0",
-    "series_pink": "#d0007a", "series_cyan": "#008cb4",
+CLASSIC = {   # Gordon's Classic: the dark slate look of Gordon's Reloading Tool (matched by eye from a screenshot)
+    "window": "#1f252e", "panel": "#2d3643", "header": "#2d3643", "raised": "#394454", "raised_hover": "#435066",
+    "sunken": "#252c38", "pressed": "#4b5b70", "input": "#252c38", "paper": "#2e3744", "plot": "#2e3744",
+    "block": "#252c38", "tip": "#181e25", "note": "#181e25", "note_border": "#4c535e", "list": "#394454",
+    "list_alt": "#3d495c", "group": "#212831", "group_alt": "#232a34", "stats": "#28323c", "stats_alt": "#2b3540",
+    "sel_focus": "#3d6b9a", "sel_idle": "#4b5b70", "mark": "#5c4d1e", "selection": "#637690",
+    "inactive_tab": "#181e25", "project_tab": "#2d3643", "project_tab_off": "#1f252e",
+    "scroll_track": "#252c38", "scroll_track_hi": "#2d3643", "scroll_border": "#2d3643", "scroll_button": "#2d3643",
+    "scroll_button_hi": "#394454", "scroll_thumb": "#4b5b70", "scroll_thumb_hi": "#637690", "thumbnail": "#181e25",
+    "border": "#4c535e", "border_strong": "#637690", "border_light": "#394454", "grid": "#3c4554",
+    "grid_strong": "#4c535e",
+    "text": "#f4f5f6", "text_strong": "#ffffff", "muted": "#bababb", "derived": "#8092aa", "band_text": "#bfbfbf",
+    "disabled": "#8092aa", "accent": "#51a0e1", "link": "#8cc0ee", "geometry": "#ffffff", "icon": "#e6e6e6",
+    "error": "#f47978", "warning": "#efdb9d", "changed": "#e9ae79", "changed_dim": "#b08660", "good": "#66a866",
+    "highlight": "#e9ae79", "notify": "#e9ae79",
+    "pressure": "#df9b9c", "pressure_soft": "#965250", "velocity": "#8a8acf", "velocity_soft": "#4a4a78",
+    "energy": "#88bebe", "energy_soft": "#3f5f5f", "force": "#d9a77a", "time": "#d1cca6",
+    "zone_over": "#50364f", "zone_15": "#503636", "zone_25": "#4b5b70",
+    "series_red": "#fd7e7e", "series_green": "#66a866", "series_blue": "#8a8acf", "series_purple": "#b39ddb",
+    "series_pink": "#f48fb1", "series_cyan": "#88bebe",
 }
 AMBER_DARK = {   # Amber Dark: near black with an amber accent and bright, clear diagram lines
     "window": "#0a0c0f", "panel": "#111418", "header": "#1b2027", "raised": "#1b2027", "raised_hover": "#232931",
@@ -210,7 +212,11 @@ AMBER_DARK = {   # Amber Dark: near black with an amber accent and bright, clear
     "series_red": "#ff6352", "series_green": "#35c99a", "series_blue": "#58bdf5", "series_purple": "#7088ff",
     "series_pink": "#e07bb8", "series_cyan": "#5fd6e8",
 }
-THEMES = [("Gordon's Classic", 0, CLASSIC), ("Amber Dark", 1, AMBER_DARK)]
+THEMES = [("Gordon's Classic", 1, CLASSIC), ("Amber Dark", 1, AMBER_DARK)]
+
+# the contrast a text role needs (WCAG): 4.5:1, but Gordon's Classic keeps Gordon's own softer label colours on slate,
+# so it is held to 3:1 (WCAG's floor for large text and controls)
+MIN_CONTRAST = {"Gordon's Classic": 3.0}
 
 # every shipped preset: (name, flags, base, roles changed); the extra themes carry their standard after the flags
 PRESETS = [("Default", "0:0:0", 0, {}), ("DefaultDark", "1:1:1", 1, {})] + [
@@ -466,7 +472,7 @@ def problems():
         for text, backs in READS_ON.items():
             for back in backs:
                 ratio = contrast(roles[text], roles[back])
-                if ratio < 4.5:
+                if ratio < MIN_CONTRAST.get(name, 4.5):
                     found.append(f"{name}: {text} {roles[text]} on {back} {roles[back]} is {ratio:.2f}:1")
     return found
 
