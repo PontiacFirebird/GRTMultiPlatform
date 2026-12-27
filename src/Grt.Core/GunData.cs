@@ -83,25 +83,36 @@ public static class GunData
         gun.Name == (load.Get("gun", "GunName") ?? "") && SameValues(gun, load);
 
     /// <summary>Matches without the gun name: the load has every value this gun carries, whatever it is named.</summary>
-    public static bool SameValues(GunSettings gun, LoadDocument load)
+    public static bool SameValues(GunSettings gun, LoadDocument load) => Differences(gun, load).Count == 0;
+
+    /// <summary>What keeps <see cref="SameValues"/> false, in the grid's order: (section, input) for a caliber input or a
+    /// gun number, ("caliberfile", "") for the cartridge drawing, ("gun", "leakagegroup") for the gas leaks. Empty: the
+    /// same values.</summary>
+    public static IReadOnlyList<(string Section, string Name)> Differences(GunSettings gun, LoadDocument load)
     {
+        var diffs = new List<(string, string)>();
         var root = Root(gun.Data.Snapshot());
         foreach (var i in Find(root, "caliber")?.Elements("input").Where(i => !Measured.IsMark(Attr(i, "name")) && !IsPs(i)) ?? [])
         {
             var value = Uri.UnescapeDataString(Attr(i, "value"));
-            if (load.Get("caliber", Attr(i, "name")) is not { } mine) return false;
-            var same = Attr(i, "type") is "decimal" or "integer" ? GrtLoad.Val(value) == GrtLoad.Val(mine) : value == mine;
-            if (!same) return false;
+            var mine = load.Get("caliber", Attr(i, "name"));
+            var same = mine != null
+                && (Attr(i, "type") is "decimal" or "integer" ? GrtLoad.Val(value) == GrtLoad.Val(mine) : value == mine);
+            if (!same) diffs.Add(("caliber", Attr(i, "name")));
         }
-        if (GunNumbers.Any(n => gun.Data.Get("gun", n) is { } v && GrtLoad.Val(v) != load.GetNumber("gun", n))) return false;
+        foreach (var n in GunNumbers)
+            if (gun.Data.Get("gun", n) is { } v && GrtLoad.Val(v) != load.GetNumber("gun", n)) diffs.Add(("gun", n));
         var loadRoot = Root(load.Snapshot());
-        if (Find(root, "caliberfile") is { } file && !Vars(file).SequenceEqual(Vars(Find(loadRoot, "caliberfile")))) return false;
-        return (Leaks(root), Leaks(loadRoot)) switch
+        if (Find(root, "caliberfile") is { } file && !Vars(file).SequenceEqual(Vars(Find(loadRoot, "caliberfile"))))
+            diffs.Add(("caliberfile", ""));
+        var sameLeaks = (Leaks(root), Leaks(loadRoot)) switch
         {
             (null, null) => true,
             ({ } a, { } b) => Inputs(a).SequenceEqual(Inputs(b)),   // as GRT reads them: file whitespace and units don't count
             _ => false,
         };
+        if (!sameLeaks) diffs.Add(("gun", "leakagegroup"));
+        return diffs;
     }
 
     static XDocument Shell() => new(

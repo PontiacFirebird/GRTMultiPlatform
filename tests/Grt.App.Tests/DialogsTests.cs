@@ -40,6 +40,31 @@ public sealed class DialogsTests
 
     static readonly Avalonia.Platform.Storage.FilePickerFileType Load = new("GRT Load") { Patterns = ["*.grtload"] };
 
+    // Save as offered one "load" type holding both names, so the Mac's File format menu kept every save .grtload.
+    [Theory]
+    [InlineData("308 Win.grtload", "grtload", ".grtload", ".gmpload")]
+    [InlineData("308 Win.gmpload", "gmpload", ".gmpload", ".grtload")]
+    [InlineData("308 Win.GMPLOAD", "gmpload", ".gmpload", ".grtload")]
+    [InlineData("308 Win", "grtload", ".grtload", ".gmpload")]
+    public void SaveLoad_OneFileTypePerExtension_TheNamesOwnFirst(string suggested, string defaultExt, string first, string second)
+    {
+        var (choices, ext) = Dialogs.LoadSaveChoices(suggested);
+        Assert.Equal(defaultExt, ext);
+        Assert.Equal([["*" + first], ["*" + second]], choices.Select(c => c.Patterns!.ToArray()));
+        Assert.Equal(Strings.Format("FileType_LoadAs", first), choices[0].Name);
+        // a name the user types with the other extension keeps it
+        Assert.Equal("/l/a" + second, Dialogs.WithExtension("/l/a" + second, ext, choices));
+    }
+
+    [Fact]
+    public void GunNoMatch_Buttons_UpdateFirst_OnlyWhenASavedGunHasTheName()
+    {
+        Assert.Equal([GunNoMatchChoice.AddToDb, GunNoMatchChoice.Select, GunNoMatchChoice.Cancel], Dialogs.GunNoMatchChoices(true, false));
+        Assert.Equal([GunNoMatchChoice.AddToDb, GunNoMatchChoice.Cancel], Dialogs.GunNoMatchChoices(false, false));
+        Assert.Equal([GunNoMatchChoice.Update, GunNoMatchChoice.AddToDb, GunNoMatchChoice.Select, GunNoMatchChoice.Cancel],
+            Dialogs.GunNoMatchChoices(true, true));
+    }
+
     [Fact]
     public void SavedName_WithNoExtension_GetsTheFileTypesExtension()
     {

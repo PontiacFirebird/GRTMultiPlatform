@@ -1459,6 +1459,72 @@ public sealed class DocumentViewModelTests : IDisposable
         Assert.Equal("Renamed Gun", d.GunDbs[1].Selected!.Name);
     }
 
+    // A saved gun with the load's gun name but other values: "No exact match" then "Add to database" could only
+    // refuse the name. The question says what differs and offers to update the saved gun.
+    [SampleFact]
+    public async Task GunDb_SameNameOtherValues_SaysWhatDiffers_UpdatesTheSavedGun()
+    {
+        using var u = new TempUserDb();
+        var doc = _ws.Open(Samples.First);
+        const string name = "6.5 Creedmoor - Tika T3X";
+        doc.Set("gun", "GunName", name);
+        u.Db.Add("gun", DbEntry.Blank("gun").With("name", name).With("data", GunData.FromLoad(doc, name)));
+        doc.Set("gun", "xe", "1");   // the load changed after the gun was saved
+        var d = new FakeDialogs { OnEditGun = e => { Assert.Equal(name, e.Name); return true; } };
+        d.GunNoMatch.Enqueue(GunNoMatchChoice.Update);
+        var vm = new DocumentViewModel(_ws, doc, _noDb, u.Db, d, Inline);
+
+        await vm.GunDbCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Format("GunDb_SameNameOtherValues", name, Strings.Get("Field_gun_xe")), Assert.Single(d.Asked));
+        Assert.True(Assert.Single(d.GunNoMatchCanUpdate));
+        var saved = Assert.Single(u.Db.Entries("gun"));
+        Assert.Equal(name, saved.Get("name"));
+        Assert.True(GunData.Matches(GunData.Read(saved.Get("data"))!, doc));
+        Assert.Equal(name, Assert.Single(d.GunDbs).Selected!.Name);
+
+        await vm.GunDbCommand.ExecuteAsync(null);   // now it matches: no question
+        Assert.Single(d.Asked);
+    }
+
+    [SampleFact]
+    public async Task GunDb_SameNameOtherValues_Choose_StartsAtThatGun_ChangesNothing()
+    {
+        using var u = new TempUserDb();
+        var doc = _ws.Open(Samples.First);
+        doc.Set("gun", "GunName", "Tika");
+        var data = GunData.FromLoad(doc, "Tika");
+        u.Db.Add("gun", DbEntry.Blank("gun").With("name", "Tika").With("data", data));
+        doc.Set("gun", "xe", "1");
+        var d = new FakeDialogs();
+        d.GunNoMatch.Enqueue(GunNoMatchChoice.Select);
+        var vm = new DocumentViewModel(_ws, doc, _noDb, u.Db, d, Inline);
+
+        await vm.GunDbCommand.ExecuteAsync(null);
+
+        Assert.Equal("Tika", Assert.Single(d.GunDbs).Selected!.Name);
+        Assert.Equal(data, Assert.Single(u.Db.Entries("gun")).Get("data"));
+        Assert.Equal("1", doc.Get("gun", "xe"));
+    }
+
+    [SampleFact]
+    public async Task GunDb_NoMatch_OtherName_DoesNotOfferUpdate()
+    {
+        using var u = new TempUserDb();
+        var doc = _ws.Open(Samples.First);
+        u.Db.Add("gun", DbEntry.Blank("gun").With("name", "Someone else's").With("data", GunData.FromLoad(doc, "Someone else's")));
+        doc.Set("gun", "GunName", "My Rifle");
+        doc.Set("gun", "xe", "1");
+        var d = new FakeDialogs();
+        var vm = new DocumentViewModel(_ws, doc, _noDb, u.Db, d, Inline);
+
+        await vm.GunDbCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Format("Db_NoMatch", "My Rifle"), Assert.Single(d.Asked));
+        Assert.False(Assert.Single(d.GunNoMatchCanUpdate));
+        Assert.True(Assert.Single(d.GunNoMatchCanSelect));
+    }
+
     [SampleFact]
     public async Task GunDb_NoMatch_Cancel_SavesNothing_OpensNothing()
     {

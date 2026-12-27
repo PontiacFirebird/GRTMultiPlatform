@@ -1697,18 +1697,24 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         if (!gunDb.SelectMatch() && gunDb.UserError == null)
         {
             var gunName = Document.Get("gun", "GunName");
-            // Worded as the caliber, projectile and propellant question (GRT's kAlertNoExactMatchAddToDb)
-            var choice = await _dialogs.AskGunNoMatchAsync(
-                string.IsNullOrWhiteSpace(gunName) ? Strings.Get("GunDb_NoMatchUnnamed") : Strings.Format("Db_NoMatch", gunName),
-                gunDb.Rows.Count > 0);
+            // Worded as the caliber, projectile and propellant question (GRT's kAlertNoExactMatchAddToDb).
+            // A saved gun of the load's name with other values says what differs and offers to update it: adding
+            // the load's gun can't take a name that is in use.
+            var sameName = gunDb.SameName;
+            var message = sameName != null
+                ? Strings.Format("GunDb_SameNameOtherValues", sameName.Name, string.Join(", ", gunDb.SameNameDifferences()))
+                : string.IsNullOrWhiteSpace(gunName) ? Strings.Get("GunDb_NoMatchUnnamed") : Strings.Format("Db_NoMatch", gunName);
+            var choice = await _dialogs.AskGunNoMatchAsync(message, gunDb.Rows.Count > 0, sameName?.Settings != null);
             if (choice == GunNoMatchChoice.Cancel) return;
-            if (choice == GunNoMatchChoice.AddToDb)
+            if (choice is GunNoMatchChoice.AddToDb or GunNoMatchChoice.Update)
             {
-                await gunDb.ImportFromLoadAsync();
+                if (choice == GunNoMatchChoice.Update) await gunDb.UpdateFromLoadAsync();
+                else await gunDb.ImportFromLoadAsync();
                 if (gunDb.Selected == null && gunDb.UserError == null) return;   // the editor was cancelled
                 // The load takes the saved gun (its name, and any edits), so the next open matches it.
                 if (gunDb.Selected != null) await gunDb.ApplyAsync();
             }
+            else if (sameName != null) gunDb.Selected = sameName;   // Choose from database: starts at the gun of that name
         }
         await _dialogs.ShowGunDbAsync(gunDb);
         await TellNewLoadAsync();   // a gun brings its cartridge

@@ -90,8 +90,49 @@ public sealed partial class GunDbViewModel : ObservableObject
             ?? Rows.Where(r => r.Settings is { } s && GunData.SameValues(s, _load))
                 .OrderBy(r => string.Equals(OriginalName(r.Name), original, StringComparison.OrdinalIgnoreCase) ? 0 : 1).FirstOrDefault()
             ?? (original != name ? Rows.FirstOrDefault(r => string.Equals(r.Name, original, StringComparison.OrdinalIgnoreCase)) : null);
+        SameName = Selected == null
+            ? Rows.FirstOrDefault(r => string.Equals(r.Name.Trim(), name.Trim(), StringComparison.OrdinalIgnoreCase))
+            : null;
         return Selected != null;
     }
+
+    /// <summary>After a SelectMatch that found none: the saved gun with the load's gun name (its values differ), else
+    /// null. The no-match question then says so and offers to update it, as adding the load's gun can't take its name.</summary>
+    public GunRow? SameName { get; private set; }
+
+    /// <summary>What differs between <see cref="SameName"/> and the load, as the grid names it ("Case volume, Barrel
+    /// length"); empty when there is no such gun or its data can't be read.</summary>
+    public IReadOnlyList<string> SameNameDifferences() =>
+        _load != null && SameName?.Settings is { } gun
+            ? GunData.Differences(gun, _load).Select(d => DifferenceLabel(d.Section, d.Name)).Distinct().ToList()
+            : [];
+
+    static string DifferenceLabel(string section, string name) => (section, name) switch
+    {
+        ("caliberfile", _) => Strings.Get("Arrangement_Drawing"),
+        ("gun", "leakagegroup") => Strings.Get("Grid_Leakage"),
+        _ when Strings.Find($"Field_{section}_{name}") is { } label => label,
+        _ => name,
+    };
+
+    /// <summary>"Update the saved gun" from the no-match prompt: <see cref="SameName"/> in the editor with the load's
+    /// values (what the gun had and the load doesn't carry is kept), saved over it on OK and selected.</summary>
+    public Task UpdateFromLoadAsync() => Guard(async () =>
+    {
+        if (_load == null || SameName is not { } row) return null;
+        var entry = row.Entry.With("data", GunData.FromLoad(_load, row.Name, row.Entry.Get("data")));
+        if (await EditUniqueAsync(GunEditMode.Edit, entry, row.Entry) is not { } edited) return null;
+        try
+        {
+            return _user.Update(Table, row.Entry, edited);
+        }
+        catch (UserEntryGoneException)
+        {
+            return await _dialogs.ConfirmAsync(Strings.Get("UserDb_Gone"), Strings.Get("Editor_Save"))
+                ? AddGun(edited)
+                : null;
+        }
+    });
 
     /// <summary>The name without trailing " CopyN" parts (as FreeName adds them): "Krieger-1 Copy1" → "Krieger-1".</summary>
     internal static string OriginalName(string name) => CopySuffix().Replace(name.Trim(), "");

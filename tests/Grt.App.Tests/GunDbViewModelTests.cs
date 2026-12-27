@@ -370,6 +370,44 @@ public class GunDbViewModelTests
         Assert.Equal("Krieger-1", vm.Selected!.Name);
     }
 
+    [SampleFact]
+    public void SameName_OtherValues_NamesWhatDiffers()
+    {
+        using var u = new TempUserDb();
+        var load = _ws.Open(Samples.First);
+        u.Db.Add("gun", Gun(load, "Krieger-1"));
+        load.Set("gun", "GunName", "krieger-1");   // names are keys without case
+        load.Set("gun", "xe", "1");
+        load.Set("caliber", "casevol", "1");
+        var vm = Vm(u, load, new FakeDialogs());
+
+        Assert.False(vm.SelectMatch());
+        Assert.Equal("Krieger-1", vm.SameName!.Name);
+        Assert.Equal([Strings.Get("Field_caliber_casevol"), Strings.Get("Field_gun_xe")], vm.SameNameDifferences());
+
+        load.Set("gun", "GunName", "Other");
+        vm = Vm(u, load, new FakeDialogs());
+        Assert.False(vm.SelectMatch());
+        Assert.Null(vm.SameName);
+        Assert.Empty(vm.SameNameDifferences());
+    }
+
+    [SampleFact]
+    public async Task UpdateFromLoad_EditorCancelled_KeepsTheSavedGun()
+    {
+        using var u = new TempUserDb();
+        var load = _ws.Open(Samples.First);
+        var saved = u.Db.Add("gun", Gun(load, load.Get("gun", "GunName") ?? ""));
+        load.Set("gun", "xe", "1");
+        var vm = Vm(u, load, new FakeDialogs { OnEditGun = _ => false });
+        Assert.False(vm.SelectMatch());
+
+        await vm.UpdateFromLoadAsync();
+
+        Assert.Null(vm.Selected);
+        Assert.Equal(saved.Get("data"), Assert.Single(u.Db.Entries("gun")).Get("data"));
+    }
+
     [Theory]
     [InlineData("Krieger-1 Copy1", "Krieger-1")]
     [InlineData("Krieger-1 Copy1 Copy3", "Krieger-1")]

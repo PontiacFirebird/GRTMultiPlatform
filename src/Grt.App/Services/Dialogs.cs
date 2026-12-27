@@ -188,14 +188,27 @@ public sealed class Dialogs : IDialogs
     public async Task<string?> SaveLoadAsync(string suggestedName, string? startFolder)
     {
         var storage = _owner().StorageProvider;
+        var (choices, defaultExtension) = LoadSaveChoices(suggestedName);
         return await SavePathAsync(storage, new FilePickerSaveOptions
         {
             Title = Strings.Plain("Cmd_SaveAs"),
             SuggestedStartLocation = await Folder(storage, startFolder),
             SuggestedFileName = suggestedName,
-            DefaultExtension = "grtload",
-            FileTypeChoices = [GrtLoad],
+            DefaultExtension = defaultExtension,
+            FileTypeChoices = choices,
         });
+    }
+
+    /// <summary>Save as's file types: one per load extension (.grtload, .gmpload), so the Mac's File format menu can
+    /// switch between them; one type holding both kept every Mac save .grtload. The suggested name's own extension
+    /// comes first and is the default (.grtload for a name without one).</summary>
+    internal static (FilePickerFileType[] Choices, string DefaultExtension) LoadSaveChoices(string suggestedName)
+    {
+        var own = GrtLoadFile.ExtensionOf(suggestedName);
+        var first = GrtLoadFile.Extensions.First(e => e.Equals(own, StringComparison.OrdinalIgnoreCase));
+        FilePickerFileType[] choices = [.. GrtLoadFile.Extensions.OrderBy(e => e == first ? 0 : 1)
+            .Select(e => new FilePickerFileType(Strings.Format("FileType_LoadAs", e)) { Patterns = ["*" + e] })];
+        return (choices, first.TrimStart('.'));
     }
 
     public async Task<string?> OpenProjectAsync(string? startFolder)
@@ -333,19 +346,28 @@ public sealed class Dialogs : IDialogs
         return await w.ShowDialog<int?>(Top()) == 0;
     }
 
-    public async Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect)
+    public async Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect, bool canUpdate = false)
     {
-        GunNoMatchChoice[] choices = canSelect
-            ? [GunNoMatchChoice.AddToDb, GunNoMatchChoice.Select, GunNoMatchChoice.Cancel]
-            : [GunNoMatchChoice.AddToDb, GunNoMatchChoice.Cancel];
+        GunNoMatchChoice[] choices = [.. GunNoMatchChoices(canSelect, canUpdate)];
         var labels = choices.Select(c => c switch
         {
+            GunNoMatchChoice.Update => Strings.Get("GunDb_UpdateSaved"),
             GunNoMatchChoice.AddToDb => Strings.Get("Cmd_AddToDb"),
             GunNoMatchChoice.Select => Strings.Get("GunDb_SelectFromDb"),
             _ => Strings.Get("Cancel"),
         }).ToArray();
         var i = await new PromptWindow(Strings.Get("AppTitle"), message, labels).ShowDialog<int?>(Top());
         return i is { } n ? choices[n] : GunNoMatchChoice.Cancel;
+    }
+
+    /// <summary>The no-match question's buttons in order: Update the saved gun (a saved gun has the load's name),
+    /// Add to database, Choose from database… (guns are saved), Cancel.</summary>
+    internal static IEnumerable<GunNoMatchChoice> GunNoMatchChoices(bool canSelect, bool canUpdate)
+    {
+        if (canUpdate) yield return GunNoMatchChoice.Update;
+        yield return GunNoMatchChoice.AddToDb;
+        if (canSelect) yield return GunNoMatchChoice.Select;
+        yield return GunNoMatchChoice.Cancel;
     }
 
     public async Task<string?> PickColourAsync(string hex) =>

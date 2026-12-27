@@ -18,7 +18,7 @@ public enum DuplicateChoice { Add, ShowSimilar, ShowAll, Cancel }
 public enum CalibrationSaveChoice { Update, Copy, Cancel }
 
 /// <summary>The answer when the load's gun isn't in the Gun Database: add it, pick a saved gun, or nothing.</summary>
-public enum GunNoMatchChoice { AddToDb, Select, Cancel }
+public enum GunNoMatchChoice { AddToDb, Select, Cancel, Update }
 
 /// <summary>The update window's buttons.</summary>
 public enum UpdateChoice { Close, Download, Discord }
@@ -77,7 +77,7 @@ public interface IDialogs
     /// <summary>True when the user chose <paramref name="yes"/>.</summary>
     Task<bool> ConfirmAsync(string message, string yes);
     /// <summary>The Gun Database's no-match question; Select is offered only when <paramref name="canSelect"/>.</summary>
-    Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect);
+    Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect, bool canUpdate = false);
     /// <summary>A name field's "No exact match" (GRT's OpenFind): Add to DB, Show similar, Show all or Cancel.</summary>
     Task<DuplicateChoice> AskNoMatchAsync(string name);
     /// <summary>GRT's "Close Tab?" with the tab's full title: true for Yes, false for Back.</summary>

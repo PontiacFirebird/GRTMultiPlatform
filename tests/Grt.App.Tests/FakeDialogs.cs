@@ -166,11 +166,13 @@ public sealed class FakeDialogs : IDialogs
     /// <summary>Answers to the Gun Database's no-match question (default Cancel), and whether Select was offered.</summary>
     public Queue<GunNoMatchChoice> GunNoMatch { get; } = new();
     public List<bool> GunNoMatchCanSelect { get; } = new();
+    public List<bool> GunNoMatchCanUpdate { get; } = new();
 
-    public Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect)
+    public Task<GunNoMatchChoice> AskGunNoMatchAsync(string message, bool canSelect, bool canUpdate = false)
     {
         Asked.Add(message);
         GunNoMatchCanSelect.Add(canSelect);
+        GunNoMatchCanUpdate.Add(canUpdate);
         return Task.FromResult(GunNoMatch.Count > 0 ? GunNoMatch.Dequeue() : GunNoMatchChoice.Cancel);
     }
 
