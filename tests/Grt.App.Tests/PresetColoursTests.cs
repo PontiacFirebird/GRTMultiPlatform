@@ -28,7 +28,7 @@ public sealed class PresetColoursTests
     public void Shipped_Themes_Dark()
     {
         var all = ColorPresets.Default().All;
-        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula"], PresetColours.ShippedNames);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "macOS Modern", "Winter is Coming"], PresetColours.ShippedNames);
         var classic = PresetColours.Of(all[2]);
         var amber = PresetColours.Of(all[3]);
         Assert.False(classic.Light);
@@ -43,6 +43,16 @@ public sealed class PresetColoursTests
         Assert.Equal("#1a1b26", tokyo.Hex("color_tabpanel_bg"));   // Tokyo Night's editor background
         Assert.Equal("#282a36", dracula.Hex("color_listbox_bg"));   // Dracula's background
         Assert.Equal("#4a2236", dracula.Hex("color_diagram_area_pmax"));
+        var mac = PresetColours.Of(all[6]);
+        var winter = PresetColours.Of(all[7]);
+        Assert.Equal(("macOS Modern", "Winter is Coming"), (all[6].Name, all[7].Name));
+        Assert.False(mac.Light);
+        Assert.False(winter.Light);
+        Assert.Equal("#232222", mac.Hex("color_tabpanel_bg"));
+        Assert.Equal("#232222", mac.Hex("color_listbox_bg"));
+        Assert.Equal("#011627", winter.Hex("color_listbox_bg"));   // Winter is Coming's background
+        Assert.False(UserColorPresets.IsValidName("macos modern", []));
+        Assert.False(UserColorPresets.IsValidName("WINTER IS COMING", []));
         Assert.False(UserColorPresets.IsValidName("tokyo night", []));
         Assert.False(UserColorPresets.IsValidName("DRACULA", []));
         Assert.False(UserColorPresets.IsValidName("gordon's classic", []));

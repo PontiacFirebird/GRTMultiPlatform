@@ -23,7 +23,7 @@ public sealed class ColourDialogTests
     {
         var presets = ColorPresets.Default();
         presets.Add("Mine", false, false, false, [new(presets.All[1].Values[0].Key, "#010203")]);
-        var vm = new AppearanceViewModel(presets, presets.Select, _dialogs) { Preset = 6 };
+        var vm = new AppearanceViewModel(presets, presets.Select, _dialogs) { Preset = 8 };
         return (presets, vm);
     }
 
@@ -33,7 +33,7 @@ public sealed class ColourDialogTests
         var (presets, vm) = Mine();
         _dialogs.ColourAnswers.Enqueue("#A0B0C0");
         await vm.PickColourCommand.ExecuteAsync(vm.Colours[0]);
-        Assert.Equal("#a0b0c0", presets.All[6].Values[0].Value);
+        Assert.Equal("#a0b0c0", presets.All[8].Values[0].Value);
         Assert.Equal("#a0b0c0", vm.Colours[0].Hex);
         Assert.Equal([("#010203")], _dialogs.ColoursAsked);
     }
@@ -44,7 +44,7 @@ public sealed class ColourDialogTests
         var (presets, vm) = Mine();
         _dialogs.ColourAnswers.Enqueue(null);
         await vm.PickColourCommand.ExecuteAsync(vm.Colours[0]);
-        Assert.Equal("#010203", presets.All[6].Values[0].Value);
+        Assert.Equal("#010203", presets.All[8].Values[0].Value);
         Assert.Null(vm.Error);
     }
 
@@ -70,7 +70,7 @@ public sealed class ColourDialogTests
             var swatch = window.GetVisualDescendantsOf<Border>().First(b => b.Name == "Swatch");
             swatch.RaiseEvent(new TappedEventArgs(InputElement.DoubleTappedEvent, null!));
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal("#445566", presets.All[6].Values[0].Value);
+            Assert.Equal("#445566", presets.All[8].Values[0].Value);
         }
         finally { window.Close(); }
     }

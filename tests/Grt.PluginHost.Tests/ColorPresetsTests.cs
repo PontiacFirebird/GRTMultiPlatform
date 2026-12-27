@@ -10,11 +10,11 @@ namespace Grt.PluginHost.Tests;
 public class ColorPresetsTests
 {
     [Fact]
-    public void Default_HasTheSixShippedPresets_DarkActive()
+    public void Default_HasTheEightShippedPresets_DarkActive()
     {
         var c = ColorPresets.Default();
-        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula" }, c.All.Select(p => p.Name));
-        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, c.All.Select(p => p.Id));
+        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "macOS Modern", "Winter is Coming" }, c.All.Select(p => p.Name));
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7 }, c.All.Select(p => p.Id));
         Assert.Equal(1, c.CurrentId);
         Assert.Equal("color_bar_bg", c.Current.Values[0].Key);
         Assert.Matches("^#[0-9a-f]{6}$", c.Current.Values[0].Value);
@@ -23,7 +23,7 @@ public class ColorPresetsTests
         Assert.All(c.All.Take(2), p => Assert.Null(p.Light));
         // the extra themes color the whole window and carry their standard: all dark
         Assert.All(c.All.Skip(2), p => Assert.Equal((true, true, true), (p.ColoredTabPanel, p.ColoredScrollbars, p.ColoredWindowBg)));
-        Assert.Equal(new bool?[] { false, false, false, false }, c.All.Skip(2).Select(p => p.Light));
+        Assert.Equal(new bool?[] { false, false, false, false, false, false }, c.All.Skip(2).Select(p => p.Light));
     }
 
     /// <summary>Every colour key either of GRT 2020.1892's two presets has; plugins and the app read them.</summary>
@@ -176,7 +176,7 @@ public class ColorPresetsTests
             + "color_window_text:Window: text colour:#ABCDEF;color_listbox_disclosure_active:Disclosure:000000";
         var c = ColorPresets.Default();
         c.SetUser([ColorPresets.ParseLine(0, grt)]);
-        var mine = c.Find(6)!;
+        var mine = c.Find(8)!;
         Assert.Equal(("Mine", true, false, true, (bool?)null), (mine.Name, mine.ColoredTabPanel, mine.ColoredScrollbars, mine.ColoredWindowBg, mine.Light));
         Assert.Equal(new[] { "color_bar_bg=#123456", "color_window_text=#ABCDEF", "color_listbox_disclosure_active=000000" },
             mine.Values.Select(kv => kv.Key + "=" + kv.Value));
@@ -248,8 +248,8 @@ public class ColorPresetsTests
 
         Assert.Equal(new[] { 0 }, seen);
         Assert.Equal("Default", c.Current.Name);
-        Assert.Null(c.Find(7));
-        Assert.Throws<ArgumentOutOfRangeException>(() => c.Select(7));
+        Assert.Null(c.Find(9));
+        Assert.Throws<ArgumentOutOfRangeException>(() => c.Select(9));
     }
 
     static IReadOnlyList<KeyValuePair<string, string>> Vals(params (string K, string V)[] v) =>
@@ -260,30 +260,30 @@ public class ColorPresetsTests
     public void UserPresets_AddReplaceRemove_ShippedStay()
     {
         var c = ColorPresets.Default();
-        Assert.Equal(6, c.ShippedCount);
+        Assert.Equal(8, c.ShippedCount);
         Assert.True(c.IsShipped(3));
         var mine = c.Add("Mine", false, true, false, Vals(("a", "#010203")));
-        Assert.Equal(6, mine.Id);
-        Assert.False(c.IsShipped(6));
-        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "Mine" }, c.All.Select(p => p.Name));
+        Assert.Equal(8, mine.Id);
+        Assert.False(c.IsShipped(8));
+        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "macOS Modern", "Winter is Coming", "Mine" }, c.All.Select(p => p.Name));
         var other = c.Add("Other", false, false, false, Vals());
         c.Select(other.Id);
 
         var seen = new List<string>();
         c.Changed += p => seen.Add(p.Name);
         c.Replace(mine with { Name = "Renamed" });   // not the current one: no Changed
-        Assert.Equal("Renamed", c.Find(6)!.Name);
+        Assert.Equal("Renamed", c.Find(8)!.Name);
         c.Replace(other with { Values = Vals(("b", "#ffffff")) });   // the current one: the plugins hear of it
         Assert.Equal(new[] { "Other" }, seen);
         Assert.Throws<InvalidOperationException>(() => c.Replace(c.All[1] with { Name = "X" }));
 
-        c.Remove(6);   // the later ids close up; the current stays the same preset
-        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6 }, c.All.Select(p => p.Id));
+        c.Remove(8);   // the later ids close up; the current stays the same preset
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8 }, c.All.Select(p => p.Id));
         Assert.Equal("Other", c.Current.Name);
-        Assert.Equal(6, c.CurrentId);
+        Assert.Equal(8, c.CurrentId);
         Assert.Throws<InvalidOperationException>(() => c.Remove(1));
         Assert.Throws<InvalidOperationException>(() => c.Remove(3));   // a shipped theme stays too
-        Assert.Throws<InvalidOperationException>(() => c.Remove(6));   // the current: pick another first
+        Assert.Throws<InvalidOperationException>(() => c.Remove(8));   // the current: pick another first
     }
 
     /// <summary>A user preset as GRT's cfg line ("Name:tab:scroll:winbg;key:description:#rrggbb;…"), and back.</summary>
@@ -302,11 +302,11 @@ public class ColorPresetsTests
     {
         var c = ColorPresets.Default();
         c.Add("Old", false, false, false, Vals());
-        c.Select(6);
+        c.Select(8);
         c.SetUser([new ColorPreset(0, "A", false, false, false, Vals()), new ColorPreset(0, "B", false, false, false, Vals())]);
-        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "A", "B" }, c.All.Select(p => p.Name));
-        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7 }, c.All.Select(p => p.Id));
-        c.Select(7);
+        Assert.Equal(new[] { "Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "macOS Modern", "Winter is Coming", "A", "B" }, c.All.Select(p => p.Name));
+        Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }, c.All.Select(p => p.Id));
+        c.Select(9);
         c.SetUser([]);
         Assert.Equal(1, c.CurrentId);   // its preset is gone: the standard, DefaultDark
     }
@@ -318,13 +318,13 @@ public class ColorPresetsTests
         var c = ColorPresets.Default();
         c.Add("A", false, false, false, Vals());
         c.Add("B", false, false, false, Vals());
-        c.Select(7);
+        c.Select(9);
         var seen = new List<(int, string)>();
         c.Changed += p => seen.Add((p.Id, p.Name));
-        c.Remove(6);
-        Assert.Equal(new[] { (6, "B") }, seen);
+        c.Remove(8);
+        Assert.Equal(new[] { (8, "B") }, seen);
         c.Add("C", false, false, false, Vals());
-        c.Remove(7);   // above the current: no Changed
+        c.Remove(9);   // above the current: no Changed
         Assert.Single(seen);
     }
 
@@ -337,7 +337,7 @@ public class ColorPresetsTests
         c.ListChanged += () => n++;
         var a = c.Add("A", false, false, false, Vals());
         c.Replace(a with { Name = "B" });
-        c.Remove(6);
+        c.Remove(8);
         c.SetUser([]);
         c.Select(0);   // a pick isn't a list change
         Assert.Equal(4, n);
@@ -361,7 +361,7 @@ public class ColorPresetsTests
             var c = ColorPresets.Default();
             var q = c.Add("Q", false, false, false, Vals(), light: true);
             c.SetUser(c.All.Skip(c.ShippedCount));
-            return q.Light == true && c.All[6].Light == true;
+            return q.Light == true && c.All[8].Light == true;
         }
     }
 }

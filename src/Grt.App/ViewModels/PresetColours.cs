@@ -18,7 +18,7 @@ public sealed class PresetColours
 
     static readonly ColorPresets Shipped = ColorPresets.Default();
 
-    /// <summary>Every shipped preset's name: Default, DefaultDark and the extra themes (Gordon's Classic, Amber Dark, Tokyo Night, Dracula).
+    /// <summary>Every shipped preset's name: Default, DefaultDark and the extra themes (Gordon's Classic, Amber Dark, Tokyo Night, Dracula, macOS Modern, Winter is Coming).
     /// No user preset may take one.</summary>
     public static IReadOnlyList<string> ShippedNames { get; } = Shipped.All.Select(p => p.Name).ToList();
 

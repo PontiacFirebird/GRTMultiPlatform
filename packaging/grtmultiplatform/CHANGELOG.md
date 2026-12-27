@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.50 (2026-12-26)
+
+- New: two more dark colour themes in **View ▸ Appearance**: **macOS Modern** (the warm greys of a Mac with its blue accent) and **Winter is Coming** (deep winter navy with icy blue, green and violet). Pick one, press Apply; both colour the window, tabs and scroll bars. A preset of your own that already had one of these names keeps its colours as "Name (2)"
+
 ## 1.1.49 (2026-12-26)
 
 - New: two more dark colour themes in **View ▸ Appearance**: **Tokyo Night** (deep navy with soft blue, violet and green) and **Dracula** (purple-grey with its pink, purple, cyan and green). Pick one, press Apply; both colour the window, tabs and scroll bars. A preset of your own that already had one of these names keeps its colours as "Name (2)"

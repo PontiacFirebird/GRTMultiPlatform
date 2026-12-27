@@ -256,8 +256,52 @@ DRACULA = {   # Dracula: the Dracula theme's published palette (MIT, see NOTICE)
     "series_red": "#ff5555", "series_green": "#50fa7b", "series_blue": "#8be9fd", "series_purple": "#bd93f9",
     "series_pink": "#ff79c6", "series_cyan": "#80ffea",
 }
+MACOS_MODERN = {   # macOS Modern: the "Ventura Xcode" dark palette of the macOS Modern VS Code theme (MIT, see NOTICE)
+    "window": "#353333", "panel": "#232222", "header": "#403e3e", "raised": "#403e3e", "raised_hover": "#4a4848",
+    "sunken": "#1e1d1d", "pressed": "#2a5478", "input": "#2c2c2b", "paper": "#232222", "plot": "#2c2c2b",
+    "block": "#2c2c2b", "tip": "#403e3e", "note": "#353333", "note_border": "#515151", "list": "#232222",
+    "list_alt": "#282727", "group": "#353333", "group_alt": "#383636", "stats": "#2c2c2b", "stats_alt": "#302f2f",
+    "sel_focus": "#464646", "sel_idle": "#3a3838", "mark": "#4a4224", "rubber": "#2a4a6e",
+    "selection": "#0a5fd0", "on_selection": "#ffffff", "update": "#0a5fd0",
+    "inactive_tab": "#2c2c2b", "project_tab": "#403e3e", "project_tab_off": "#2c2c2b",
+    "scroll_track": "#232222", "scroll_track_hi": "#2c2c2b", "scroll_border": "#101010", "scroll_button": "#353333",
+    "scroll_button_hi": "#403e3e", "scroll_thumb": "#5a5858", "scroll_thumb_hi": "#6e6e6e", "thumbnail": "#1e1d1d",
+    "border": "#101010", "border_strong": "#515151", "border_light": "#3e3c3c", "grid": "#353333",
+    "grid_strong": "#515151",
+    "text": "#dcdcdc", "text_strong": "#ffffff", "muted": "#b4b4b4", "derived": "#b0b0b0", "band_text": "#dedede",
+    "disabled": "#777777", "accent": "#4da3ff", "link": "#6bdfff", "geometry": "#d8c87c", "changed": "#cc9767",
+    "good": "#32d74b", "warning": "#ffc501", "error": "#ff7a70", "highlight": "#fe7ab2",
+    "icon": "#dedede", "icon_fade": "#403e3e", "icon_hover": "#128cff", "icon_hover_fade": "#2a5478",
+    "pressure": "#fe8170", "pressure_soft": "#4a2a26", "velocity": "#5aa9ff", "velocity_soft": "#1f3550",
+    "energy": "#abf2e4", "energy_soft": "#2e4540", "force": "#cc9767",
+    "zone_over": "#4a2626", "zone_15": "#4a3a22", "zone_25": "#2e3a4a",
+    "series_red": "#ff453a", "series_green": "#32d74b", "series_blue": "#128cff", "series_purple": "#b181ec",
+    "series_pink": "#fe7ab2", "series_cyan": "#6bdfff",
+}
+WINTER_IS_COMING = {   # Winter is Coming: the Dark Blue palette of the Winter is Coming VS Code theme (MIT, see NOTICE)
+    "window": "#010e1a", "panel": "#011627", "header": "#112233", "raised": "#0d304d", "raised_hover": "#123b5c",
+    "sunken": "#010e1a", "pressed": "#0a4a6e", "input": "#0b253a", "paper": "#011627", "plot": "#0b2942",
+    "block": "#0b2942", "tip": "#112233", "note": "#0b253a", "note_border": "#5f7e97", "list": "#011627",
+    "list_alt": "#031b2e", "group": "#0b253a", "group_alt": "#0e293f", "stats": "#0b2942", "stats_alt": "#0e2d47",
+    "sel_focus": "#103362", "sel_idle": "#0e293f", "mark": "#3a3a1a", "rubber": "#0c4994",
+    "selection": "#219fd5", "on_selection": "#011627", "update": "#219fd5",
+    "inactive_tab": "#010e1a", "project_tab": "#0d304d", "project_tab_off": "#011627",
+    "scroll_track": "#011627", "scroll_track_hi": "#0b253a", "scroll_border": "#122d42", "scroll_button": "#0b253a",
+    "scroll_button_hi": "#0d304d", "scroll_thumb": "#084d81", "scroll_thumb_hi": "#0c5f9e", "thumbnail": "#010e1a",
+    "border": "#122d42", "border_strong": "#5f7e97", "border_light": "#0e293f", "grid": "#0e293f",
+    "grid_strong": "#1d4466",
+    "text": "#a7dbf7", "text_strong": "#d6eeff", "muted": "#87a9cb", "derived": "#8fb3d6", "band_text": "#bce7ff",
+    "disabled": "#5f7e97", "accent": "#219fd5", "link": "#00bff9", "geometry": "#f7ecb5", "changed": "#ec9cd2",
+    "good": "#8dec95", "warning": "#ffca28", "error": "#ff6e6b", "highlight": "#d29ffc",
+    "icon": "#a7dbf7", "icon_fade": "#0d304d", "icon_hover": "#219fd5", "icon_hover_fade": "#03648a",
+    "pressure": "#ff6e6b", "pressure_soft": "#3a1a24", "velocity": "#00bff9", "velocity_soft": "#06324d",
+    "energy": "#8dec95", "energy_soft": "#163a2a", "force": "#f7ecb5",
+    "zone_over": "#3a1626", "zone_15": "#33301a", "zone_25": "#0e2d4a",
+    "series_red": "#ef5350", "series_green": "#8dec95", "series_blue": "#87aff4", "series_purple": "#d29ffc",
+    "series_pink": "#ec9cd2", "series_cyan": "#7fdbca",
+}
 THEMES = [("Gordon's Classic", 1, CLASSIC), ("Amber Dark", 1, AMBER_DARK), ("Tokyo Night", 1, TOKYO_NIGHT),
-          ("Dracula", 1, DRACULA)]
+          ("Dracula", 1, DRACULA), ("macOS Modern", 1, MACOS_MODERN), ("Winter is Coming", 1, WINTER_IS_COMING)]
 
 # the contrast a text role needs (WCAG): 4.5:1, but Gordon's Classic keeps Gordon's own softer label colours on slate,
 # so it is held to 3:1 (WCAG's floor for large text and controls)

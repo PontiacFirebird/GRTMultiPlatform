@@ -115,7 +115,7 @@ public sealed class ViewLookTests : IDisposable
             Assert.Equal(new ViewSizes(1.25, 0.9, 1.5), ViewLook.Current.Sizes);
             Assert.Equal(0, back.ColorPresets.CurrentId);
             Assert.True(ViewLook.Current.Light);
-            back.LoadViewLook(session with { ViewGuiTextSize = 9, ColorPresetActive = 7, ColorPresetActiveName = "Nope" });   // bad → 1 and DefaultDark
+            back.LoadViewLook(session with { ViewGuiTextSize = 9, ColorPresetActive = 9, ColorPresetActiveName = "Nope" });   // bad → 1 and DefaultDark
             Assert.Equal(new ViewSizes(1, 0.9, 1.5), ViewLook.Current.Sizes);
             Assert.Equal(1, back.ColorPresets.CurrentId);
             Assert.False(ViewLook.Current.Light);
@@ -131,7 +131,7 @@ public sealed class ViewLookTests : IDisposable
         var presets = ColorPresets.Default();
         var applied = new List<int>();
         var vm = new AppearanceViewModel(presets, applied.Add);
-        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula"], vm.Presets);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "macOS Modern", "Winter is Coming"], vm.Presets);
         Assert.Equal(1, vm.Preset);   // GRT's cfg: ColorPresetActive = 1
         vm.Preset = 0;
         Assert.Empty(applied);   // picking alone (then Cancel) changes nothing
