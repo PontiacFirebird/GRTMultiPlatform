@@ -223,8 +223,10 @@ public sealed partial class AppearanceViewModel : ObservableObject, IDisposable
         if (Picked is not { } p || !IsUserPreset) return;
         if (_dialogs != null && !await _dialogs.ConfirmAsync(Strings.Format("Look_DeleteConfirm", p.Name), Strings.Get("Look_Delete"))) return;
         if (Picked is not { } q || q.Name != p.Name || !IsUserPreset) return;   // changed in another editor meanwhile
-        if (_presets.CurrentId == q.Id) _apply(Math.Min(ViewLook.StandardPreset, _presets.ShippedCount - 1));
+        int? standard = _presets.CurrentId == q.Id ? Math.Min(ViewLook.StandardPreset, _presets.ShippedCount - 1) : null;
+        if (standard is { } s) _apply(s);
         _presets.Remove(q.Id);   // Sync picks the preset now in its place
+        if (standard is { } shown) Preset = shown;   // the one in use was deleted: show the standard now applied
     }
 
     /// <summary>GRT's Preset ▸ Append nonexisting standard colors: the standard's keys the preset lacks, at the end.</summary>

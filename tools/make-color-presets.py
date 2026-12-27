@@ -1,10 +1,11 @@
 # Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
-"""Writes GMP's two shipped colour presets, "Default" (light) and "DefaultDark", into
+"""Writes GMP's shipped colour presets, "Default" (light), "DefaultDark" and the two extra themes (THEMES), into
 src/Grt.PluginHost/ColorPresets.cfg (GRT's cfg format, empty descriptions), and a short plain-English label per colour
 key into src/Grt.PluginHost/ColorPresetLabels.txt (the descriptions a .colortheme export carries).
 Each preset is a small palette of roles (window, panel, text, accent, pressure, ...); every colour key is given a role.
 The script checks that every text role reads on the backgrounds it is drawn on (WCAG contrast 4.5:1 or more, in both
 presets) and stops without writing when one does not.
+An extra theme is Default or DefaultDark with some roles changed (its own colours, GMP's values).
 Standard library only. Run: python3 -I tools/make-color-presets.py   (--check: compare with the files, write nothing)"""
 import os
 import sys
@@ -164,6 +165,61 @@ ROLES = {
     "shot_selected":    ("#ffe680", "#ffe680"),
     "shot_text":        ("#dde1e6", "#dde1e6"),
 }
+
+
+# The extra shipped themes: (name, base, roles changed). base 0 builds on Default's roles, 1 on DefaultDark's.
+# Default and DefaultDark stay ids 0 and 1; these follow them, and the cfg line carries their standard (light or dark).
+CLASSIC = {   # Gordon's Classic: a light, classic Windows look in grey and steel blue, tooltip yellow tips
+    "window": "#e6e6e6", "panel": "#f0f0f0", "header": "#d6dfe9", "raised": "#f7f7f7", "raised_hover": "#dceaf8",
+    "sunken": "#d9d9d9", "pressed": "#c4ddf5", "input": "#ffffff", "paper": "#ffffff", "plot": "#ffffff",
+    "block": "#f5f5f5", "tip": "#ffffe1", "note": "#ffffe1", "note_border": "#d4d08a", "list": "#ffffff",
+    "list_alt": "#f2f5f9", "group": "#dbe4ee", "group_alt": "#e3eaf2", "stats": "#e6eee0", "stats_alt": "#ecf2e7",
+    "sel_focus": "#cce4fb", "sel_idle": "#dcdcdc", "mark": "#fff3a8", "selection": "#0067c0",
+    "inactive_tab": "#dcdcdc", "project_tab": "#d0e1f4", "project_tab_off": "#e6edf6",
+    "scroll_track": "#efefef", "scroll_track_hi": "#e4e4e4", "scroll_border": "#d6d6d6", "scroll_button": "#e4e4e4",
+    "scroll_button_hi": "#d2d2d2", "scroll_thumb": "#bdbdbd", "scroll_thumb_hi": "#a0a0a0", "thumbnail": "#c8c8c8",
+    "border": "#b4b4b4", "border_strong": "#828282", "grid": "#dedede", "grid_strong": "#bcbcbc",
+    "text": "#000000", "text_strong": "#000000", "muted": "#4d4d4d", "band_text": "#3c3c3c", "disabled": "#8c8c8c",
+    "accent": "#0067c0", "link": "#0645ad", "geometry": "#00308a", "icon": "#2f5f99", "error": "#b00000",
+    "warning": "#6e4e00", "changed": "#874400",
+    "pressure": "#cc0000", "pressure_soft": "#f6c6c6", "velocity": "#0000c0", "velocity_soft": "#c6c6f2",
+    "energy": "#007000", "energy_soft": "#c2e4c2", "force": "#7a3d00", "time": "#4d4630",
+    "zone_over": "#ffd4d4", "zone_15": "#ffe4c8", "zone_25": "#ffffc8",
+    "series_red": "#e00000", "series_green": "#00a000", "series_blue": "#0050e0", "series_purple": "#8000c0",
+    "series_pink": "#d0007a", "series_cyan": "#008cb4",
+}
+AMBER_DARK = {   # Amber Dark: near black with an amber accent and bright, clear diagram lines
+    "window": "#0a0c0f", "panel": "#111418", "header": "#1b2027", "raised": "#1b2027", "raised_hover": "#232931",
+    "sunken": "#0e1114", "pressed": "#3a2c14", "input": "#14181d", "paper": "#111418", "plot": "#0e1013",
+    "block": "#171b21", "tip": "#171b21", "note": "#2a2316", "note_border": "#5a4520", "list": "#111418",
+    "list_alt": "#151920", "group": "#1a1f26", "group_alt": "#1d222a", "stats": "#1f2329", "stats_alt": "#22272e",
+    "sel_focus": "#3d2c10", "sel_idle": "#262b33", "mark": "#4a3a14", "rubber": "#4a3216",
+    "selection": "#f5a742", "on_selection": "#1b1203", "update": "#f5a742",
+    "inactive_tab": "#0d0f12", "project_tab": "#2c2214", "project_tab_off": "#15130f",
+    "scroll_track": "#0e1114", "scroll_track_hi": "#14181d", "scroll_border": "#20252d", "scroll_button": "#1b2027",
+    "scroll_button_hi": "#262c35", "scroll_thumb": "#2f3641", "scroll_thumb_hi": "#4a5260", "thumbnail": "#0a0c0f",
+    "border": "#20252d", "border_strong": "#2f3641", "border_light": "#1b2027", "grid": "#1c2027",
+    "grid_strong": "#2f3641",
+    "text": "#eceef2", "text_strong": "#ffffff", "muted": "#98a0ae", "derived": "#828a96", "band_text": "#c8cdd4",
+    "disabled": "#616976", "accent": "#f5a742", "link": "#f5b45c", "geometry": "#f2cf96", "changed": "#f2a93b",
+    "good": "#35c99a", "warning": "#ebd34b", "error": "#ff6352", "highlight": "#f5a742",
+    "icon": "#d6d9de", "icon_fade": "#3a3020", "icon_hover": "#f5a742", "icon_hover_fade": "#a86a1c",
+    "pressure": "#ff6352", "pressure_soft": "#4d2420", "velocity": "#58bdf5", "velocity_soft": "#1d3a4d",
+    "energy": "#35c99a", "energy_soft": "#17402f", "force": "#e0a874",
+    "zone_over": "#3d1a18", "zone_15": "#3a2614", "zone_25": "#33301a",
+    "series_red": "#ff6352", "series_green": "#35c99a", "series_blue": "#58bdf5", "series_purple": "#7088ff",
+    "series_pink": "#e07bb8", "series_cyan": "#5fd6e8",
+}
+THEMES = [("Gordon's Classic", 0, CLASSIC), ("Amber Dark", 1, AMBER_DARK)]
+
+# every shipped preset: (name, flags, base, roles changed); the extra themes carry their standard after the flags
+PRESETS = [("Default", "0:0:0", 0, {}), ("DefaultDark", "1:1:1", 1, {})] + [
+    (name, f"1:1:1:{1 - base}", base, changed) for name, base, changed in THEMES]
+
+
+def palette(base, changed):
+    """The roles' colours for one preset."""
+    return {role: changed.get(role, pair[base]) for role, pair in ROLES.items()}
 
 # every colour key the app and plugins read, and its role
 KEYS = {
@@ -399,25 +455,29 @@ def problems():
     for key, role in KEYS.items():
         if role not in ROLES:
             found.append(f"{key}: no role {role}")
-    for role, (light, dark) in ROLES.items():
-        for v in (light, dark):
+    for name, _, base, changed in PRESETS:
+        for role in changed:
+            if role not in ROLES:
+                found.append(f"{name}: no role {role}")
+        roles = palette(base, changed)
+        for role, v in roles.items():
             if len(v) != 7 or v[0] != "#" or v != v.lower() or any(ch not in "0123456789abcdef" for ch in v[1:]):
-                found.append(f"{role}: bad colour {v}")
-    for text, backs in READS_ON.items():
-        for back in backs:
-            for theme, name in ((0, "light"), (1, "dark")):
-                ratio = contrast(ROLES[text][theme], ROLES[back][theme])
+                found.append(f"{name}: {role}: bad colour {v}")
+        for text, backs in READS_ON.items():
+            for back in backs:
+                ratio = contrast(roles[text], roles[back])
                 if ratio < 4.5:
-                    found.append(f"{name}: {text} {ROLES[text][theme]} on {back} {ROLES[back][theme]} is {ratio:.2f}:1")
+                    found.append(f"{name}: {text} {roles[text]} on {back} {roles[back]} is {ratio:.2f}:1")
     return found
 
 
-def preset(name, flags, theme):
-    return f"ColorPreset = {name}:{flags};" + ";".join(f"{k}::{ROLES[KEYS[k]][theme]}" for k in sorted(KEYS))
+def preset(name, flags, base, changed):
+    roles = palette(base, changed)
+    return f"ColorPreset = {name}:{flags};" + ";".join(f"{k}::{roles[KEYS[k]]}" for k in sorted(KEYS))
 
 
 def cfg_text():
-    return "\n".join(["ColorPresetActive = 1", preset("Default", "0:0:0", 0), preset("DefaultDark", "1:1:1", 1)]) + "\n"
+    return "\n".join(["ColorPresetActive = 1"] + [preset(*p) for p in PRESETS]) + "\n"
 
 
 def labels_text():
@@ -438,7 +498,7 @@ def main():
     for path, text in outputs:
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    print(f"{len(KEYS)} keys, {len(ROLES)} roles")
+    print(f"{len(PRESETS)} presets, {len(KEYS)} keys, {len(ROLES)} roles")
     return 0
 
 

@@ -41,19 +41,19 @@ public sealed class ColourEditorTests : IDisposable
         vm.Preset = 0;
         _dialogs.TextAnswers.Enqueue("Mine");
         await vm.NewCommand.ExecuteAsync(null);
-        Assert.Equal(["Default", "DefaultDark", "Mine"], vm.Presets);
-        Assert.Equal(2, vm.Preset);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Mine"], vm.Presets);
+        Assert.Equal(4, vm.Preset);
         Assert.True(vm.IsUserPreset);
         var standard = presets.All[1];
-        Assert.Equal(UserColorPresets.CleanValues(standard.Values), presets.All[2].Values);
-        Assert.Equal(presets.All[2].Values.Select(kv => kv.Key), vm.Colours.Select(r => r.Key));
+        Assert.Equal(UserColorPresets.CleanValues(standard.Values), presets.All[4].Values);
+        Assert.Equal(presets.All[4].Values.Select(kv => kv.Key), vm.Colours.Select(r => r.Key));
 
         vm.Preset = 0;
         _dialogs.TextAnswers.Enqueue("  Light copy ");   // trimmed
         await vm.NewWithCopyCommand.ExecuteAsync(null);
-        Assert.Equal("Light copy", presets.All[3].Name);
-        Assert.Equal(UserColorPresets.CleanValues(presets.All[0].Values), presets.All[3].Values);
-        Assert.Equal(presets.All[0].ColoredWindowBg, presets.All[3].ColoredWindowBg);
+        Assert.Equal("Light copy", presets.All[5].Name);
+        Assert.Equal(UserColorPresets.CleanValues(presets.All[0].Values), presets.All[5].Values);
+        Assert.Equal(presets.All[0].ColoredWindowBg, presets.All[5].ColoredWindowBg);
         Assert.Equal(1, presets.CurrentId);   // nothing applied yet: still DefaultDark
     }
 
@@ -72,11 +72,11 @@ public sealed class ColourEditorTests : IDisposable
         var vm = Editor(presets);
         _dialogs.TextAnswers.Enqueue(name);
         await vm.NewCommand.ExecuteAsync(null);
-        Assert.Equal(3, presets.All.Count);
+        Assert.Equal(5, presets.All.Count);
         if (name != "") Assert.NotNull(vm.Error);
         _dialogs.TextAnswers.Enqueue(null);   // Cancel
         await vm.NewCommand.ExecuteAsync(null);
-        Assert.Equal(3, presets.All.Count);
+        Assert.Equal(5, presets.All.Count);
     }
 
     [Fact]
@@ -105,20 +105,20 @@ public sealed class ColourEditorTests : IDisposable
         var vm = Editor(presets);
         _dialogs.TextAnswers.Enqueue("Mine");
         await vm.NewCommand.ExecuteAsync(null);
-        var key = FirstKey(presets.All[2]);
-        var old = presets.All[2].Values[0].Value;
+        var key = FirstKey(presets.All[4]);
+        var old = presets.All[4].Values[0].Value;
         foreach (var bad in new[] { "red", "#12345", "#1234567", "123456", "#12345g", "" })
         {
             Assert.False(vm.SetColour(key, bad));
             Assert.NotNull(vm.Error);
-            Assert.Equal(old, presets.All[2].Values[0].Value);
+            Assert.Equal(old, presets.All[4].Values[0].Value);
         }
         Assert.True(vm.SetColour(key, " #ABCDEF "));
         Assert.Null(vm.Error);
-        Assert.Equal("#abcdef", presets.All[2].Values[0].Value);
+        Assert.Equal("#abcdef", presets.All[4].Values[0].Value);
         Assert.Equal("#abcdef", vm.Colours[0].Hex);
         Assert.False(vm.SetColour("NoSuchKey", "#000000"));
-        Assert.DoesNotContain(presets.All[2].Values, kv => kv.Key == "NoSuchKey");
+        Assert.DoesNotContain(presets.All[4].Values, kv => kv.Key == "NoSuchKey");
     }
 
     [Fact]
@@ -130,35 +130,35 @@ public sealed class ColourEditorTests : IDisposable
         var standard = presets.All[1];
         presets.Add("Mine", false, false, false,
             [new(standard.Values[0].Key, "#010203"), new(standard.Values[1].Key, "#040506")]);
-        Assert.Equal(["Default", "DefaultDark", "Mine"], vm.Presets);   // the editor follows the list
-        vm.Preset = 2;
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Mine"], vm.Presets);   // the editor follows the list
+        vm.Preset = 4;
 
         _dialogs.TextAnswers.Enqueue("Yours");
         await vm.RenameCommand.ExecuteAsync(null);
-        Assert.Equal("Yours", presets.All[2].Name);
-        Assert.Equal("Yours", vm.Presets[2]);
+        Assert.Equal("Yours", presets.All[4].Name);
+        Assert.Equal("Yours", vm.Presets[4]);
 
         _dialogs.Confirms.Enqueue(false);
         await vm.ResetColoursCommand.ExecuteAsync(null);
-        Assert.Equal("#010203", presets.All[2].Values[0].Value);
+        Assert.Equal("#010203", presets.All[4].Values[0].Value);
         _dialogs.Confirms.Enqueue(true);
         await vm.ResetColoursCommand.ExecuteAsync(null);
-        Assert.Equal(PresetColours.DefaultDark.Hex(standard.Values[0].Key), presets.All[2].Values[0].Value);
-        Assert.Equal(2, presets.All[2].Values.Count);
+        Assert.Equal(PresetColours.DefaultDark.Hex(standard.Values[0].Key), presets.All[4].Values[0].Value);
+        Assert.Equal(2, presets.All[4].Values.Count);
 
         vm.AppendStandardCommand.Execute(null);
-        Assert.Equal(UserColorPresets.CleanValues(standard.Values).Select(kv => kv.Key), presets.All[2].Values.Select(kv => kv.Key));
-        Assert.Equal(presets.All[2].Values.Count, vm.Colours.Count);
+        Assert.Equal(UserColorPresets.CleanValues(standard.Values).Select(kv => kv.Key), presets.All[4].Values.Select(kv => kv.Key));
+        Assert.Equal(presets.All[4].Values.Count, vm.Colours.Count);
 
         vm.Apply();
         _dialogs.Confirms.Enqueue(false);
         await vm.DeleteCommand.ExecuteAsync(null);
-        Assert.Equal(3, presets.All.Count);
+        Assert.Equal(5, presets.All.Count);
         _dialogs.Confirms.Enqueue(true);
         await vm.DeleteCommand.ExecuteAsync(null);   // the preset in use: the standard is applied first
-        Assert.Equal([2, 1], applied);
-        Assert.Equal(2, presets.All.Count);
-        Assert.Equal(["Default", "DefaultDark"], vm.Presets);
+        Assert.Equal([4, 1], applied);
+        Assert.Equal(4, presets.All.Count);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark"], vm.Presets);
         Assert.Equal(1, vm.Preset);
         Assert.Equal(1, presets.CurrentId);
     }
@@ -194,18 +194,18 @@ public sealed class ColourEditorTests : IDisposable
             vm.Apply();
         };
         await main.OpenAppearanceCommand.ExecuteAsync(null);
-        Assert.Equal(2, main.ColorPresets.CurrentId);
+        Assert.Equal(4, main.ColorPresets.CurrentId);
         Assert.Equal("#123456", ViewLook.Current.Colours.Hex(key));
 
         var file = Path.Combine(_tmp, "session.json");
         LastOpen.Write(file, main.LastOpen());
         var session = LastOpen.Read(file);
-        Assert.Equal(2, session.ColorPresetActive);
+        Assert.Equal(4, session.ColorPresetActive);
         var back = Main(ws, db);
         ViewLook.Current.Colours = PresetColours.DefaultDark;
         back.LoadViewLook(session);
-        Assert.Equal(["Default", "DefaultDark", "Mine"], back.ColorPresets.All.Select(p => p.Name));
-        Assert.Equal(2, back.ColorPresets.CurrentId);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Mine"], back.ColorPresets.All.Select(p => p.Name));
+        Assert.Equal(4, back.ColorPresets.CurrentId);
         Assert.Equal("#123456", ViewLook.Current.Colours.Hex(key));
 
         back.LoadViewLook(session with { ColorPresetsUser = ["Mine:0:0:0;" + key + "::nope"] });
@@ -213,7 +213,30 @@ public sealed class ColourEditorTests : IDisposable
         Assert.Equal(PresetColours.DefaultDark.Hex(key), ViewLook.Current.Colours.Hex(key));   // bad colour → standard
         back.LoadViewLook(session with { ColorPresetsUser = null });   // the preset is gone → DefaultDark
         Assert.Equal(1, back.ColorPresets.CurrentId);
-        Assert.Equal(2, back.ColorPresets.All.Count);
+        Assert.Equal(4, back.ColorPresets.All.Count);
+    }
+
+    /// <summary>The extra shipped themes restore by name; an older session (id only, two shipped presets then) keeps its
+    /// user preset; a user preset saved under a theme's name keeps its colours as "Name (2)".</summary>
+    [AvaloniaFact]
+    public void Themes_RestoreByName_OlderSessionsKeepTheirPreset()
+    {
+        using var ws = new Workspace(new Settings());
+        using var db = ReloadingDb.Open(Path.Combine(_tmp, "no-such.db"));
+        var main = Main(ws, db);
+        main.LoadViewLook(LastOpen.None with { ColorPresetActive = 3, ColorPresetActiveName = "Amber Dark" });
+        Assert.Equal("Amber Dark", main.ColorPresets.Current.Name);
+        Assert.False(ViewLook.Current.Light);
+        main.LoadViewLook(LastOpen.None with { ColorPresetActiveName = "Gordon's Classic" });
+        Assert.Equal("Gordon's Classic", main.ColorPresets.Current.Name);
+        Assert.True(ViewLook.Current.Light);
+
+        main.LoadViewLook(LastOpen.None with { ColorPresetActive = 2, ColorPresetsUser = ["Mine:0:0:0;color_diagram_bg::#000000"] });
+        Assert.Equal("Mine", main.ColorPresets.Current.Name);
+
+        var kept = UserColorPresets.Load(["Amber Dark:0:0:0;color_diagram_bg::#123456", "Amber Dark (2):0:0:0"]);
+        Assert.Equal(["Amber Dark (3)", "Amber Dark (2)"], kept.Select(p => p.Name));
+        Assert.Equal("#123456", kept[0].Values[0].Value);
     }
 
     /// <summary>Two Appearance windows (from sibling main windows) on one preset list keep in step; a delete
@@ -228,17 +251,17 @@ public sealed class ColourEditorTests : IDisposable
         await a.NewCommand.ExecuteAsync(null);
         _dialogs.TextAnswers.Enqueue("Two");
         await a.NewCommand.ExecuteAsync(null);
-        Assert.Equal(["Default", "DefaultDark", "One", "Two"], b.Presets);
-        b.Preset = 3;
-        a.Preset = 2;
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "One", "Two"], b.Presets);
+        b.Preset = 5;
+        a.Preset = 4;
         _dialogs.Confirms.Enqueue(true);
         await a.DeleteCommand.ExecuteAsync(null);
-        Assert.Equal(["Default", "DefaultDark", "Two"], b.Presets);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Two"], b.Presets);
         Assert.Equal("Two", b.Presets[b.Preset]);   // still the same preset, at its new id
         _dialogs.Confirms.Enqueue(true);
         await b.DeleteCommand.ExecuteAsync(null);
-        Assert.Equal(["Default", "DefaultDark"], presets.All.Select(p => p.Name));
-        Assert.Equal(["Default", "DefaultDark"], a.Presets);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark"], presets.All.Select(p => p.Name));
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark"], a.Presets);
     }
 
     /// <summary>An edit to the preset in use reaches the charts at once, as it reaches the plugins; Cancel
@@ -270,15 +293,15 @@ public sealed class ColourEditorTests : IDisposable
         presets.Add("mine", false, false, false, []);
         presets.Add("Other", false, false, false, []);
         var vm = Editor(presets);
-        vm.Preset = 2;
+        vm.Preset = 4;
         _dialogs.TextAnswers.Enqueue("Mine");
         await vm.RenameCommand.ExecuteAsync(null);
         Assert.Null(vm.Error);
-        Assert.Equal("Mine", presets.All[2].Name);
+        Assert.Equal("Mine", presets.All[4].Name);
         _dialogs.TextAnswers.Enqueue("OTHER");   // another preset's name still is refused
         await vm.RenameCommand.ExecuteAsync(null);
         Assert.NotNull(vm.Error);
-        Assert.Equal("Mine", presets.All[2].Name);
+        Assert.Equal("Mine", presets.All[4].Name);
     }
 
     /// <summary>The preset in use is kept by name, so a dropped session line before it doesn't pick
@@ -316,9 +339,9 @@ public sealed class ColourEditorTests : IDisposable
         var vm = Editor(presets);
         _dialogs.TextAnswers.Enqueue("Mine");
         await vm.NewCommand.ExecuteAsync(null);
-        Assert.False(presets.All[2].Light);
+        Assert.False(presets.All[4].Light);
         Assert.True(vm.SetColour("color_diagram_bg", "#ffffff"));
-        var colours = PresetColours.Of(presets.All[2]);
+        var colours = PresetColours.Of(presets.All[4]);
         Assert.False(colours.Light);
         Assert.False(colours.IsEdited("color_listbox_bg"));
         Assert.Equal(ChartPainter.Dark.Fg, ChartPainter.PaletteFor(colours).Fg);
@@ -327,7 +350,7 @@ public sealed class ColourEditorTests : IDisposable
         vm.Preset = 0;
         _dialogs.TextAnswers.Enqueue("Paper");
         await vm.NewWithCopyCommand.ExecuteAsync(null);
-        Assert.True(presets.All[3].Light);
+        Assert.True(presets.All[5].Light);
 
         var old = UserColorPresets.Load(["Paper:0:0:0;color_diagram_bg::#ffffff", "Night:0:0:0;color_diagram_bg::#000000"]);
         Assert.Equal([true, false], old.Select(p => p.Light));
@@ -339,7 +362,7 @@ public sealed class ColourEditorTests : IDisposable
         var presets = ColorPresets.Default();
         presets.Add("Mine", false, false, false, [new(FirstKey(presets.All[1]), "#010203")]);
         var vm = Editor(presets);
-        vm.Preset = 2;
+        vm.Preset = 4;
         var window = new AppearanceWindow { DataContext = vm };
         window.Show(); Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         try
@@ -348,7 +371,7 @@ public sealed class ColourEditorTests : IDisposable
             Assert.False(box.IsReadOnly);
             box.Text = "#a0b0c0";
             box.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Input.InputElement.LostFocusEvent));
-            Assert.Equal("#a0b0c0", presets.All[2].Values[0].Value);
+            Assert.Equal("#a0b0c0", presets.All[4].Values[0].Value);
             vm.Preset = 1; Avalonia.Threading.Dispatcher.UIThread.RunJobs();
             Assert.All(window.GetVisualDescendantsOf<TextBox>().Where(t => t.Text?.StartsWith('#') == true),
                 t => Assert.True(t.IsReadOnly));
@@ -362,7 +385,7 @@ public sealed class ColourEditorTests : IDisposable
         var presets = ColorPresets.Default();
         presets.Add("Mine", false, false, false, [new(FirstKey(presets.All[1]), "#010203")]);
         var vm = Editor(presets);
-        vm.Preset = 2;
+        vm.Preset = 4;
         var window = new AppearanceWindow { DataContext = vm };
         window.Show(); Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         try
@@ -370,8 +393,8 @@ public sealed class ColourEditorTests : IDisposable
             _dialogs.TextAnswers.Enqueue("Yours");
             await vm.RenameCommand.ExecuteAsync(null);
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            Assert.Equal(2, vm.Preset);
-            Assert.Equal(2, window.GetVisualDescendantsOf<ComboBox>().First().SelectedIndex);
+            Assert.Equal(4, vm.Preset);
+            Assert.Equal(4, window.GetVisualDescendantsOf<ComboBox>().First().SelectedIndex);
             Assert.NotEmpty(vm.Colours);
             Assert.True(vm.RenameCommand.CanExecute(null));
         }

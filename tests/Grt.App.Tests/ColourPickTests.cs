@@ -30,21 +30,21 @@ public sealed class ColourPickTests : IDisposable
     public void Switches_AreKept_ForAUserPreset_AndApplied_WhenInUse()
     {
         var presets = WithMine();
-        presets.Select(2);
+        presets.Select(4);
         var applied = new List<int>();
         var vm = Editor(presets, applied);
-        vm.Preset = 2;
+        vm.Preset = 4;
         Assert.True(vm.ColoredTabPanel);
         var changed = new List<string?>();
         vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
         vm.ColoredTabPanel = false;
         vm.ColoredScrollbars = false;
-        Assert.False(presets.All[2].ColoredTabPanel);
-        Assert.False(presets.All[2].ColoredScrollbars);
-        Assert.True(presets.All[2].ColoredWindowBg);
-        Assert.Equal([2, 2], applied);
+        Assert.False(presets.All[4].ColoredTabPanel);
+        Assert.False(presets.All[4].ColoredScrollbars);
+        Assert.True(presets.All[4].ColoredWindowBg);
+        Assert.Equal([4, 4], applied);
         Assert.Contains(nameof(AppearanceViewModel.ColoredTabPanel), changed);
-        Assert.Equal(presets.All[1].Values.Count, presets.All[2].Values.Count);   // colours untouched
+        Assert.Equal(presets.All[1].Values.Count, presets.All[4].Values.Count);   // colours untouched
     }
 
     [SampleFact]
@@ -64,11 +64,11 @@ public sealed class ColourPickTests : IDisposable
     public void Pick_MarksTheRows_InThePresetInUse()
     {
         var presets = WithMine();
-        presets.Select(2);
+        presets.Select(4);
         var vm = Editor(presets);
         vm.Preset = 0;
         var first = vm.Pick([new("color_window_text", ChromePart.Window), new("color_bar_bg", ChromePart.Window)]);
-        Assert.Equal(2, vm.Preset);
+        Assert.Equal(4, vm.Preset);
         Assert.Equal(["color_bar_bg", "color_window_text"], vm.Colours.Where(r => r.Marked).Select(r => r.Key).Order());
         Assert.Equal("color_window_text", first?.Key);
         Assert.Null(vm.Note);
@@ -102,7 +102,7 @@ public sealed class ColourPickTests : IDisposable
     {
         var presets = ColorPresets.Default();
         presets.Add("Bare", false, false, false, [new("color_bar_bg", "#101010")], light: false);
-        presets.Select(2);
+        presets.Select(4);
         var vm = Editor(presets);
         Assert.Null(vm.Pick([new("color_window_text", ChromePart.Always)]));
         Assert.Equal(Strings.Get("Look_PickMissing"), vm.Note);

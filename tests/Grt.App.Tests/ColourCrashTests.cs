@@ -42,14 +42,14 @@ public sealed class ColourCrashTests : IDisposable
             if (applied) { vm.Apply(); Dispatcher.UIThread.RunJobs(); }
             var boxes = window.GetVisualDescendantsOf<TextBox>().Where(t => t.Text?.StartsWith('#') == true && !t.IsReadOnly).ToList();
             Assert.True(boxes.Count > 2);
-            var key = presets.All[2].Values[1].Key;
+            var key = presets.All[4].Values[1].Key;
             var box = boxes[1];
             box.Focus(); Dispatcher.UIThread.RunJobs();
             box.SetCurrentValue(TextBox.TextProperty, "#A0B0C0");   // as typing does
             if (enter) box.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Enter });
             boxes[2].Focus();
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal("#a0b0c0", presets.All[2].Values.First(kv => kv.Key == key).Value);
+            Assert.Equal("#a0b0c0", presets.All[4].Values.First(kv => kv.Key == key).Value);
             Assert.Equal("#a0b0c0", box.Text);   // the box shows the kept value
             box.SetCurrentValue(TextBox.TextProperty, "nope"); box.Focus(); boxes[2].Focus();
             Dispatcher.UIThread.RunJobs();
@@ -58,7 +58,7 @@ public sealed class ColourCrashTests : IDisposable
             var again = window.GetVisualDescendantsOf<TextBox>().Where(t => t.Text?.StartsWith('#') == true && !t.IsReadOnly).ToList();
             again[3].Focus(); again[3].SetCurrentValue(TextBox.TextProperty, "#0a0b0c"); again[4].Focus();
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal("#0a0b0c", presets.All[2].Values[3].Value);
+            Assert.Equal("#0a0b0c", presets.All[4].Values[3].Value);
         }
         finally { window.Close(); }
     }

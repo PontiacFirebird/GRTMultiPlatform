@@ -18,6 +18,10 @@ public sealed class PresetColours
 
     static readonly ColorPresets Shipped = ColorPresets.Default();
 
+    /// <summary>Every shipped preset's name: Default, DefaultDark and the extra themes (Gordon's Classic, Amber Dark).
+    /// No user preset may take one.</summary>
+    public static IReadOnlyList<string> ShippedNames { get; } = Shipped.All.Select(p => p.Name).ToList();
+
     public static PresetColours Default { get; } = new(Shipped.All.First(p => p.Name == DefaultName), light: true);
     public static PresetColours DefaultDark { get; } = new(Shipped.All.First(p => p.Name == DefaultDarkName), light: false);
 
@@ -81,7 +85,7 @@ public sealed class PresetColours
         (p.ColoredTabPanel, p.ColoredScrollbars, p.ColoredWindowBg) == (c.ColoredTabPanel, c.ColoredScrollbars, c.ColoredWindowBg)
         && p.Values.Where(kv => IsHex(kv.Value)).All(kv => c._own.TryGetValue(kv.Key, out var v) && Same(v, kv.Value));
 
-    /// <summary>The two shipped presets by name; a user preset by the standard it keeps, and one without (older
+    /// <summary>Default and DefaultDark by name; an extra shipped theme or a user preset by the standard it keeps, and one without (older
     /// builds) is light when its diagram background (else its window background) is bright (likely: GRT keeps no such
     /// flag).</summary>
     public static bool IsLight(ColorPreset p)

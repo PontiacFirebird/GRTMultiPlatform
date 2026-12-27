@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.47 (2026-12-26)
+
+- New: two more colour themes in **View ▸ Appearance**: **Gordon's Classic**, a light look in the classic Windows greys and steel blue with yellow tips, and **Amber Dark**, a dark look with amber highlights. Pick one, press Apply; both colour the window, tabs and scroll bars. A preset of your own that already had one of these names keeps its colours as "Name (2)"
+
 ## 1.1.46 (2026-12-26)
 
 - Fixed: a load's **Shot group** tab now opens as you left it after you save, close and open the load again: the same zoom and position, so the pictures, the statistics box and notes keep their size on screen instead of growing and moving off the edge. Your zoom is saved with the load; a picture you never zoomed, or a load from Gordon's Reloading Tool, still opens fitted (#24, reported by Charlie)

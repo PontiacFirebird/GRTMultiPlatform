@@ -12,11 +12,10 @@ public static class UserColorPresets
     public const int MaxCount = 100, MaxNameLength = 64;
 
     /// <summary>A name the cfg line can hold (no ':' ';' '=' or control characters, at most 64 characters) and no
-    /// other preset already has (ignoring case; the two shipped names are always taken).</summary>
+    /// other preset already has (ignoring case; the shipped names are always taken).</summary>
     public static bool IsValidName(string? name, IEnumerable<string> taken) =>
         IsWellFormedName(name)
-        && !taken.Append(PresetColours.DefaultName).Append(PresetColours.DefaultDarkName)
-            .Any(t => string.Equals(t, name, StringComparison.OrdinalIgnoreCase));
+        && !taken.Concat(PresetColours.ShippedNames).Any(t => string.Equals(t, name, StringComparison.OrdinalIgnoreCase));
 
     static bool IsWellFormedName(string? name) =>
         name is { Length: > 0 and <= MaxNameLength } && name.Trim() == name
@@ -39,16 +38,30 @@ public static class UserColorPresets
     public static List<ColorPreset> Load(IReadOnlyList<string?>? lines)
     {
         var presets = new List<ColorPreset>();
+        var saved = (lines ?? []).Where(l => !string.IsNullOrEmpty(l)).Select(l => ColorPresets.ParseLine(0, l!).Name).ToList();
         foreach (var line in lines ?? [])
         {
             if (presets.Count == MaxCount) break;
             if (string.IsNullOrEmpty(line) || line.Contains('\n') || line.Contains('\r')) continue;
             var p = ColorPresets.ParseLine(0, line);
+            if (IsThemeName(p.Name)) p = p with { Name = FreeName(p.Name, presets.Select(q => q.Name).Concat(saved)) };
             if (!IsValidName(p.Name, presets.Select(q => q.Name))) continue;
             p = p with { Values = CleanValues(p.Values) };
             presets.Add(p with { Light = p.Light ?? PresetColours.IsLight(p) });
         }
         return presets;
+    }
+
+    // a user preset saved before a shipped theme took its name keeps its colors under "Name (2)" (a name no other
+    // saved line has)
+    static bool IsThemeName(string name) =>
+        PresetColours.ShippedNames.Skip(2).Any(t => string.Equals(t, name, StringComparison.OrdinalIgnoreCase));
+
+    static string FreeName(string name, IEnumerable<string> taken)
+    {
+        var list = taken.ToList();
+        for (int n = 2; ; n++)
+            if ($"{name} ({n})" is var free && IsValidName(free, list)) return free;
     }
 
     /// <summary>GRT's Color-Theme File (Export.. / Import.. in the Appearance window).</summary>

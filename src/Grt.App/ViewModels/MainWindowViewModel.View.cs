@@ -36,10 +36,13 @@ public sealed partial class MainWindowViewModel
         SelectPreset(ColorPresets.All.FirstOrDefault(p => p.Name == name)?.Id ?? ViewLook.StandardPreset);
     }
 
-    // the saved id's name, read before the bad lines are dropped: a shipped id, or its user line's (unchecked) name
+    // the saved id's name, read before the bad lines are dropped: a shipped id, or its user line's (unchecked) name.
+    // Only a session older than the saved name has just the id, and then two presets were shipped (no extra themes).
+    const int ShippedBeforeThemes = 2;
+
     string? NameOf(int? id, IReadOnlyList<string?>? userLines) =>
         id is not { } i || i < 0 ? null
-        : ColorPresets.IsShipped(i) ? ColorPresets.All[i].Name
-        : userLines is { } l && i - ColorPresets.ShippedCount < l.Count && l[i - ColorPresets.ShippedCount] is { } line
+        : i < ShippedBeforeThemes ? ColorPresets.All[i].Name
+        : userLines is { } l && i - ShippedBeforeThemes < l.Count && l[i - ShippedBeforeThemes] is { } line
             ? ColorPresets.ParseLine(0, line).Name : null;
 }
