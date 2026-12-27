@@ -8,6 +8,17 @@ using Grt.Core;
 
 namespace Grt.App.ViewModels;
 
+/// <summary>A picture field's view: <see cref="Zoom"/> screen pixels per picture pixel, the picture's top left at
+/// (<see cref="X"/>, <see cref="Y"/>) in a field <see cref="Width"/> × <see cref="Height"/>, for a picture of
+/// <see cref="PictureWidth"/> × <see cref="PictureHeight"/> pixels.</summary>
+public sealed record ShotGroupFieldView(double Zoom, double X, double Y, double Width, double Height, int PictureWidth, int PictureHeight)
+{
+    /// <summary>Usable for a picture of this size: the same size, and finite numbers with a field at least a pixel a side.</summary>
+    public bool Fits(ShotGroupPicture? p) =>
+        p != null && p.Width == PictureWidth && p.Height == PictureHeight && double.IsFinite(Zoom) && Zoom > 0
+        && double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Width) && double.IsFinite(Height) && Width >= 1 && Height >= 1;
+}
+
 /// <summary>Extras ▸ Calculate shot groups' last folder and the list panel's width (GRT's ShotGroupWinMoverH), kept
 /// in the session and shared with every load's Shot group tab.</summary>
 public sealed class ShotGroupPrefs
@@ -98,6 +109,10 @@ public sealed partial class ShotGroupViewModel : ObservableObject
 
     /// <summary>The width the list panel was last dragged to (null: never).</summary>
     public double? PanelWidth { get => _prefs.PanelWidth; set => _prefs.PanelWidth = value; }
+
+    /// <summary>How the picture field last showed the picture (zoom, position, field size), kept while GMP runs so a
+    /// load's Shot group tab shown again opens as it was left, and the report prints that view. Null: fitted.</summary>
+    public ShotGroupFieldView? FieldView { get; set; }
 
     public string DistanceUnit => DistanceImperial ? "yd" : "m";
     public string LengthUnit => Imperial ? "in" : "mm";

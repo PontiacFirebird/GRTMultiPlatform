@@ -104,7 +104,9 @@ public sealed class ShotGroupView : Control
     protected override void OnSizeChanged(SizeChangedEventArgs e)
     {
         base.OnSizeChanged(e);
-        if (_shown != null && e.PreviousSize.Width <= 0) Fit();
+        if (_shown == null) return;
+        if (e.PreviousSize.Width > 0) { if (_vm?.FieldView != null) Keep(); }   // a resize: a zoomed picture stays put
+        else if (!Restore()) Fit();   // shown: as it was left (a load's tab shown again), else fitted
     }
 
     /// <summary>Makes the bitmap of a new picture and fits it into the field.</summary>
@@ -122,7 +124,7 @@ public sealed class ShotGroupView : Control
         _released = false;
         _bitmap?.Dispose();
         _bitmap = pic is null ? null : Decode(pic);
-        if (!sameSize) Place();
+        if (!sameSize && !Restore()) Place();
     }
 
     /// <summary>The sheet's picture, or null when its size (from the file) is not at least one pixel a side.</summary>
@@ -157,6 +159,27 @@ public sealed class ShotGroupView : Control
         if (_shown is not { } p || Bounds.Width <= 0 || Bounds.Height <= 0) return;
         _zoom = Math.Min(Bounds.Width / p.Width, Bounds.Height / p.Height) * 0.95;
         _offset = new Vector((Bounds.Width - p.Width * _zoom) / 2, (Bounds.Height - p.Height * _zoom) / 2);
+        if (_vm != null) _vm.FieldView = null;   // fitted: shown again fitted, the report prints the whole picture
+    }
+
+    /// <summary>A zoomed or moved picture's zoom and position into the view model, so a new field for it (a load's tab
+    /// shown again) and the report show the picture as it is now.</summary>
+    void Keep()
+    {
+        if (_vm is { } vm && _shown is { } p && Bounds.Width >= 1 && Bounds.Height >= 1)
+            vm.FieldView = new(_zoom, _offset.X, _offset.Y, Bounds.Width, Bounds.Height, p.Width, p.Height);
+    }
+
+    /// <summary>The view model's kept view for this picture, centered the same in a field of another size; false when
+    /// it has none for it or the field has no size yet.</summary>
+    bool Restore()
+    {
+        if (_vm?.FieldView is not { } v || !v.Fits(_shown) || Bounds.Width < 1 || Bounds.Height < 1) return false;
+        _zoom = Math.Clamp(v.Zoom, 0.01, 40);
+        _offset = new Vector(v.X + (Bounds.Width - v.Width) / 2, v.Y + (Bounds.Height - v.Height) / 2);
+        Keep();
+        InvalidateVisual();
+        return true;
     }
 
     /// <summary>A screen point as normalized picture coordinates.</summary>
@@ -605,6 +628,7 @@ public sealed class ShotGroupView : Control
         {
             case DragKind.Pan:
                 _offset += d;
+                Keep();
                 InvalidateVisual();
                 break;
             case DragKind.Point:
@@ -696,6 +720,7 @@ public sealed class ShotGroupView : Control
         var pic = ToPicturePx(screen);
         _zoom = z;
         _offset = new Vector(screen.X - pic.X * z, screen.Y - pic.Y * z);
+        Keep();
         InvalidateVisual();
     }
 }

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.45 (2026-12-26)
+
+- New: a load's **Shot group** tab keeps your view. Zoom in or drag the picture, switch to another tab and come back: the picture is where you left it, and the statistics box keeps its size and place on the target. With **Show in report** ticked, the report prints that same view. The Fit button, or a new picture, shows the whole picture again (#23, Scotty-B's request)
+
 ## 1.1.44 (2026-12-26)
 
 - Fixed: Measurement ▸ Import ▸ Garmin Xero now reads files saved by the ShotView app in another language, such as German (Tempo, Durchschnitt, decimal commas like "826,9" and "7.642,6"). Before, GMP said it could not find any data in them (#22, reported by dingolino)

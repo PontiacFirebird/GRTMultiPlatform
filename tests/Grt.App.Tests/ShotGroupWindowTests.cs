@@ -256,6 +256,82 @@ public sealed class ShotGroupWindowTests : IDisposable
         Assert.True(field.HasBitmap);
     }
 
+    /// <summary>A new field for the same calculator (a load's Shot group tab shown again builds a new one).</summary>
+    ShotGroupView ReplaceField()
+    {
+        var old = Field;
+        var panel = (Panel)old.Parent!;
+        var at = panel.Children.IndexOf(old);
+        panel.Children.Remove(old);
+        var fresh = new ShotGroupView();
+        Grid.SetColumn(fresh, Grid.GetColumn(old));
+        panel.Children.Insert(at, fresh);
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        return fresh;
+    }
+
+    [AvaloniaFact]
+    public void NewField_SameCalculator_KeepsTheZoomAndPosition()
+    {
+        LoadPicture();
+        var field = Field;
+        field.ZoomAt(field.ToScreen(0.3, 0.4), 3);
+        Dispatcher.UIThread.RunJobs();
+        var (zoom, spot) = (field.Zoom, field.ToScreen(0.6, 0.7));
+        Assert.NotNull(_vm.FieldView);
+
+        var fresh = ReplaceField();
+        Assert.Equal(zoom, fresh.Zoom, 6);
+        Assert.Equal(spot.X, fresh.ToScreen(0.6, 0.7).X, 3);
+        Assert.Equal(spot.Y, fresh.ToScreen(0.6, 0.7).Y, 3);
+        Assert.True(fresh.HasBitmap);
+    }
+
+    [AvaloniaFact]
+    public void Fit_ForgetsTheKeptView_UntouchedKeepsNone()
+    {
+        LoadPicture();
+        var fitted = Field.Zoom;
+        Assert.Null(_vm.FieldView);   // never zoomed: shown again fitted, printed whole
+        Field.ZoomAt(Field.ToScreen(0.5, 0.5), 2);
+        Assert.NotNull(_vm.FieldView);
+        Field.Fit();
+        Assert.Null(_vm.FieldView);
+        Assert.Equal(fitted, ReplaceField().Zoom, 6);
+    }
+
+    [AvaloniaFact]
+    public void NewPicture_IsFitted_NotTheOldView()
+    {
+        LoadPicture();
+        Field.ZoomAt(Field.ToScreen(0.5, 0.5), 4);
+        LoadPicture(600, 900);
+        Assert.Null(_vm.FieldView);
+        Assert.True(Field.Zoom < 2);
+    }
+
+    /// <summary>The report prints the part of the picture the field shows, at its zoom (FR: maintain view).</summary>
+    [AvaloniaFact]
+    public void Print_DrawsTheKeptView_ElseTheWholePicture()
+    {
+        LoadPicture();
+        var pic = _vm.Sheet.Picture!;
+        Assert.Equal(new Size(1000, 800), ShotGroupPrint.Native(_vm, pic));
+        Field.ZoomAt(Field.ToScreen(0.5, 0.5), 3);
+        var v = _vm.FieldView!;
+        Assert.Equal(new Size(v.Width, v.Height), ShotGroupPrint.Native(_vm, pic));
+
+        var print = new ShotGroupPrint(_vm) { Width = v.Width / 2, Height = v.Height / 2 };
+        var win = new Window { Content = print, Width = v.Width / 2, Height = v.Height / 2, SizeToContent = SizeToContent.Manual };
+        win.Show();
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        Assert.Equal(v.Zoom / 2, print.Zoom, 6);   // the field's zoom, scaled to the half-size print
+        using (var frame = win.CaptureRenderedFrame()) Assert.NotNull(frame);
+        win.Close();
+    }
+
     [AvaloniaFact]
     public void Opens_TitleMenuAndControls()
     {

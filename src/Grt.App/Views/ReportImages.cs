@@ -42,10 +42,10 @@ public static class ReportImages
                 native = new Size(1920, 1920 * 0.48);
                 break;
             case "appendix.shotgroup.png":
-                // The Shot group tab's picture as the tab shows it; photos print as they are (not the light preset)
+                // The Shot group tab's picture as the tab shows it (its zoom and position too); photos print as they are (not the light preset)
                 if (ShotGroupCalc(image, doc) is not { Sheet.Picture: { Width: >= 1, Height: >= 1 } sg } calc) return null;
                 control = new ShotGroupPrint(calc);
-                native = new Size(sg.Width, sg.Height);
+                native = ShotGroupPrint.Native(calc, sg);   // the tab's view as last shown, else the whole picture
                 break;
             default:
                 if (!image.Name.StartsWith(PicturePrefix, StringComparison.OrdinalIgnoreCase)) return null;
