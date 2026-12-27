@@ -114,6 +114,23 @@ public sealed partial class ShotGroupViewModel : ObservableObject
     /// load's Shot group tab shown again opens as it was left, and the report prints that view. Null: fitted.</summary>
     public ShotGroupFieldView? FieldView { get; set; }
 
+    /// <summary>The field kept a view, or fitted the picture again (<see cref="KeepView"/>); true when the user zoomed or
+    /// moved the picture. A load's Shot group tab saves it with the load.</summary>
+    public event Action<bool>? FieldViewKept;
+
+    /// <summary>Sets <see cref="FieldView"/> (null: fitted) and raises <see cref="FieldViewKept"/>.</summary>
+    public void KeepView(ShotGroupFieldView? view, bool byUser)
+    {
+        FieldView = view;
+        FieldViewKept?.Invoke(byUser);
+    }
+
+    /// <summary>A stored sheet's kept view for its picture (<see cref="ShotGroupSheet.ViewWidth"/>), null (fitted) when
+    /// it has none or it does not fit the picture.</summary>
+    public static ShotGroupFieldView? ViewOf(ShotGroupSheet s) =>
+        s is { ViewWidth: { } w, ViewHeight: { } h, Picture: { } p }
+        && new ShotGroupFieldView(s.Zoom, -s.ScrollX, -s.ScrollY, w, h, p.Width, p.Height) is var v && v.Fits(p) ? v : null;
+
     public string DistanceUnit => DistanceImperial ? "yd" : "m";
     public string LengthUnit => Imperial ? "in" : "mm";
 

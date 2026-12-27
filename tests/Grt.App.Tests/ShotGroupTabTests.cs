@@ -370,6 +370,82 @@ public sealed class ShotGroupTabTests : IDisposable
         vm.Calc.RotateRightCommand.Execute(null);   // a calculator edit afterwards writes the sheet again
         Assert.Equal("Bench 100 m", StoredSheet().Title);
     }
+
+    // ---- the view is saved with the load: it opens as it was left (bug report: sizes grew after a reopen) ----
+
+    ShotGroupTabViewModel Reopened(out LoadDocument doc)
+    {
+        doc = new LoadDocument(new System.Xml.Linq.XDocument(_doc.Snapshot()));
+        return Assert.IsType<ShotGroupTabViewModel>(AppendixTabViewModel.For(
+            LoadAppendix.Read(doc).OfType<ShotGroupTab>().Single(), doc, () => UnitSet.Metric, _dialogs));
+    }
+
+    static ShotGroupFieldView Zoomed(ShotGroupViewModel c) => new(3, -250, -120, 700, 500, c.Sheet.Picture!.Width, c.Sheet.Picture.Height);
+
+    [SampleFact]
+    public void TheZoomAndPosition_AreSavedWithTheLoad_AndOpenAsLeft()
+    {
+        Seed();
+        var vm = Vm();
+        Assert.Null(vm.Calc.FieldView);   // never zoomed: fitted
+        _doc.MarkSaved(Path.Combine(_dir, "a.grtload"));
+        var steps = UndoSteps();
+
+        vm.Calc.KeepView(Zoomed(vm.Calc), byUser: true);
+        Assert.True(_doc.Changed);   // the user's zoom is a change to save
+        Assert.Equal(steps, UndoSteps());   // not an undo step per zoom
+        var s = StoredSheet();
+        Assert.Equal((3.0, 250.0, 120.0, 700.0, 500.0), (s.Zoom, s.ScrollX, s.ScrollY, s.ViewWidth!.Value, s.ViewHeight!.Value));
+
+        var view = Reopened(out _).Calc.FieldView;
+        Assert.Equal(Zoomed(vm.Calc), view);
+    }
+
+    [SampleFact]
+    public void AWindowResize_KeepsTheViewQuietly_AndAFitTakesItOut()
+    {
+        Seed();
+        var vm = Vm();
+        _doc.MarkSaved(Path.Combine(_dir, "a.grtload"));
+        vm.Calc.KeepView(Zoomed(vm.Calc), byUser: false);   // the field kept its view on a resize
+        Assert.False(_doc.Changed);
+        Assert.Equal(700, StoredSheet().ViewWidth);
+
+        vm.Calc.KeepView(null, byUser: true);   // Fit
+        Assert.True(_doc.Changed);
+        Assert.Null(StoredSheet().ViewWidth);
+        Assert.Null(Reopened(out _).Calc.FieldView);
+    }
+
+    [SampleFact]
+    public void AnEdit_KeepsTheSavedView()
+    {
+        Seed();
+        var vm = Vm();
+        vm.Calc.KeepView(Zoomed(vm.Calc), byUser: true);
+        vm.Calc.AddShot(0.45, 0.42);
+        Assert.Equal(3, StoredSheet().Groups[0].Points.Count);
+        Assert.Equal(3, StoredSheet().Zoom);
+        Assert.Equal(700, StoredSheet().ViewWidth);
+
+        _doc.Undo();   // the step before keeps the view on screen, not the one it was written with
+        vm.Update(LoadAppendix.Read(_doc).OfType<ShotGroupTab>().Single());
+        Assert.Equal(Zoomed(vm.Calc), vm.Calc.FieldView);
+        Assert.Equal(700, StoredSheet().ViewWidth);
+    }
+
+    [SampleFact]
+    public void AGordonsZoom_WithoutAFieldSize_OpensFitted()
+    {
+        var at = Seed();
+        var e = Stored();
+        e.SetAttributeValue("zoom", "0.5");
+        e.SetAttributeValue("scrollPositionX", "30");
+        _doc.SetAppendixTab(at, e);
+        Assert.Null(Vm().Calc.FieldView);
+        Assert.Null(ShotGroupViewModel.ViewOf(StoredSheet() with { ViewWidth = 700, ViewHeight = 500, Picture = null }));
+    }
+
 }
 
 /// <summary>The gallery's "Add as new shot group" and the "+" menu's Shot group item, through the load's view model.</summary>

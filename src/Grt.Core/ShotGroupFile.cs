@@ -56,6 +56,7 @@ public static class ShotGroupFile
         Ref(r), Attr("shootDistance", s.ShootDistanceM), Attr("pointSize", s.PointSize),
         Attr("statisticSize", s.StatisticSize), Attr("darkenImageAlpha", s.DarkenImageAlpha),
         Attr("showQuickHelp", s.ShowQuickHelp),
+        s.ViewWidth is { } vw ? Attr("viewWidth", vw) : null, s.ViewHeight is { } vh ? Attr("viewHeight", vh) : null,
         s.Picture is { } p
             ? new XElement("picture", Attr("name", p.Name), Attr("type", p.Type), new XAttribute("width", p.Width),
                 new XAttribute("height", p.Height), new XAttribute("data", Base64(p.Data)))
@@ -87,6 +88,27 @@ public static class ShotGroupFile
 
     static string Base64(byte[] data) => Base64Text.GetValue(data, Convert.ToBase64String);
 
+    /// <summary>The &lt;shotgroup&gt; attributes that hold the picture field's view (<see cref="SetView"/>).</summary>
+    public static readonly IReadOnlyList<string> ViewAttributes = ["zoom", "scrollPositionX", "scrollPositionY", "viewWidth", "viewHeight"];
+
+    /// <summary>A kept view into a &lt;shotgroup&gt;: GRT's zoom and scroll position and GMP's field size (see
+    /// <see cref="ShotGroupSheet.ViewWidth"/>); null (fitted) takes the field size out and leaves GRT's zoom and
+    /// scroll as they are. True when an attribute changed.</summary>
+    public static bool SetView(XElement e, (double Zoom, double ScrollX, double ScrollY, double Width, double Height)? view)
+    {
+        var before = ViewAttributes.Select(n => (string?)e.Attribute(n)).ToList();
+        if (view is { } v)
+            foreach (var a in new[] { Attr("zoom", v.Zoom), Attr("scrollPositionX", v.ScrollX), Attr("scrollPositionY", v.ScrollY),
+                                      Attr("viewWidth", v.Width), Attr("viewHeight", v.Height) })
+                e.SetAttributeValue(a.Name, a.Value);
+        else
+        {
+            e.SetAttributeValue("viewWidth", null);
+            e.SetAttributeValue("viewHeight", null);
+        }
+        return !before.SequenceEqual(ViewAttributes.Select(n => (string?)e.Attribute(n)));
+    }
+
     static XAttribute Attr(string name, double v) => new(name, v.ToString("0.###############", CultureInfo.InvariantCulture));
     static XAttribute Attr(string name, bool v) => new(name, v ? "true" : "false");
     static XAttribute Attr(string name, string v) => new(name, Uri.EscapeDataString(v));
@@ -114,6 +136,8 @@ public static class ShotGroupFile
             StatisticSize = Num(e, "statisticSize", d.StatisticSize),
             DarkenImageAlpha = Num(e, "darkenImageAlpha", 0),
             ShowQuickHelp = Bool(e, "showQuickHelp", d.ShowQuickHelp),
+            ViewWidth = Num(e, "viewWidth", double.NaN) is >= 1 and var vw ? vw : null,
+            ViewHeight = Num(e, "viewHeight", double.NaN) is >= 1 and var vh ? vh : null,
             Picture = e.Element("picture") is { } p ? Picture(p) : null,
         };
         return s with { Groups = e.Elements("group").Select(g => Group(g) with { Reference = Ref(g, s.Reference) }).ToList() };

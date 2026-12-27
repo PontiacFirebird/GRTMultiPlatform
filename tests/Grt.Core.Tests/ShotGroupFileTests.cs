@@ -240,4 +240,23 @@ public sealed class ShotGroupFileTests : IDisposable
         Assert.NotEmpty(s.Groups);
         Assert.All(s.Groups, g => Assert.Equal(new ShotReference(0.1, 0.2, 0.3, 0.2, 25), g.Reference));
     }
+
+    /// <summary>A Shot group tab's kept view (zoom, scroll, GMP's field size) is written and read back; a fitted view
+    /// takes the field size out, so the tab opens fitted, as a Gordon's file without one does.</summary>
+    [Fact]
+    public void TheKeptView_RoundTrips_AndFittedTakesItOut()
+    {
+        var e = ShotGroupFile.Element(new ShotGroupSheet("G"), 1);
+        Assert.Null(ShotGroupFile.Sheet(e).ViewWidth);
+        Assert.True(ShotGroupFile.SetView(e, (2.5, 120.25, 40, 800, 600)));
+        Assert.False(ShotGroupFile.SetView(e, (2.5, 120.25, 40, 800, 600)));   // nothing new
+        var s = ShotGroupFile.Sheet(e);
+        Assert.Equal((2.5, 120.25, 40.0, 800.0, 600.0), (s.Zoom, s.ScrollX, s.ScrollY, s.ViewWidth!.Value, s.ViewHeight!.Value));
+        var again = ShotGroupFile.Sheet(ShotGroupFile.Element(s, 1));
+        Assert.Equal((800.0, 600.0), (again.ViewWidth!.Value, again.ViewHeight!.Value));
+
+        Assert.True(ShotGroupFile.SetView(e, null));
+        Assert.Null(ShotGroupFile.Sheet(e).ViewWidth);
+        Assert.Null(e.Attribute("viewHeight"));
+    }
 }

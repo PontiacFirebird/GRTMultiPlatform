@@ -152,6 +152,13 @@ public static class LoadAppendix
             return changed;
         }, markChanged);
 
+    /// <summary>A Shot group tab's view (<see cref="ShotGroupFile.SetView"/>) into the load with hidden ID
+    /// <paramref name="id"/>: saved with the load, no undo step, no ValueChanged. <paramref name="markChanged"/> (the
+    /// user zoomed or moved the picture) marks the load changed when an attribute changed.</summary>
+    public static void SetShotGroupView(LoadDocument doc, long id,
+        (double Zoom, double ScrollX, double ScrollY, double Width, double Height)? view, bool markChanged) =>
+        doc.EditAppendixTabView(id, t => ShotGroupFile.SetView(t, view), markChanged);
+
     // The measurement groups that carry a trace with samples, each with its first PressureTraceFile, ordered by tab
     // index then file order (GRT writes <Measurement>).
     // (Pos: the tab's place among the appendix's children; Nth: the group's place among the tab's trace groups.)

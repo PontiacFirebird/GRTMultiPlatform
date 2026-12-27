@@ -391,6 +391,17 @@ public sealed partial class LoadDocument
         }
     }
 
+    /// <summary><see cref="EditAppendixView"/> on the appendix child with hidden ID <paramref name="id"/> (a Shot group
+    /// tab's zoom and position): no undo step, no ValueChanged; none with that ID is left alone.</summary>
+    internal void EditAppendixTabView(long id, Func<XElement, bool> edit, bool markChanged)
+    {
+        lock (_gate)
+        {
+            if (!Locked && Section("appendix")?.Elements().FirstOrDefault(e => IdOf(e) == id) is { } t && edit(t) && markChanged)
+                Changed = true;
+        }
+    }
+
     /// <summary>Whether an appendix child has hidden ID <paramref name="id"/>; copies nothing.</summary>
     internal bool HasAppendixChild(long id)
     {

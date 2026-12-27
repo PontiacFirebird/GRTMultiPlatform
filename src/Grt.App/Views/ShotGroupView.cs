@@ -106,7 +106,7 @@ public sealed class ShotGroupView : Control
         base.OnSizeChanged(e);
         if (_shown == null) return;
         if (e.PreviousSize.Width > 0) { if (_vm?.FieldView != null) Keep(); }   // a resize: a zoomed picture stays put
-        else if (!Restore()) Fit();   // shown: as it was left (a load's tab shown again), else fitted
+        else if (!Restore()) Refit(false);   // shown: as it was left (a load's tab shown again or opened), else fitted
     }
 
     /// <summary>Makes the bitmap of a new picture and fits it into the field.</summary>
@@ -148,26 +148,28 @@ public sealed class ShotGroupView : Control
     }
 
     /// <summary>The whole picture in view, centered.</summary>
-    public void Fit()
+    public void Fit() => Refit(true);
+
+    void Refit(bool byUser)
     {
-        Place();
+        Place(byUser);
         InvalidateVisual();
     }
 
-    void Place()
+    void Place(bool byUser = false)
     {
         if (_shown is not { } p || Bounds.Width <= 0 || Bounds.Height <= 0) return;
         _zoom = Math.Min(Bounds.Width / p.Width, Bounds.Height / p.Height) * 0.95;
         _offset = new Vector((Bounds.Width - p.Width * _zoom) / 2, (Bounds.Height - p.Height * _zoom) / 2);
-        if (_vm != null) _vm.FieldView = null;   // fitted: shown again fitted, the report prints the whole picture
+        _vm?.KeepView(null, byUser);   // fitted: shown again fitted, the report prints the whole picture
     }
 
     /// <summary>A zoomed or moved picture's zoom and position into the view model, so a new field for it (a load's tab
     /// shown again) and the report show the picture as it is now.</summary>
-    void Keep()
+    void Keep(bool byUser = false)
     {
         if (_vm is { } vm && _shown is { } p && Bounds.Width >= 1 && Bounds.Height >= 1)
-            vm.FieldView = new(_zoom, _offset.X, _offset.Y, Bounds.Width, Bounds.Height, p.Width, p.Height);
+            vm.KeepView(new(_zoom, _offset.X, _offset.Y, Bounds.Width, Bounds.Height, p.Width, p.Height), byUser);
     }
 
     /// <summary>The view model's kept view for this picture, centered the same in a field of another size; false when
@@ -628,7 +630,7 @@ public sealed class ShotGroupView : Control
         {
             case DragKind.Pan:
                 _offset += d;
-                Keep();
+                Keep(true);
                 InvalidateVisual();
                 break;
             case DragKind.Point:
@@ -720,7 +722,7 @@ public sealed class ShotGroupView : Control
         var pic = ToPicturePx(screen);
         _zoom = z;
         _offset = new Vector(screen.X - pic.X * z, screen.Y - pic.Y * z);
-        Keep();
+        Keep(true);
         InvalidateVisual();
     }
 }

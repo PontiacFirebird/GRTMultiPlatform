@@ -30,7 +30,9 @@ public sealed partial class ShotGroupTabViewModel : AppendixTabViewModel
         Calc = new ShotGroupViewModel(dialogs, prefs ?? new ShotGroupPrefs(), units()[Quantity.Length] == UnitCatalog.Inch);
         _shown = LoadAppendix.Find(doc, Id)?.Tab;
         Calc.Show(SheetOf(_shown, tab.Title));
+        Calc.FieldView = ShotGroupViewModel.ViewOf(Calc.Sheet);   // as it was left when the load was saved
         Calc.Edited += Write;
+        Calc.FieldViewKept += SaveView;
         MenuOpening(0, 0, 1);
     }
 
@@ -50,7 +52,19 @@ public sealed partial class ShotGroupTabViewModel : AppendixTabViewModel
         if (_writing || LoadAppendix.Find(_doc, Id) is not { } live || _shown != null && XNode.DeepEquals(live.Tab, _shown)) return;
         _shown = live.Tab;
         Calc.Show(SheetOf(live.Tab, tab.Title));
+        SaveView(false);   // an undone step's view: the load keeps the one on screen
         Refresh();
+    }
+
+    /// <summary>The field's view into the stored tab and the load (saved with it, no undo step): GRT's zoom and scroll
+    /// position with GMP's field size; a fitted picture keeps none. The user's zoom or move marks the load changed.</summary>
+    void SaveView(bool byUser)
+    {
+        if (_doc.Locked) return;
+        (double, double, double, double, double)? v = Calc.FieldView is { } f && f.Fits(Calc.Sheet.Picture)
+            ? (f.Zoom, -f.X, -f.Y, f.Width, f.Height) : null;
+        if (_shown != null) ShotGroupFile.SetView(_shown, v);   // the copy this tab shows: no needless show again
+        LoadAppendix.SetShotGroupView(_doc, Id, v, byUser);
     }
 
     /// <summary>The calculator's sheet into the tab; refused (locked, tab gone) the calculator shows the stored one again.</summary>
@@ -84,6 +98,8 @@ public sealed partial class ShotGroupTabViewModel : AppendixTabViewModel
         e.SetAttributeValue("index", (string?)live.Attribute("index"));
         foreach (var a in live.Attributes())
             if (e.Attribute(a.Name) is null) e.Add(new XAttribute(a));
+        foreach (var n in ShotGroupFile.ViewAttributes)   // the view the field saved, not the one the sheet was read with
+            e.SetAttributeValue(n, (string?)live.Attribute(n));
         foreach (var c in live.Elements())
             if (c.Name.LocalName is not ("picture" or "group")) e.Add(new XElement(c));
         return e;

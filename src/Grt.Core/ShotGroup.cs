@@ -101,6 +101,11 @@ public sealed record ShotGroupSheet(string Title)
     public double Zoom { get; init; } = 1;
     public double ScrollX { get; init; }
     public double ScrollY { get; init; }
+    /// <summary>GMP's own (GRT skips them, as a group's own reference): the picture field's size when <see cref="Zoom"/>
+    /// (screen pixels per picture pixel) and the scroll position (the picture's top left at −ScrollX, −ScrollY) were
+    /// kept, so a load's Shot group tab opens as it was left. Null: no kept view, the picture is fitted.</summary>
+    public double? ViewWidth { get; init; }
+    public double? ViewHeight { get; init; }
     public double Ref1X { get; init; }
     public double Ref1Y { get; init; }
     public double Ref2X { get; init; }

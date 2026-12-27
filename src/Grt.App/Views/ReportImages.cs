@@ -100,6 +100,7 @@ public static class ReportImages
             || !live.Tab.Name.LocalName.Equals("shotgroup", StringComparison.OrdinalIgnoreCase)) return null;
         var calc = new ShotGroupViewModel(doc.Dialogs, new ShotGroupPrefs(), doc.Units[Quantity.Length] == UnitCatalog.Inch);
         calc.Show(ShotGroupFile.Sheet(live.Tab));
+        calc.FieldView = ShotGroupViewModel.ViewOf(calc.Sheet);   // the view saved with the load
         return calc;
     }
 
