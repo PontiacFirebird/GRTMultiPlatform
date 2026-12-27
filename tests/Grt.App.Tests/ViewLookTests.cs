@@ -131,7 +131,7 @@ public sealed class ViewLookTests : IDisposable
         var presets = ColorPresets.Default();
         var applied = new List<int>();
         var vm = new AppearanceViewModel(presets, applied.Add);
-        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark"], vm.Presets);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula"], vm.Presets);
         Assert.Equal(1, vm.Preset);   // GRT's cfg: ColorPresetActive = 1
         vm.Preset = 0;
         Assert.Empty(applied);   // picking alone (then Cancel) changes nothing

@@ -1,5 +1,5 @@
 # Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
-"""Writes GMP's shipped colour presets, "Default" (light), "DefaultDark" and the two extra themes (THEMES), into
+"""Writes GMP's shipped colour presets, "Default" (light), "DefaultDark" and the extra themes (THEMES), into
 src/Grt.PluginHost/ColorPresets.cfg (GRT's cfg format, empty descriptions), and a short plain-English label per colour
 key into src/Grt.PluginHost/ColorPresetLabels.txt (the descriptions a .colortheme export carries).
 Each preset is a small palette of roles (window, panel, text, accent, pressure, ...); every colour key is given a role.
@@ -212,7 +212,52 @@ AMBER_DARK = {   # Amber Dark: near black with an amber accent and bright, clear
     "series_red": "#ff6352", "series_green": "#35c99a", "series_blue": "#58bdf5", "series_purple": "#7088ff",
     "series_pink": "#e07bb8", "series_cyan": "#5fd6e8",
 }
-THEMES = [("Gordon's Classic", 1, CLASSIC), ("Amber Dark", 1, AMBER_DARK)]
+TOKYO_NIGHT = {   # Tokyo Night: the "Night" palette of the Tokyo Night VS Code theme (MIT, see NOTICE)
+    "window": "#16161e", "panel": "#1a1b26", "header": "#1f2335", "raised": "#292e42", "raised_hover": "#2f3549",
+    "sunken": "#14141b", "pressed": "#2e3c64", "input": "#14141b", "paper": "#1a1b26", "plot": "#16161e",
+    "block": "#1e202e", "tip": "#24283b", "note": "#1f2335", "note_border": "#3b4261", "list": "#1a1b26",
+    "list_alt": "#1d1e2b", "group": "#1f2335", "group_alt": "#222639", "stats": "#1e202e", "stats_alt": "#212433",
+    "sel_focus": "#283457", "sel_idle": "#232433", "mark": "#3a3220", "rubber": "#2c3a5e",
+    "selection": "#7aa2f7", "on_selection": "#16161e", "update": "#7aa2f7",
+    "inactive_tab": "#16161e", "project_tab": "#292e42", "project_tab_off": "#1a1b26",
+    "scroll_track": "#16161e", "scroll_track_hi": "#1a1b26", "scroll_border": "#101014", "scroll_button": "#1f2335",
+    "scroll_button_hi": "#292e42", "scroll_thumb": "#3b4261", "scroll_thumb_hi": "#545c7e", "thumbnail": "#16161e",
+    "border": "#101014", "border_strong": "#3b4261", "border_light": "#1f2335", "grid": "#232433",
+    "grid_strong": "#3b4261",
+    "text": "#c0caf5", "text_strong": "#e0e6ff", "muted": "#a9b1d6", "derived": "#9aa5ce", "band_text": "#a9b1d6",
+    "disabled": "#565f89", "accent": "#7aa2f7", "link": "#7dcfff", "geometry": "#e0af68", "changed": "#ff9e64",
+    "good": "#9ece6a", "warning": "#e0af68", "error": "#f7768e", "highlight": "#bb9af7",
+    "icon": "#c0caf5", "icon_fade": "#292e42", "icon_hover": "#7aa2f7", "icon_hover_fade": "#3d59a1",
+    "pressure": "#f7768e", "pressure_soft": "#4a2633", "velocity": "#7aa2f7", "velocity_soft": "#25345a",
+    "energy": "#9ece6a", "energy_soft": "#2c3d22", "force": "#ff9e64",
+    "zone_over": "#3f1f2c", "zone_15": "#3d2a20", "zone_25": "#2a3046",
+    "series_red": "#f7768e", "series_green": "#9ece6a", "series_blue": "#7aa2f7", "series_purple": "#bb9af7",
+    "series_pink": "#ff79c6", "series_cyan": "#7dcfff",
+}
+DRACULA = {   # Dracula: the Dracula theme's published palette (MIT, see NOTICE)
+    "window": "#21222c", "panel": "#282a36", "header": "#343746", "raised": "#44475a", "raised_hover": "#4d5066",
+    "sunken": "#191a21", "pressed": "#525a82", "input": "#21222c", "paper": "#282a36", "plot": "#21222c",
+    "block": "#2c2e3b", "tip": "#44475a", "note": "#343746", "note_border": "#6272a4", "list": "#282a36",
+    "list_alt": "#2a2c38", "group": "#343746", "group_alt": "#373a4a", "stats": "#343746", "stats_alt": "#383b4c",
+    "sel_focus": "#44475a", "sel_idle": "#383a4a", "mark": "#4b4a2d", "rubber": "#4a3a5a",
+    "selection": "#bd93f9", "on_selection": "#191a21", "update": "#bd93f9",
+    "inactive_tab": "#191a21", "project_tab": "#44475a", "project_tab_off": "#21222c",
+    "scroll_track": "#21222c", "scroll_track_hi": "#282a36", "scroll_border": "#191a21", "scroll_button": "#343746",
+    "scroll_button_hi": "#44475a", "scroll_thumb": "#44475a", "scroll_thumb_hi": "#6272a4", "thumbnail": "#191a21",
+    "border": "#191a21", "border_strong": "#6272a4", "border_light": "#343746", "grid": "#343746",
+    "grid_strong": "#44475a",
+    "text": "#f8f8f2", "text_strong": "#ffffff", "muted": "#b4b9d6", "derived": "#a3acd9", "band_text": "#e0e0e0",
+    "disabled": "#6272a4", "accent": "#bd93f9", "link": "#8be9fd", "geometry": "#f1fa8c", "changed": "#ffb86c",
+    "good": "#50fa7b", "warning": "#f1fa8c", "error": "#ff6e6e", "highlight": "#ff79c6",
+    "icon": "#f8f8f2", "icon_fade": "#44475a", "icon_hover": "#bd93f9", "icon_hover_fade": "#6c4f9c",
+    "pressure": "#ff6e6e", "pressure_soft": "#4d2630", "velocity": "#8be9fd", "velocity_soft": "#24485a",
+    "energy": "#50fa7b", "energy_soft": "#1f4a30", "force": "#ffb86c",
+    "zone_over": "#4a2236", "zone_15": "#45302a", "zone_25": "#3a3c50",
+    "series_red": "#ff5555", "series_green": "#50fa7b", "series_blue": "#8be9fd", "series_purple": "#bd93f9",
+    "series_pink": "#ff79c6", "series_cyan": "#80ffea",
+}
+THEMES = [("Gordon's Classic", 1, CLASSIC), ("Amber Dark", 1, AMBER_DARK), ("Tokyo Night", 1, TOKYO_NIGHT),
+          ("Dracula", 1, DRACULA)]
 
 # the contrast a text role needs (WCAG): 4.5:1, but Gordon's Classic keeps Gordon's own softer label colours on slate,
 # so it is held to 3:1 (WCAG's floor for large text and controls)

@@ -106,11 +106,11 @@ public sealed class ColourThemeTests : IDisposable
         _dialogs.ColorThemeOpens.Enqueue(path);
         await vm.ImportCommand.ExecuteAsync(null);
         Assert.Equal(_tmp, Assert.Single(_dialogs.StartFolders));
-        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Night"], vm.Presets);
-        Assert.Equal(4, vm.Preset);
+        Assert.Equal(["Default", "DefaultDark", "Gordon's Classic", "Amber Dark", "Tokyo Night", "Dracula", "Night"], vm.Presets);
+        Assert.Equal(6, vm.Preset);
         Assert.True(vm.IsUserPreset);
-        Assert.Equal("#101010", Assert.Single(presets.All[4].Values).Value);
-        Assert.False(presets.All[4].Light);
+        Assert.Equal("#101010", Assert.Single(presets.All[6].Values).Value);
+        Assert.False(presets.All[6].Light);
         Assert.Equal(1, presets.CurrentId);
         Assert.Empty(_dialogs.TextsAsked);
     }
@@ -123,16 +123,16 @@ public sealed class ColourThemeTests : IDisposable
         _dialogs.ColorThemeOpens.Enqueue(Sample);   // "DefaultDark" is shipped
         _dialogs.TextAnswers.Enqueue("DefaultDark");   // still taken
         await vm.ImportCommand.ExecuteAsync(null);
-        Assert.Equal(4, presets.All.Count);   // nothing added
+        Assert.Equal(6, presets.All.Count);   // nothing added
         Assert.Equal("DefaultDark", _dialogs.TextsAsked[0].Text);
         Assert.NotNull(vm.Error);
 
         _dialogs.ColorThemeOpens.Enqueue(Sample);
         _dialogs.TextAnswers.Enqueue("Dark 2");
         await vm.ImportCommand.ExecuteAsync(null);
-        Assert.Equal("Dark 2", presets.All[4].Name);
-        Assert.Equal(340, presets.All[4].Values.Count);
-        Assert.Equal(4, vm.Preset);
+        Assert.Equal("Dark 2", presets.All[6].Name);
+        Assert.Equal(340, presets.All[6].Values.Count);
+        Assert.Equal(6, vm.Preset);
     }
 
     [Fact]
@@ -144,12 +144,12 @@ public sealed class ColourThemeTests : IDisposable
         File.WriteAllText(path, "not a theme");
         _dialogs.ColorThemeOpens.Enqueue(path);
         await vm.ImportCommand.ExecuteAsync(null);
-        Assert.Equal(4, presets.All.Count);
+        Assert.Equal(6, presets.All.Count);
         Assert.NotNull(vm.Error);
 
         _dialogs.ColorThemeOpens.Enqueue(Path.Combine(_tmp, "gone.colortheme"));
         await vm.ImportCommand.ExecuteAsync(null);
-        Assert.Equal(4, presets.All.Count);
+        Assert.Equal(6, presets.All.Count);
         Assert.NotNull(vm.Error);
     }
 }

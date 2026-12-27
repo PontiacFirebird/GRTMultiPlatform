@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.49 (2026-12-26)
+
+- New: two more dark colour themes in **View ▸ Appearance**: **Tokyo Night** (deep navy with soft blue, violet and green) and **Dracula** (purple-grey with its pink, purple, cyan and green). Pick one, press Apply; both colour the window, tabs and scroll bars. A preset of your own that already had one of these names keeps its colours as "Name (2)"
+
 ## 1.1.48 (2026-12-26)
 
 - Fixed: the **Gordon's Classic** colour theme now looks like Gordon's Reloading Tool: dark slate panels and lists, its soft red, violet and teal diagram lines, its Pmax bands, and its salmon and green labels (it was a light theme) (#25)

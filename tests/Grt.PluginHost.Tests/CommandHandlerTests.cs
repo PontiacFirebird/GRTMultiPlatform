@@ -277,7 +277,7 @@ public class CommandHandlerTests
         var h = new CommandHandler(ws, ColorPresets.Default(), Fakes.Inline);
 
         var list = Result(await h.Handle("Get_ColorPresets", P("{}")))["values"]!.AsArray();
-        Assert.Equal(4, list.Count);
+        Assert.Equal(6, list.Count);
         Assert.Equal("1", (string?)list[1]!["ColorPresetId"]);
         Assert.Equal("DefaultDark", (string?)list[1]!["ColorPresetName"]);
 
