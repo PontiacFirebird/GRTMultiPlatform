@@ -70,9 +70,10 @@ public sealed class ShotGroupView : Control
     {
         base.OnDataContextChanged(e);
         if (_vm != null && _attached) _vm.PropertyChanged -= OnVmChanged;
+        var other = !ReferenceEquals(_vm, DataContext);
         _vm = DataContext as ShotGroupViewModel;
         if (_vm != null && _attached) _vm.PropertyChanged += OnVmChanged;
-        Sync();
+        Sync(other);
         InvalidateVisual();
     }
 
@@ -109,17 +110,18 @@ public sealed class ShotGroupView : Control
         else if (!Restore()) Refit(false);   // shown: as it was left (a load's tab shown again or opened), else fitted
     }
 
-    /// <summary>Makes the bitmap of a new picture and fits it into the field.</summary>
-    void Sync()
+    /// <summary>Makes the bitmap of a new picture and fits it into the field. Another calculator (the load's Shot group
+    /// tabs share one field) is always shown with its own view, even with a picture of the same size.</summary>
+    void Sync(bool otherCalculator = false)
     {
         var pic = Drawable(_vm?.Sheet.Picture);
-        if (ReferenceEquals(pic, _shown))
+        if (ReferenceEquals(pic, _shown) && !otherCalculator)
         {
             if (_released && _attached && pic is not null) _bitmap = Decode(pic);   // shown again after a detach
             _released &= !_attached;
             return;
         }
-        var sameSize = pic != null && _shown != null && pic.Width == _shown.Width && pic.Height == _shown.Height;
+        var sameSize = !otherCalculator && pic != null && _shown != null && pic.Width == _shown.Width && pic.Height == _shown.Height;
         _shown = pic;
         _released = false;
         _bitmap?.Dispose();

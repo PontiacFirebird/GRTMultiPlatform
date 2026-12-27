@@ -288,6 +288,46 @@ public sealed class ShotGroupWindowTests : IDisposable
         Assert.True(fresh.HasBitmap);
     }
 
+    /// <summary>One field shown for another calculator (a load's Shot group tabs share the view): with a picture of
+    /// the same size it shows that calculator's own zoom, and a zoom there stays with it.</summary>
+    [AvaloniaFact]
+    public void OtherCalculator_SameSizePicture_ShowsItsOwnZoom()
+    {
+        LoadPicture();
+        var field = Field;
+        var fitted = field.Zoom;
+        field.ZoomAt(field.ToScreen(0.3, 0.4), 3);
+        Dispatcher.UIThread.RunJobs();
+        var mine = _vm.FieldView;
+        Assert.NotNull(mine);
+
+        var other = new ShotGroupViewModel(_dialogs, _prefs, imperial: false);
+        var path = Path.Combine(_dir, "target2.png");
+        File.WriteAllBytes(path, ShotGroupViewModelTests.Target(1000, 800));
+        _dialogs.PictureOpens.Enqueue(path);
+        other.LoadPictureCommand.Execute(null);
+        try
+        {
+            _w.DataContext = other;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(fitted, field.Zoom, 6);   // fitted, as the other one was never zoomed
+            Assert.Null(other.FieldView);
+
+            field.ZoomAt(field.ToScreen(0.6, 0.6), 2);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(mine, _vm.FieldView);   // the first one's view untouched
+            var theirs = other.FieldView;
+            Assert.NotNull(theirs);
+        }
+        finally
+        {
+            _w.DataContext = _vm;
+            Dispatcher.UIThread.RunJobs();
+        }
+        Assert.Equal(mine!.Zoom, field.Zoom, 6);   // back: the first one's own zoom
+        Assert.Equal(mine, _vm.FieldView);
+    }
+
     [AvaloniaFact]
     public void Fit_ForgetsTheKeptView_UntouchedKeepsNone()
     {
