@@ -89,6 +89,9 @@
     </Style>
   </Window.Styles>
   <DockPanel Margin="10">
+    <!-- which load this is for: kept on screenshots and above copied/exported tables -->
+    <SelectableTextBlock x:Name="LoadHeader" DockPanel.Dock="Top" Text="{Binding LoadHeader}" FontWeight="SemiBold"
+                         TextWrapping="Wrap" Margin="0,0,0,6" />
     <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
                FontWeight="SemiBold" Margin="0,0,0,6" />
     <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">

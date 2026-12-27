@@ -36,6 +36,33 @@ public class BallisticViewModelTests
 
     static double Num(string s) => double.Parse(s.Split(' ')[0], Inv);
 
+    /// <summary>A copied table's headings and rows, past the load header, summary and blank line.</summary>
+    static string[] TableLines(string text) => text.TrimEnd('\n').Split('\n')[3..];
+
+    [SampleFact]
+    public void LoadHeader_NamesTheLoad_CartridgeBulletPowderCharge()
+    {
+        // which load a chart or table is for, so several loads can be told apart
+        using var fx = new Fx(units: UnitSet.Imperial);
+        var vm = fx.Vm();
+        var ld = fx.Doc;
+        Assert.StartsWith(Samples.Ladder + ":  ", vm.LoadHeader);
+        Assert.Contains(ld.Get("caliber", "CaliberName")!.Trim(), vm.LoadHeader);
+        Assert.Contains(ld.Get("propellant", "pname")!.Trim(), vm.LoadHeader);
+        var (_, p) = GrtLoad.Parse(ld.Snapshot());
+        Assert.EndsWith(ResultView.Charge(p.mc, UnitSet.Imperial), vm.LoadHeader);
+
+        var step = fx.Vm(p.mc + 0.0001);   // opened on a ladder box: that box's charge
+        Assert.EndsWith(ResultView.Charge(p.mc + 0.0001, UnitSet.Imperial), step.LoadHeader);
+        Assert.NotEqual(vm.LoadHeader, step.LoadHeader);
+    }
+
+    [Fact]
+    public void LoadHeader_EmptyLoad_JustTheName()
+    {
+        Assert.Equal("My load", BallisticViewModel.HeaderOf("My load", new LoadDocument(new System.Xml.Linq.XDocument(new System.Xml.Linq.XElement("load", new System.Xml.Linq.XElement("InnerBallistikInput")))), 0, UnitSet.Metric));
+    }
+
     [SampleFact]
     public void WindNote_ShownWhileSpinDriftOrCoriolisIsOn()
     {
@@ -328,7 +355,7 @@ public class BallisticViewModelTests
         string? copied = null;
         vm.CopyText = t => { copied = t; return Task.CompletedTask; };
         await vm.CopyTableCommand.ExecuteAsync(null);
-        var lines = copied!.TrimEnd('\n').Split('\n');
+        var lines = TableLines(copied!);
         Assert.Equal(["Range (m)", "Elev. (mil)", "Wind (mil)", "Velocity (m/s)", "Time (s)", "Mach"], lines[0].Split('\t'));
         Assert.All(lines, l => Assert.Equal(6, l.Split('\t').Length));
 
@@ -350,7 +377,11 @@ public class BallisticViewModelTests
         string? copied = null;
         vm.CopyText = t => { copied = t; return Task.CompletedTask; };
         await vm.CopyTableCommand.ExecuteAsync(null);
-        var lines = copied!.TrimEnd('\n').Split('\n');
+        var all = copied!.TrimEnd('\n').Split('\n');
+        Assert.Equal(vm.LoadHeader, all[0]);   // which load the table is for, then the summary line and a blank line
+        Assert.Equal(vm.Summary, all[1]);
+        Assert.Equal("", all[2]);
+        var lines = TableLines(copied!);
         Assert.Equal(11, lines.Length);
         Assert.Equal(11, lines[0].Split('\t').Length);
         Assert.StartsWith("Range (m)\tDrop (mm)", lines[0]);
@@ -363,6 +394,8 @@ public class BallisticViewModelTests
             await vm.ExportCsvCommand.ExecuteAsync(null);
             Assert.Equal((Samples.Ladder + " ballistics.csv", "csv"), Assert.Single(fx.Dialogs.ExportNames));
             var csv = File.ReadAllLines(path);
+            Assert.Equal("\"" + vm.LoadHeader + "\"", csv[0]);   // one quoted cell: commas in a name stay in it
+            csv = csv[3..];
             Assert.Equal(11, csv.Length);
             Assert.Equal(11, csv[5].Split(',').Length);
 

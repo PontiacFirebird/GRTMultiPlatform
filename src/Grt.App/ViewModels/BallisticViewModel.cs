@@ -148,6 +148,7 @@ public sealed partial class BallisticViewModel : ObservableObject
         _name = doc.Path is { } path ? Path.GetFileNameWithoutExtension(path) : doc.Caption;
         FileName = doc.Path is { } fp ? Path.GetFileName(fp) : doc.Caption + ".grtload";
         _loadPtC = p.pt;
+        LoadHeader = HeaderOf(_name, new LoadDocument(_load), p.mc, units);
 
         bool imperial = PickUnits(units);
         _state = _opened = prefs.State ?? BallisticCalcState.Default(imperial);
@@ -416,6 +417,23 @@ public sealed partial class BallisticViewModel : ObservableObject
         clock ? ((deg / 30 % 12 + 12) % 12 is var h && h == 0 ? 12 : h).ToString("0.#", Inv) : deg.ToString("0.#", Inv);
 
     public string FileName { get; }
+
+    /// <summary>Which load the chart and table are for: its name, cartridge, bullet, powder (lot) and charge (the ladder
+    /// box's when opened on one). Shown above the inputs and put above the table when it's copied or exported, so
+    /// printed or saved tables of several loads can be told apart.</summary>
+    public string LoadHeader { get; }
+
+    internal static string HeaderOf(string name, LoadDocument ld, double chargeKg, UnitSet units)
+    {
+        static string Join(params string?[] parts) => string.Join(" ", parts.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x!.Trim()));
+        var bullet = ld.Get("projectile", "ProjectileName") is { Length: > 0 } pn ? pn.Trim() : Join(ld.Get("projectile", "mname"), ld.Get("projectile", "pname"));
+        var powder = Join(ld.Get("propellant", "mname"), ld.Get("propellant", "pname"));
+        if (powder.Length > 0 && ld.Get("propellant", "lotid") is { } lot && !string.IsNullOrWhiteSpace(lot)) powder += $" ({lot.Trim()})";
+        if (chargeKg > 0) powder = Join(powder, ResultView.Charge(chargeKg, units));
+        var parts = new[] { ld.Get("caliber", "CaliberName")?.Trim(), bullet, powder }.Where(x => !string.IsNullOrEmpty(x)).ToList();
+        return parts.Count == 0 ? name : name + ":  " + string.Join("  ·  ", parts);
+    }
+
     public string RangeUnit => TableRange.Label;
     public string DropUnit => _drop.Label;
     public string VelocityUnit => _vel.Label;
@@ -688,13 +706,17 @@ public sealed partial class BallisticViewModel : ObservableObject
         Strings.Format("Ballistic_ColEnergy", EnergyUnit), Strings.Get("Ballistic_ColTime"), Strings.Get("Ballistic_ColMach"),
     ];
 
-    /// <summary>The table as text: the headings, then one line per row, cells split by <paramref name="separator"/>
+    /// <summary>The table as text: the load header and the summary line, a blank line, the headings, then one line per row, cells split by <paramref name="separator"/>
     /// (subsonic Mach cells carry the marker); only the ticked columns.</summary>
     public string TableText(char separator)
     {
         var shown = Enumerable.Range(0, Columns.Count).Where(i => Columns[i].IsShown).ToArray();
         string Line(IReadOnlyList<string> cells) => string.Join(separator, shown.Select(i => cells[i]));
         var sb = new StringBuilder();
+        string Cell(string text) => separator == ',' ? "\"" + text.Replace("\"", "\"\"") + "\"" : text;
+        sb.Append(Cell(LoadHeader)).Append('\n');   // which load the table is for
+        if (Summary.Length > 0) sb.Append(Cell(Summary)).Append('\n');
+        sb.Append('\n');
         sb.Append(Line(Headers)).Append('\n');
         foreach (var r in Rows)
             sb.Append(Line([r.Range, r.Drop, r.ElevationMil, r.ElevationMoa, r.Wind, r.WindageMil, r.WindageMoa,
