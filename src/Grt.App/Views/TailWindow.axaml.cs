@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using Grt.App.ViewModels;
 
@@ -15,6 +16,8 @@ public partial class TailWindow : Window
     {
         InitializeComponent();
         DialogFrame.CloseOnly(this);
+        var gui = ViewLook.Current.Sizes.Gui;
+        CardsScale.LayoutTransform = new ScaleTransform(gui, gui);
         // A ListBox treats Ctrl/Shift+click and Ctrl+Space as toggles; with AlwaysSelected a deselect jumps to the
         // first card (Flatbase). GRT's cards have no such modes, so these act like a plain click/do nothing.
         Cards.AddHandler(PointerPressedEvent, OnCardPressed, RoutingStrategies.Tunnel);

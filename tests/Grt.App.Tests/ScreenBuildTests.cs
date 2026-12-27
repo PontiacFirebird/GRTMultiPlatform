@@ -384,14 +384,13 @@ public class ScreenBuildTests
     {
         using var ws = new Workspace(new Settings(), TimeSpan.FromMilliseconds(20));
         using var db = NoDb();
-        var vm = new DocumentViewModel(ws, ws.Open(Samples.First), db, TestUserDb.Unused(), new FakeDialogs(), a => a());
+        var vm = new DocumentViewModel(ws, ws.Open(Samples.First), db, TestUserDb.Unused(), new FakeDialogs(), a => Dispatcher.UIThread.Post(a));
         var chart = new ChartView { DataContext = vm };
         var w = new Window { Content = chart, Width = 900, Height = 500 };
         w.Show();
         try
         {
-            for (int i = 0; i < 500 && vm.Curves.Count == 0; i++) await Task.Delay(20);
-            await Task.Delay(100);
+            await ChartViewTests.WaitUntilDrawn(chart, vm);
             static void Pump()
             {
                 for (int i = 0; i < 3; i++)

@@ -12,6 +12,29 @@ namespace Grt.App.Tests;
 
 public class ChartViewTests
 {
+    /// <summary>Waits until the chart has drawn the load's curves, running the UI thread's jobs meanwhile. The view
+    /// model must post to the UI thread as the app's does: with a post that runs at once the compute thread sets the
+    /// results while the chart reads them (a draw of half-set markers and curves, or none), and a fixed wait loses
+    /// to a busy machine.</summary>
+    internal static async Task WaitUntilDrawn(ChartView chart, DocumentViewModel vm)
+    {
+        var plot = chart.Plot.Plot;
+        bool Drawn()
+        {
+            lock (plot.Sync)   // the draw holds it from Clear to its crosshair
+                return vm.Curves.Count > 0 && chart.Painter.Cross != null
+                    && plot.GetPlottables().OfType<ScottPlot.Plottables.Scatter>().Any()
+                    && plot.Axes.Right.Range.Span > 0 && plot.Axes.Left.Range.Span > 0;
+        }
+        for (int i = 0; i < 1000 && !Drawn(); i++)
+        {
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            if (!Drawn()) await Task.Delay(20);
+        }
+        Assert.True(Drawn(), "the chart never drew the curves");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+    }
+
     /// <summary>The plot draws text with SkiaSharp, which has no font fallback: a label needs a font that has all
     /// its characters, or the round hole's "◉" shows as a box (seen on macOS).</summary>
     [Theory]
@@ -99,13 +122,11 @@ public class ChartViewTests
         using var ws = new Workspace(new Settings(), TimeSpan.FromMilliseconds(20));
         using var noDb = ReloadingDb.Open(Path.Combine(Path.GetTempPath(), "no-such-grt.db"));
         var doc = ws.Open(Samples.First);
-        var vm = new DocumentViewModel(ws, doc, noDb, TestUserDb.Unused(), new FakeDialogs(), a => a());
+        var vm = new DocumentViewModel(ws, doc, noDb, TestUserDb.Unused(), new FakeDialogs(), a => Avalonia.Threading.Dispatcher.UIThread.Post(a));
         var chart = new ChartView { DataContext = vm };
         var w = new Window { Content = chart, Width = 900, Height = 500 };
         w.Show();
-        for (int i = 0; i < 500 && vm.Curves.Count == 0; i++) await Task.Delay(20);
-        await Task.Delay(100);
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        await WaitUntilDrawn(chart, vm);
         var plot = chart.Plot.Plot;
         plot.RenderInMemory((int)chart.Plot.Bounds.Width, (int)chart.Plot.Bounds.Height);
         var main = vm.Curves.Last(c => c.IsMain);

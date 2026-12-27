@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.53 (2026-12-27)
+
+- Fixed: with **Size of text and toolbar** below 100%, the **Projectile tail** assistant cut off its fourth tail picture (Boattail). The pictures now grow and shrink with the text size, so all four always fit (#33, reported by Scotty-B)
+
 ## 1.1.52 (2026-12-27)
 
 - Fixed: on Linux the results chart's **Pmax −15%** and **Pmax −25%** labels could show a box instead of the minus sign. They (and the axis titles) now use a font that has every character (#29, reported by Bofhenator)

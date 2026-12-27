@@ -194,11 +194,14 @@ public sealed class ModelPerTabTests : IDisposable
         var a = NewTab(vm, ws);
         Assert.False(a.ModelTag);
         var heard = new List<string?>();
-        a.PropertyChanged += (_, e) => heard.Add(e.PropertyName);
+        // the compute thread raises PropertyChanged too, so the list is locked and read as a copy
+        a.PropertyChanged += (_, e) => { lock (heard) heard.Add(e.PropertyName); };
         vm.UseModelCommand.Execute("Bnp1");
         Assert.True(a.ModelTag);
-        Assert.Contains(nameof(DocumentViewModel.ModelTag), heard);
-        Assert.Contains(nameof(DocumentViewModel.TabName), heard);
+        List<string?> seen;
+        lock (heard) seen = heard.ToList();
+        Assert.Contains(nameof(DocumentViewModel.ModelTag), seen);
+        Assert.Contains(nameof(DocumentViewModel.TabName), seen);
         Assert.EndsWith(", " + Strings.Get("Label_Bnp1Model"), a.TabName);
         var b = NewTab(vm, ws);
         Assert.True(b.ModelTag);

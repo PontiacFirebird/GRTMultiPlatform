@@ -68,7 +68,7 @@
     </Style>
     <Style Selector="Canvas > TextBlock">
       <Setter Property="Foreground" Value="{StaticResource TailMark}" />
-      <Setter Property="FontSize" Value="{l:FontSize 13}" />
+      <Setter Property="FontSize" Value="13" />   <!-- the card scales as a whole (CardsScale) -->
     </Style>
     <Style Selector="StackPanel.box">
       <Setter Property="Width" Value="{l:Scaled 150}" />
@@ -132,6 +132,8 @@
         </StackPanel>
         <TextBlock x:Name="Descr" Text="{l:Str Assist_Tail_Descr}" TextWrapping="Wrap" />
         <TextBlock Text="{Binding CardName}" FontSize="{l:FontSize 18}" HorizontalAlignment="Center" Margin="0,16,0,0" />
+        <!-- the cards grow and shrink with View ▸ Text and Toolbar size like the window's width, so all four always fit -->
+        <LayoutTransformControl x:Name="CardsScale" HorizontalAlignment="Center">
         <ListBox x:Name="Cards" SelectedIndex="{Binding CardIndex}" SelectionMode="Single,AlwaysSelected" HorizontalAlignment="Center">
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
@@ -186,6 +188,7 @@
             </Panel>
           </ListBoxItem>
         </ListBox>
+        </LayoutTransformControl>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
           <StackPanel Classes="box" IsVisible="{Binding UsesL}">
             <TextBlock Text="{l:Str Assist_Tail_L}" />
