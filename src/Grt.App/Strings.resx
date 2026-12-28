@@ -1264,6 +1264,7 @@ The list follows the order of the powder list.</value></data>
   <data name="Obt_BcG7" xml:space="preserve"><value>Bullet BC (G7)</value></data>
   <data name="Obt_MuzzleVelocity" xml:space="preserve"><value>Muzzle velocity (recalculated)</value></data>
   <data name="Obt_Compute" xml:space="preserve"><value>Find OBT &amp; adjust the charge (self-calibrating)</value></data>
+  <data name="Obt_FittedNote" xml:space="preserve"><value>Fitted powder in use. Enter the measured velocity above and press “{0}” to list the nodes and adjust the charge to one.</value></data>
   <data name="Obt_PowderMass" xml:space="preserve"><value>Powder mass</value></data>
   <data name="Obt_MaxPressure" xml:space="preserve"><value>Maximum pressure</value></data>
   <data name="Obt_LoadRatio" xml:space="preserve"><value>Load ratio</value></data>

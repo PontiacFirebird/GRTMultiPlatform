@@ -1173,6 +1173,7 @@
  "GMP_Obt.kDeviationK": "Deviation (k)",
  "GMP_Obt.kDoubtfulNode": "Results past node 7 are doubtful: the barrel's vibration energy dies away and the echoes mix.",
  "GMP_Obt.kFile": "File:",
+ "GMP_Obt.kFittedNote": "Fitted powder in use. Enter the measured velocity above and press “{0}” to list the nodes and adjust the charge to one.",
  "GMP_Obt.kGroup": "Find OBT & adjust the charge (self-calibrating)",
  "GMP_Obt.kHalfNodes": "Include half-nodes",
  "GMP_Obt.kKappa": "Isentropic exponent (κ)",

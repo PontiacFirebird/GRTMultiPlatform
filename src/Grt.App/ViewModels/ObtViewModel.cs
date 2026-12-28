@@ -195,6 +195,7 @@ public sealed partial class ObtViewModel : ObservableObject
     internal void UseFitted(PowderModel? m)
     {
         if (m != null) _load = m.ApplyTo(_load, keepTemperature: true);
+        FittedNote = Strings.Format("Obt_FittedNote", Strings.Get("Obt_Compute"));
         var start = ObtTool.Run(_load, Current);
         BltText = Blt(start);
         OnPropertyChanged(nameof(BltText));
@@ -219,6 +220,10 @@ public sealed partial class ObtViewModel : ObservableObject
     [ObservableProperty] string _currentBltText = "-";
     [ObservableProperty] string _targetObtText = "-";
     [ObservableProperty] string _chargeText = "-";
+    /// <summary>Page 1's line after Auto Fit's Use this powder: where the node list is (Find OBT &amp; adjust the charge);
+    /// empty until then and again once the results page has been reached.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasFittedNote))] string _fittedNote = "";
+    public bool HasFittedNote => FittedNote.Length > 0;
 
     public ObservableCollection<ObtNodeItem> Nodes { get; } = new();
 
@@ -334,6 +339,7 @@ public sealed partial class ObtViewModel : ObservableObject
         _adjusted = null;
         _adjustMessage = null;
         IsResults = true;
+        FittedNote = "";
         if (_cal.Result is { } r)
         {
             ModelLabel = ResultView.ModelText(r.ModelLabel);

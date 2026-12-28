@@ -315,9 +315,41 @@ public class ObtAutoFitViewModelTests
             var blt = obt.BltText;
             var faster = f.Truth.With("Ba", f.Truth.Get("Ba") * 1.2);
             dialogs.ObtAutoFitDoes = vm => { vm.Used = faster; return Task.CompletedTask; };
+            Assert.False(obt.HasFittedNote);
             await obt.AutoFitCommand.ExecuteAsync(null);
             Assert.Same(f.Vm, Assert.Single(dialogs.ObtAutoFits));
             Assert.NotEqual(blt, obt.BltText);
+            // back on page 1 with a pointer to the node list (Find OBT & adjust the charge)
+            Assert.False(obt.IsResults);
+            Assert.True(obt.HasFittedNote);
+            Assert.Equal(Strings.Format("Obt_FittedNote", Strings.Get("Obt_Compute")), obt.FittedNote);
+            Assert.Contains(Strings.Get("Obt_Compute"), obt.FittedNote);
+        }
+        finally { ws.Dispose(); }
+    }
+
+    [SampleFact]
+    public async Task Obt_AutoFit_DontUse_ShowsNoNote_AndComputeClearsIt()
+    {
+        var ws = new Workspace(S, TimeSpan.FromMilliseconds(20));
+        try
+        {
+            var doc = ws.Open(Samples.Load(Samples.Ladder));
+            var dialogs = new FakeDialogs();
+            var f = Make();
+            var obt = new ObtViewModel(doc, UnitSet.Metric, S, null, new ObtPrefs { ChronoDistance = 0 }, dialogs)
+            { NewAutoFit = (_, _, _) => f.Vm };
+            await obt.AutoFitCommand.ExecuteAsync(null);   // Don't use: nothing used
+            Assert.False(obt.HasFittedNote);
+
+            dialogs.ObtAutoFitDoes = vm => { vm.Used = f.Truth; return Task.CompletedTask; };
+            await obt.AutoFitCommand.ExecuteAsync(null);
+            Assert.True(obt.HasFittedNote);
+            obt.VelocityText = ObtTool.Run(ObtTool.WithPowder(doc.Snapshot(), 0.02), S).MuzzleVelocity.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+            obt.ChronoText = "0";
+            await obt.ComputeCommand.ExecuteAsync(null);
+            Assert.True(obt.IsResults);
+            Assert.False(obt.HasFittedNote);
         }
         finally { ws.Dispose(); }
     }
