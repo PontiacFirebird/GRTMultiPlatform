@@ -1,5 +1,6 @@
 // Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
 
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace Grt.Core.Import;
@@ -15,11 +16,12 @@ namespace Grt.Core.Import;
 public static class LabradarImport
 {
     sealed record Point(double Ms, double Velocity, double Metres);
-    sealed record Track(int ShotNo, IReadOnlyList<Point> Points);
+    sealed record Track(int ShotNo, int SeriesNo, IReadOnlyList<Point> Points);
 
     public static ImportResult Read(string text, string fileName, IReadOnlyList<string> trackFiles)
     {
         var tracks = trackFiles.Select(ReadTrack).ToList();
+        if (LxSeparator(text) is { } lx) return ReadLx(text, fileName, lx, tracks);
         var charges = new List<XElement>();
         XElement? series = null;
         int number = 0, seriesNumber = 0;
@@ -85,15 +87,125 @@ public static class LabradarImport
 
     static bool IsReport(string path) =>
         ImportText.Is(Path.GetExtension(path), ".csv")
-        && Path.GetFileNameWithoutExtension(path).Split(' ') is [_, var second, ..] && ImportText.Is(second, "Report");
+        && (Path.GetFileNameWithoutExtension(path).Split(' ') is [_, var second, ..] && ImportText.Is(second, "Report")
+            || LxName.IsMatch(Path.GetFileNameWithoutExtension(path)));
+
+    /// <summary>A LabRadar LX series file name: Series9.csv.</summary>
+    internal static bool IsLxSeriesFile(string path) =>
+        ImportText.Is(Path.GetExtension(path), ".csv") && LxName.IsMatch(Path.GetFileNameWithoutExtension(path));
+
+    /// <summary>A LabRadar LX track file name: Shot1.csv.</summary>
+    internal static bool IsLxShotFile(string path) =>
+        ImportText.Is(Path.GetExtension(path), ".csv") && LxShotName.IsMatch(Path.GetFileNameWithoutExtension(path));
+
+    static readonly Regex LxShotName = new(@"^Shot ?\d+$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    // a LabRadar LX series file: Series9.csv
+    static readonly Regex LxName = new(@"^Series ?\d+$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    // an LX velocity column: V0.00m, V9.14m (the distance and its unit)
+    static readonly Regex LxColumn = new(@"^V\s*(\d+(?:[.,]\d+)?)\s*(m|yd|ft)?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// <summary>The separator of a LabRadar LX file (its shot table starts with a "Shot Number" column), or null for
+    /// the original LabRadar report.</summary>
+    static char? LxSeparator(string text)
+    {
+        foreach (var line in ImportText.Lines(text))
+            if (line.StartsWith("Shot Number", StringComparison.OrdinalIgnoreCase) && line.Length > 11 && line[11] is ',' or ';' or '\t')
+                return line[11];
+        return null;
+    }
+
+    /// <summary>A LabRadar LX series file (the report reader above finds nothing in it): "Series Number,9",
+    /// then a "Shot Number,V0.00m,V9.14m,KE9.14m,…,Date,Time" header, a units row (",ft/s,ft/s,J,…") and one row per
+    /// shot. As for the report: one charge "Series n", a shot Shot&lt;n&gt; per row with the first V-column as its
+    /// velocity, note "Date Time", and a V&lt;distance&gt; attribute in m/s per V-column. The LX names its distances in
+    /// metres (9.14 m = 10 yd), so the menu unit is the one in which every distance is a whole number: m, else yard,
+    /// else m rounded.</summary>
+    static ImportResult ReadLx(string text, string fileName, char sep, IReadOnlyList<Track> tracks)
+    {
+        var number = 0;
+        List<string>? cols = null;
+        var seriesCol = -1;
+        List<(int Index, string Name)> vcols = [];
+        string distanceUnit = "", velocityUnit = "";
+        var unitsRowNext = false;
+        XElement? series = null;
+        var charges = new List<XElement>();
+        foreach (var line in ImportText.Lines(text))
+        {
+            var f = ImportText.Fields(line, sep);
+            if (unitsRowNext)
+            {
+                unitsRowNext = false;
+                if (f[0].Length == 0)
+                {
+                    if (vcols.Count > 0 && vcols[0].Index < f.Count) velocityUnit = f[vcols[0].Index];
+                    continue;
+                }
+            }
+            if (ImportText.Is(f[0], "Series Number")) number = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
+            else if (ImportText.Is(f[0], "Shot Number"))
+            {
+                cols = f;
+                seriesCol = f.FindIndex(c => ImportText.Is(c, "Series Number"));   // Series9Shots.csv names it per row
+                (vcols, distanceUnit) = LxVColumns(f);
+                velocityUnit = "";
+                unitsRowNext = true;
+            }
+            else if (cols != null && vcols.Count > 0 && velocityUnit.Length > 0 && f.Count >= cols.Count && ImportText.TryInt(f[0], out var shotNo)
+                     && ImportText.TryNumber(f[vcols[0].Index], sep, out var v))
+            {
+                if (seriesCol > 0 && ImportText.TryInt(f[seriesCol], out var rowSeries)) number = rowSeries;
+                if (series == null)
+                {
+                    series = MeasurementEdit.NewCharge($"Series {number}", "Labradar", $"Labradar \"{fileName}\"");
+                    series.SetAttributeValue("menu", MeasurementEdit.Text(string.Join(";", vcols.Select(c => c.Name))));
+                    series.SetAttributeValue("menuvalue", MeasurementEdit.Text(vcols[0].Name));
+                    series.SetAttributeValue("menuunit", MeasurementEdit.Text(distanceUnit));
+                    series.SetAttributeValue("sourceoptions", MeasurementEdit.Text("{}"));
+                    charges.Add(series);
+                }
+                string Col(string name) => cols.FindIndex(c => ImportText.Is(c, name)) is var i and >= 0 ? f[i] : "";
+                var shot = MeasurementEdit.NewShot($"Shot{shotNo}", ImportText.Ms(v, velocityUnit), $"{Col("Date")} {Col("Time")}".Trim());
+                foreach (var (i, name) in vcols)
+                    if (ImportText.TryNumber(f[i], sep, out var cv))
+                        shot.SetAttributeValue(name, MeasurementEdit.Number(ImportText.Ms(cv, velocityUnit)));
+                foreach (var p in tracks.Where(t => t.ShotNo == shotNo && (t.SeriesNo == 0 || number == 0 || t.SeriesNo == number)).SelectMany(t => t.Points))
+                    shot.Add(new XElement("track", new XAttribute("time", MeasurementEdit.Number(p.Ms)),
+                        new XAttribute("velo", MeasurementEdit.Number(p.Velocity)), new XAttribute("dist", MeasurementEdit.Number(p.Metres))));
+                if (shot.Element("track") != null) shot.SetAttributeValue("showtrackdiagraminreport", "true");
+                series.Add(shot);
+            }
+        }
+        return new(charges);
+    }
+
+    /// <summary>The header's V-columns as (index, V&lt;whole distance&gt;) and the distance unit (see ReadLx).</summary>
+    static (List<(int, string)>, string) LxVColumns(List<string> header)
+    {
+        var found = new List<(int Index, double Metres)>();
+        for (var i = 1; i < header.Count; i++)
+            if (LxColumn.Match(header[i]) is { Success: true } m
+                && double.TryParse(m.Groups[1].Value.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d))
+                found.Add((i, d * m.Groups[2].Value.ToLowerInvariant() switch { "yd" => Grt.Engine.Units.Yard, "ft" => ImportText.FtToM, _ => 1 }));
+        bool Whole(double factor) => found.All(c => Math.Abs(c.Metres / factor - Math.Round(c.Metres / factor)) < 0.02)
+            && found.Select(c => Math.Round(c.Metres / factor)).Distinct().Count() == found.Count;
+        var (unit, per) = Whole(1) ? ("m", 1.0) : Whole(Grt.Engine.Units.Yard) ? ("yard", Grt.Engine.Units.Yard) : ("m", 1.0);
+        var cols = found.Select(c => (c.Index, "V" + ((int)Math.Round(c.Metres / per)).ToString(System.Globalization.CultureInfo.InvariantCulture)))
+            .DistinctBy(c => c.Item2).ToList();
+        return (cols, unit);
+    }
 
     static char? SepLine(string line) =>
         line.StartsWith("sep=", StringComparison.OrdinalIgnoreCase) && line.Length > 4 ? line[4] : null;
 
+    /// <summary>A track file: the report's TRK/*.csv (';', "Shot No"), or an LX Shot&lt;n&gt;.csv beside the series file
+    /// (',', "Series Number", "Shot Number"). Without a sep= line the separator is the one after the "Time (…)" header.</summary>
     static Track ReadTrack(string text)
     {
-        var sep = ';';
-        var shotNo = 0;
+        var sep = TrackSeparator(text);
+        int shotNo = 0, seriesNo = 0;
         double time = 0, velocity = 0, distance = 0;   // unit factors; 0 = no header yet, or a unit not known
         var points = new List<Point>();
         foreach (var line in ImportText.Lines(text))
@@ -104,7 +216,8 @@ public static class LabradarImport
                 continue;
             }
             var f = ImportText.Fields(line, sep);
-            if (ImportText.Is(f[0], "Shot No")) shotNo = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
+            if (ImportText.Is(f[0], "Shot No") || ImportText.Is(f[0], "Shot Number")) shotNo = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
+            else if (ImportText.Is(f[0], "Series Number")) seriesNo = f.Count > 1 && ImportText.TryInt(f[1], out var sn) ? sn : 0;
             else if (f[0].StartsWith("Time (", StringComparison.OrdinalIgnoreCase) && f.Count >= 3)
             {
                 time = Unit(f[0]) switch { "s" => 1000, "ms" => 1, _ => 0 };
@@ -116,7 +229,15 @@ public static class LabradarImport
                      && ImportText.TryNumber(f[2], sep, out var d) && v > 0)
                 points.Add(new(t * time, v * velocity, d * distance));
         }
-        return new(shotNo, points);
+        return new(shotNo, seriesNo, points);
+    }
+
+    static char TrackSeparator(string text)
+    {
+        foreach (var line in ImportText.Lines(text))
+            if (line.StartsWith("Time (", StringComparison.OrdinalIgnoreCase) && line.IndexOf(')') is var b and > 0 && b + 1 < line.Length && line[b + 1] is ',' or ';' or '\t')
+                return line[b + 1];
+        return ';';
     }
 
     // "Velocity (fps)" → "fps"

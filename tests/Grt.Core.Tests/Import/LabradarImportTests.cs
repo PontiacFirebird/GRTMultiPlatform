@@ -135,4 +135,116 @@ public sealed class LabradarImportTests : IDisposable
         Touch("sub", "deep", "X Report.csv");   // two levels down
         Assert.Equal([Path.Combine(_dir, "A Report.csv"), Path.Combine(_dir, "sub", "SR0001 Report.CSV")], LabradarImport.FindReports(_dir));
     }
+
+    // a LabRadar LX series file, as the LX writes it (comma-separated, distances in metres)
+    const string Lx = """
+        Device ID,LLXA0000000
+
+        Series Number,9
+        Shot Count,3
+
+        Mode,Rifle
+
+        Caliber,0.308,in
+        Projectile Weight,155.000,gr
+
+        Temperature,15.0,°C
+        Baro. Pressure,1013.3,mbar
+
+        Stats - Average,2823.42,ft/s
+        Stats - Max,2832.04,ft/s
+        Stats - Min,2812.94,ft/s
+
+        Shot Number,V0.00m,V9.14m,KE9.14m,PF9.14m,BC G1,BC G7,Date,Time
+        ,ft/s,ft/s,J,,,,
+        1,2825.28,2807.79,3678.14,435.21,0.545,0.272,2026-11-18,10:01:25
+        2,2832.04,2811.05,3686.68,435.71,0.455,0.227,2026-11-18,10:01:56
+        3,2812.94,2798.04,3652.65,433.70,0.638,0.318,2026-11-18,10:02:22
+        """;
+
+    [Fact]
+    public void Lx_SeriesFile_IsRead()
+    {
+        var charge = Assert.Single(LabradarImport.Read(Lx, "Series9.csv", []).Charges);
+        Assert.Equal(("Series 9", "Labradar \"Series9.csv\"", "Labradar"), (Attr(charge, "name"), Attr(charge, "note"), Attr(charge, "source")));
+        Assert.Equal(("V0;V10", "V0", "yard"), (Attr(charge, "menu"), Attr(charge, "menuvalue"), Attr(charge, "menuunit")));   // 9.14 m = 10 yd
+        Assert.Equal(["Shot1", "Shot2", "Shot3"], Shots(charge).Select(s => Attr(s, "name")));
+        Near([2825.28 * 0.3048, 2832.04 * 0.3048, 2812.94 * 0.3048], Velocities(charge));
+        Near([2807.79 * 0.3048], [Num(Shots(charge)[0], "V10")]);
+        Assert.Equal("2026-11-18 10:01:25", Attr(Shots(charge)[0], "note"));
+    }
+
+    [Fact]
+    public void Lx_MetricVelocities_AndWholeMetreDistances()
+    {
+        var charge = Assert.Single(LabradarImport.Read(Lx.Replace(",ft/s,ft/s,", ",m/s,m/s,").Replace("V9.14m", "V25.00m").Replace("KE9.14m", "KE25.00m"), "Series9.csv", []).Charges);
+        Assert.Equal(("V0;V25", "m"), (Attr(charge, "menu"), Attr(charge, "menuunit")));
+        Near([2825.28, 2832.04, 2812.94], Velocities(charge));
+    }
+
+    [Fact]
+    public void Lx_SemicolonFile_TakesCommaDecimals()
+    {
+        var text = Lx.Replace(",", ";").Replace("2825.28", "2825,28");
+        var charge = Assert.Single(LabradarImport.Read(text, "Series9.csv", []).Charges);
+        Near([2825.28 * 0.3048], [Velocities(charge)[0]]);
+    }
+
+    [Fact]
+    public void Lx_ThroughTheFileImport()
+    {
+        var path = Path.Combine(_dir, "Series9.csv");
+        File.WriteAllText(path, Lx);
+        Assert.Equal(3, Shots(Assert.Single(MeasurementImport.ReadFile(ImportDevice.LabradarFile, path).Charges)).Count);
+    }
+
+    [Fact]
+    public void FindReports_AlsoFindsLxSeriesFiles()
+    {
+        Directory.CreateDirectory(Path.Combine(_dir, "LX"));
+        foreach (var name in new[] { "Series9.csv", "Series 10.csv", "SeriesX.csv", "Series9.txt" })
+            File.WriteAllText(Path.Combine(_dir, "LX", name), "");
+        Assert.Equal([Path.Combine(_dir, "LX", "Series 10.csv"), Path.Combine(_dir, "LX", "Series9.csv")], LabradarImport.FindReports(_dir));
+    }
+
+    const string LxShot1 = """
+        Device ID,LLXA0000000
+        Series Number,9
+        Shot Number,1
+        Date,2026-11-18
+        Time,10:01:25.838
+
+        Time (s),Velocity (ft/s),Distance (m),SNR (dB)
+        0.000000,2825.28,0.00,0.00
+        0.001396,2823.34,1.20,25.92
+        """;
+
+    [Fact]
+    public void Lx_ShotFilesBesideTheSeriesFile_AreItsTracks()
+    {
+        File.WriteAllText(Path.Combine(_dir, "Series9.csv"), Lx);
+        File.WriteAllText(Path.Combine(_dir, "Shot1.csv"), LxShot1);
+        File.WriteAllText(Path.Combine(_dir, "Shot2.csv"), LxShot1.Replace("Series Number,9", "Series Number,8").Replace("Shot Number,1", "Shot Number,2"));   // another series
+        var shots = Shots(Assert.Single(MeasurementImport.ReadFile(ImportDevice.LabradarFile, Path.Combine(_dir, "Series9.csv")).Charges));
+        var points = Points(shots[0]);
+        Assert.Equal(2, points.Length);
+        Near([0, 2825.28 * 0.3048, 0, 1.396, 2823.34 * 0.3048, 1.20],
+            [points[0].Item1, points[0].Item2, points[0].Item3, points[1].Item1, points[1].Item2, points[1].Item3]);
+        Assert.Equal("true", Attr(shots[0], "showtrackdiagraminreport"));
+        Assert.Empty(Points(shots[1]));
+    }
+
+    [Fact]
+    public void Lx_ShotsSummaryFile_NamesTheSeriesPerRow()
+    {
+        const string summary = """
+            Shot Number,Series Number,Dx1,V0,Vx1,KEx1,PFx1,Projectile Weight,Date,Time
+            ,,m,ft/s,ft/s,J,,gr
+            1,9,9.14,2825.28,2807.79,3678.14,435.21,155.00,2026-11-18,10:01:25
+            2,9,9.14,2832.04,2811.05,3686.68,435.71,155.00,2026-11-18,10:01:56
+            """;
+        var charge = Assert.Single(LabradarImport.Read(summary, "Series9Shots.csv", []).Charges);
+        Assert.Equal(("Series 9", "V0"), (Attr(charge, "name"), Attr(charge, "menu")));
+        Near([2825.28 * 0.3048, 2832.04 * 0.3048], Velocities(charge));
+    }
 }

@@ -81,16 +81,20 @@ public static class MeasurementImport
         }
     }
 
-    /// <summary>TRK/*.csv beside the report, at most BoundedFile.MaxBytes in all (FileTooLargeException).</summary>
+    /// <summary>TRK/*.csv beside the report, or for a Labradar LX series file the Shot&lt;n&gt;.csv files beside it, at
+    /// most BoundedFile.MaxBytes in all (FileTooLargeException).</summary>
     static IReadOnlyList<string> TrackTexts(string report)
     {
-        var trk = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(report))!, "TRK");
-        if (!Directory.Exists(trk)) return [];
+        var dir = Path.GetDirectoryName(Path.GetFullPath(report))!;
+        var trk = Path.Combine(dir, "TRK");
+        IEnumerable<string> files = Directory.Exists(trk) ? Directory.GetFiles(trk).Where(f => ImportText.Is(Path.GetExtension(f), ".csv"))
+            : LabradarImport.IsLxSeriesFile(report) ? Directory.GetFiles(dir).Where(LabradarImport.IsLxShotFile)
+            : [];
         var left = BoundedFile.MaxBytes;
         var texts = new List<string>();
-        foreach (var f in Directory.GetFiles(trk).Where(f => ImportText.Is(Path.GetExtension(f), ".csv")).Order(StringComparer.Ordinal))
+        foreach (var f in files.Order(StringComparer.Ordinal))
         {
-            if (new FileInfo(f).Length > left) throw new FileTooLargeException(trk, BoundedFile.MaxBytes);   // the TRK folder in all
+            if (new FileInfo(f).Length > left) throw new FileTooLargeException(Path.GetDirectoryName(f)!, BoundedFile.MaxBytes);   // the track files in all
             var bytes = BoundedFile.ReadAllBytes(f, left);
             left -= bytes.Length;
             texts.Add(BoundedFile.Decode(bytes));

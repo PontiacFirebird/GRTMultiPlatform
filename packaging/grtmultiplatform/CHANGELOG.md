@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.57 (2026-12-28)
+
+- New: **Labradar File / Folder** now also reads the **Labradar LX** series files (Series9.csv and the like). Before, an LX file gave "No measurements found", as in Gordon's Reloading Tool. Each file becomes one series with its shots, speeds, date and time, and the Shot1.csv, Shot2.csv… files beside it add the track diagrams; the LX's 9.14 m column shows as V10 yard (reported by Shainus)
+
 ## 1.1.56 (2026-12-28)
 
 - Fixed: after **Auto Fit**'s **Use this powder** you are back on the first page of the **Optimal Barrel Time (OBT)** window, with no hint where the node list is. A line there now says to enter the measured velocity and press **Find OBT & adjust the charge (self-calibrating)**, which opens the page with the **Node charge adjustment** list; the help says the same (reported by Rick Kruger)
