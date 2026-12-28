@@ -28,6 +28,7 @@ public partial class DbWindow : Window
         SetUpColumns();
         Splitter.DragCompleted += (_, _) => KeepSplit();
         List.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => FitList());
+        KeepScrollWhenFocusReturns(List);
         Opened += (_, _) => FitHeaders();
         SearchBox.AddHandler(KeyDownEvent, (_, e) => { if (e.Key == Key.Enter) RunSearch(); }, RoutingStrategies.Tunnel);
         OpenDatasheet = info => DatasheetViewer.Shared?.ShowAsync(info.Pdf, info.Org) ?? Task.CompletedTask;
@@ -316,6 +317,19 @@ public partial class DbWindow : Window
     {
         SearchBox.Focus(NavigationMethod.Tab);
         SearchBox.SelectAll();
+    }
+
+    /// <summary>Coming back to the window (another Space on a Mac, Alt+Tab) gives the focus back to the last clicked
+    /// or opened row, and the list's scroller brings every newly focused row into view, so the list jumped back to
+    /// that row. The list scrolls itself instead, only when the focus moved by click, key or code; a focus given
+    /// back on activation (NavigationMethod.Unspecified) leaves the list where it was.</summary>
+    static void KeepScrollWhenFocusReturns(ListBox list)
+    {
+        ScrollViewer.SetBringIntoViewOnFocusChange(list, false);
+        list.AddHandler(GotFocusEvent, (_, e) =>
+        {
+            if (e.NavigationMethod != NavigationMethod.Unspecified && e.Source is Control c && c != list) c.BringIntoView();
+        }, RoutingStrategies.Bubble, handledEventsToo: true);
     }
 
     /// <summary>Ctrl+click (Cmd on a Mac), Shift+click and Shift+Up/Down select several rows.</summary>

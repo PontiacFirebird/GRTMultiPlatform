@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.58 (2026-12-28)
+
+- Fixed: coming back to a database window (from another Space on a Mac, or with Alt+Tab) jumped the list back to the last row you clicked or opened. The list now stays where you scrolled it; the arrow keys and clicks still bring the row into view (#38, reported by WZ)
+- Fixed: on **Auto Fit**'s result page with a long caution, or on a small screen, the table of strings was drawn over the chart. The table now gives way first and scrolls, then the chart shrinks, so they never overlap (#39, reported by Zafix)
+
 ## 1.1.57 (2026-12-28)
 
 - New: **Labradar File / Folder** now also reads the **Labradar LX** series files (Series9.csv and the like). Before, an LX file gave "No measurements found", as in Gordon's Reloading Tool. Each file becomes one series with its shots, speeds, date and time, and the Shot1.csv, Shot2.csv… files beside it add the track diagrams; the LX's 9.14 m column shows as V10 yard (reported by Shainus)

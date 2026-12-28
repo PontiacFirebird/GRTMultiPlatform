@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using System.Xml.Linq;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -279,6 +280,33 @@ public class ObtAutoFitViewModelTests
             for (int i = 0; i < head.ColumnDefinitions.Count; i++)
                 Assert.Equal(head.ColumnDefinitions[i].ActualWidth, row.ColumnDefinitions[i].ActualWidth, 0.5);
         }
+        w.Close();
+    }
+
+    /// <summary>Step 3 in a window too short for everything (a long caution, several strings, a small screen): the
+    /// table used to be drawn over the chart, its axis labels showing through the rows. The table scrolls instead and
+    /// the chart keeps its own space above the header.</summary>
+    [SampleAvaloniaFact]
+    public void Window_Step3_InAShortWindow_TheTableNeverCoversTheChart()
+    {
+        var f = Make();
+        var w = new ObtAutoFitWindow { DataContext = f.Vm, Width = 980, Height = 560 };
+        w.Show();
+        Worker.Wait(f.Vm.Ready);
+        Worker.Wait(f.Vm.FitCommand.ExecuteAsync(null));
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(f.Vm.IsResult, f.Vm.Warning);
+
+        var chart = w.FindControl<ChronoVsSimChart>("Chart")!;
+        var head = w.GetVisualDescendants().OfType<Grid>().Single(g => g.Classes.Contains("head"));
+        var list = w.FindControl<ItemsControl>("RowList")!;
+        double Top(Avalonia.Visual v) => v.TranslatePoint(default(Avalonia.Point), w)!.Value.Y;
+        Assert.True(Top(chart) + chart.Bounds.Height <= Top(head) + 0.5,
+            $"chart {Top(chart)}+{chart.Bounds.Height}, header at {Top(head)}");
+        var scroll = list.FindAncestorOfType<ScrollViewer>()!;
+        Assert.True(Top(scroll) + scroll.Bounds.Height <= Top((Avalonia.Visual)w.FindControl<Control>("Verdict")!.Parent!) + 0.5,
+            "the table stops above the result text");
+        Assert.True(scroll.Bounds.Height > 20, $"table {scroll.Bounds.Height}");
         w.Close();
     }
 

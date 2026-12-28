@@ -103,10 +103,10 @@
       <TextBlock x:Name="WarningText" Classes="warning" Text="{Binding Warning}" TextWrapping="Wrap" IsVisible="{Binding HasWarning}" />
     </StackPanel>
     <!-- the chart (original powder on step 1, fitted on step 3) and the strings -->
-    <Grid RowDefinitions="*,Auto,Auto" Grid.IsSharedSizeScope="True">
+    <Grid x:Name="Middle" RowDefinitions="*,Auto,Auto" Grid.IsSharedSizeScope="True">
       <v:ChronoVsSimChart x:Name="Chart" MinHeight="200" Points="{Binding Points}"
                           ChargeUnit="{Binding ChargeUnit}" VelocityUnit="{Binding VelocityUnit}" />
-      <Grid Grid.Row="1" Classes="row head" Margin="0,8,0,0">
+      <Grid x:Name="Head" Grid.Row="1" Classes="row head" Margin="0,8,0,0">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" SharedSizeGroup="t" />
           <ColumnDefinition Width="*" MinWidth="{l:Scaled 110}" />
@@ -130,7 +130,8 @@
         <TextBlock Grid.Column="8" Text="{l:Str AutoFit_GapAfter}" ToolTip.Tip="{l:Str AutoFit_GapTip}" IsVisible="{Binding IsResult}" />
         <TextBlock Grid.Column="9" Text="{Binding PeakAfterHeader}" ToolTip.Tip="{l:Str AutoFit_PeakTip}" IsVisible="{Binding IsResult}" />
       </Grid>
-      <ScrollViewer Grid.Row="2" MaxHeight="{l:Scaled 220}" VerticalScrollBarVisibility="Auto">
+      <Border x:Name="RowBox" Grid.Row="2">
+      <ScrollViewer MaxHeight="{l:Scaled 220}" VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="vm:AutoFitRow">
@@ -163,6 +164,7 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
       </ScrollViewer>
+      </Border>
     </Grid>
   </DockPanel>
 </Window>
