@@ -39,6 +39,28 @@ public class ReportDesignMarkupTests
         Assert.Equal(4, table.Cells.Count(c => c.Row == 1));   // the short last row is padded, not spanned
     }
 
+    /// <summary>A section ticked "Start on a new page" begins with a page break of its own.</summary>
+    [Fact]
+    public void NewPage_PutsAPageBreakBeforeTheSection()
+    {
+        var design = new ReportDesign
+        {
+            Name = "T",
+            Sections =
+            [
+                new ReportSection { Heading = "One", Items = [I("result:MaxPressure")] },
+                new ReportSection { Heading = "Two", NewPage = true, Items = [I("result:MaxPressure")] },
+            ],
+        };
+        var text = ReportDesignMarkup.Build(design, Catalog);
+        Assert.Contains("~~PrinterPageBreak~~\n\n===== %%Two%% =====\n", text);
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, "PrinterPageBreak"));
+        var blocks = DokuParser.Parse(text);
+        var at = blocks.ToList().FindIndex(b => b is DokuPageBreak);
+        Assert.Equal("Two", string.Concat(Assert.IsType<DokuHeading>(blocks[at + 1]).Inlines.OfType<DokuText>().Select(t => t.Text)).Trim());
+        Assert.DoesNotContain("PrinterPageBreak", ReportDesignMarkup.Build(Design(1, I("result:MaxPressure")), Catalog));
+    }
+
     [Fact]
     public void LabelAndDecimals_Override()
     {

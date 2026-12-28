@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.60 (2026-12-28)
+
+- New: in the **Report Designer**, a section can **Start on a new page**. Tick it and the section starts on a new page when the report is printed or saved as a PDF, for example one page per part in a binder. The report on screen does not change, and a design without the tick is saved as before (FR-32, suggested by Scotty-B)
+
 ## 1.1.59 (2026-12-28)
 
 - Fixed: a **Labradar LX** series was shown in yards when its distances came out as whole yards (the LX's 9.14 m is 10 yd), though the file writes every distance in metres. An LX series is now shown in metres as written: the columns are V0, V9.14 and so on, and the track diagram's distances are in m. Files imported before keep their yards; import them again for metres (#40, reported by Shainus)

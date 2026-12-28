@@ -377,6 +377,8 @@ public sealed partial class ReportSectionViewModel : ObservableObject
     [ObservableProperty] int _columns;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(LabelWidthInvalid))] string _labelWidth;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(ValueWidthInvalid))] string _valueWidth;
+    /// <summary>Start on a new page: the section begins a new printed (PDF) page.</summary>
+    [ObservableProperty] bool _newPage;
 
     public ReportSectionViewModel(ReportSection section, ReportItemCatalog catalog, Action touched)
     {
@@ -385,6 +387,7 @@ public sealed partial class ReportSectionViewModel : ObservableObject
         _columns = section.Columns;
         _labelWidth = section.LabelWidth?.ToString(CultureInfo.InvariantCulture) ?? "";
         _valueWidth = section.ValueWidth?.ToString(CultureInfo.InvariantCulture) ?? "";
+        _newPage = section.NewPage;
         foreach (var i in section.Items ?? []) Items.Add(new ReportItemViewModel(i, catalog, touched));
     }
 
@@ -407,6 +410,7 @@ public sealed partial class ReportSectionViewModel : ObservableObject
 
     partial void OnLabelWidthChanged(string value) => _touched();
     partial void OnValueWidthChanged(string value) => _touched();
+    partial void OnNewPageChanged(bool value) => _touched();
 
     // a whole number above 0, else automatic (the section clamps it to 100)
     static int? Width(string text) =>
@@ -418,7 +422,7 @@ public sealed partial class ReportSectionViewModel : ObservableObject
 
     public ReportSection ToSection() => new()
     {
-        Heading = Heading, Columns = Columns, LabelWidth = Width(LabelWidth), ValueWidth = Width(ValueWidth),
+        Heading = Heading, Columns = Columns, LabelWidth = Width(LabelWidth), ValueWidth = Width(ValueWidth), NewPage = NewPage,
         Items = Items.Select(i => i.ToItem()).ToList(),
     };
 }

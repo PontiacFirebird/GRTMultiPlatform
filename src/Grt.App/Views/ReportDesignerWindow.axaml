@@ -152,6 +152,9 @@
                            ToolTip.Tip="{l:Str Rd_WidthTip}" Text="{Binding SelectedSection.ValueWidth, FallbackValue=''}"
                            Classes.invalid="{Binding SelectedSection.ValueWidthInvalid, FallbackValue=False}" />
                 </StackPanel>
+                <CheckBox x:Name="NewPageBox" Margin="0,0,12,6" VerticalAlignment="Bottom" Content="{l:Str Rd_NewPage}"
+                          AutomationProperties.Name="{l:Str Rd_NewPage}" ToolTip.Tip="{l:Str Rd_NewPageTip}"
+                          IsChecked="{Binding SelectedSection.NewPage, FallbackValue=False}" />
               </WrapPanel>
             </StackPanel>
             <ListBox x:Name="SectionList" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}">

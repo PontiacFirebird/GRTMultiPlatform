@@ -97,6 +97,23 @@ public sealed class ReportDesignerTests : IDisposable
         Assert.Equal(("25", "40"), (again.LabelWidth, again.ValueWidth));
     }
 
+    /// <summary>The "Start on a new page" tick is a change, is saved, and opens again ticked.</summary>
+    [Fact]
+    public async Task SectionNewPage_IsSaved()
+    {
+        var vm = Designer();
+        await vm.NewCommand.ExecuteAsync(null);
+        var sec = vm.SelectedSection!;
+        Assert.False(sec.NewPage);
+        Assert.True(await vm.SaveAsync());
+        Assert.False(vm.IsDirty);
+        sec.NewPage = true;
+        Assert.True(vm.IsDirty);
+        Assert.True(await vm.SaveAsync());
+        Assert.True(_store.Load(vm.Current)!.Sections[0].NewPage);
+        Assert.True(Designer(vm.Current).SelectedSection!.NewPage);
+    }
+
     [Fact]
     public async Task Duplicate_MakesAnEditableCopy()
     {

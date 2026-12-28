@@ -16,6 +16,8 @@ public static class ReportDesignMarkup
         var sb = new StringBuilder();
         foreach (var section in design.Sections)
         {
+            // a page break on its own line; at the top of the first page it adds no page (Pagination drops empty slices)
+            if (section.NewPage) sb.Append("~~PrinterPageBreak~~\n\n");
             var heading = section.Heading.Trim();
             if (heading.Length > 0) sb.Append("===== ").Append(Raw(heading)).Append(" =====\n");
             var row = new List<(string Label, string Value)>();

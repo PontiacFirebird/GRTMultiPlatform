@@ -26,12 +26,16 @@ public sealed class ReportSection
     /// <summary>Each value column's width in percent of the page (1-100); null = automatic.</summary>
     public int? ValueWidth { get => _value; set => _value = Percent(value); }
     int? _label, _value;
+    /// <summary>The section starts on a new printed (PDF) page; nothing changes on screen. Left out of the file when off,
+    /// so a design without page breaks is written as before.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool NewPage { get; set; }
 
     static int? Percent(int? value) => value is { } v ? Math.Clamp(v, 1, 100) : null;
 
     public ReportSection Clone() => new()
     {
-        Heading = Heading, Columns = Columns, LabelWidth = LabelWidth, ValueWidth = ValueWidth, Items = Items.Select(i => i.Clone()).ToList(),
+        Heading = Heading, Columns = Columns, LabelWidth = LabelWidth, ValueWidth = ValueWidth, NewPage = NewPage, Items = Items.Select(i => i.Clone()).ToList(),
     };
 }
 

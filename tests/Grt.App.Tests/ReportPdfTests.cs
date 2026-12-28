@@ -75,6 +75,27 @@ public sealed class ReportPdfTests : IDisposable
     public async Task PageBreak_GivesTwoPages() =>
         Assert.Equal(2, PageCount(await Pdf(DokuParser.Parse("A\n~~PrinterPageBreak~~\nB"))));
 
+    /// <summary>A designed section ticked "Start on a new page" starts a new PDF page; ticked on the first
+    /// section it adds no blank page.</summary>
+    [AvaloniaTheory]
+    [InlineData(false, true, 2)]
+    [InlineData(true, false, 1)]
+    [InlineData(false, false, 1)]
+    public async Task DesignedSection_NewPage(bool first, bool second, int pages)
+    {
+        var design = new ReportDesign
+        {
+            Name = "T",
+            Sections =
+            [
+                new ReportSection { Heading = "One", NewPage = first, Items = [new ReportItem { Key = ReportItem.TextKey, Label = "A", Text = "a" }] },
+                new ReportSection { Heading = "Two", NewPage = second, Items = [new ReportItem { Key = ReportItem.TextKey, Label = "B", Text = "b" }] },
+            ],
+        };
+        var markup = Grt.App.Reports.ReportDesignMarkup.Build(design, new Grt.App.Reports.ReportItemCatalog());
+        Assert.Equal(pages, PageCount(await Pdf(DokuParser.Parse(markup))));
+    }
+
     [AvaloniaFact]
     public void LongTable_SplitsOnARowBoundary()
     {

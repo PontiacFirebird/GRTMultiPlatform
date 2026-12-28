@@ -98,6 +98,23 @@ public sealed class ReportDesignsTests : IDisposable
         Assert.Equal([.. ReportDesigns.BuiltInNames, "My report 1.5"], s.List());
     }
 
+    /// <summary>"Start on a new page" is saved and read back; off, it is left out of the file (older versions
+    /// read the same file as before).</summary>
+    [Fact]
+    public void NewPage_RoundTrips_AndIsLeftOutWhenOff()
+    {
+        var s = Store();
+        var d = Sample("Breaks");
+        s.Save(d);
+        Assert.DoesNotContain("NewPage", File.ReadAllText(Path.Combine(_folder, "Breaks.gmpreport")));
+        Assert.False(s.Load("Breaks")!.Sections[0].NewPage);
+        d.Sections[0].NewPage = true;
+        s.Save(d);
+        Assert.Contains("\"NewPage\": true", File.ReadAllText(Path.Combine(_folder, "Breaks.gmpreport")));
+        Assert.True(s.Load("Breaks")!.Sections[0].NewPage);
+        Assert.True(d.Sections[0].Clone().NewPage);
+    }
+
     [Fact]
     public void Save_LeavesNoTempFiles()
     {
