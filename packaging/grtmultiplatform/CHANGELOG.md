@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.59 (2026-12-28)
+
+- Fixed: a **Labradar LX** series was shown in yards when its distances came out as whole yards (the LX's 9.14 m is 10 yd), though the file writes every distance in metres. An LX series is now shown in metres as written: the columns are V0, V9.14 and so on, and the track diagram's distances are in m. Files imported before keep their yards; import them again for metres (#40, reported by Shainus)
+
 ## 1.1.58 (2026-12-28)
 
 - Fixed: coming back to a database window (from another Space on a Mac, or with Alt+Tab) jumped the list back to the last row you clicked or opened. The list now stays where you scrolled it; the arrow keys and clicks still bring the row into view (#38, reported by WZ)

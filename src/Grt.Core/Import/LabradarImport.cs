@@ -120,8 +120,7 @@ public static class LabradarImport
     /// then a "Shot Number,V0.00m,V9.14m,KE9.14m,…,Date,Time" header, a units row (",ft/s,ft/s,J,…") and one row per
     /// shot. As for the report: one charge "Series n", a shot Shot&lt;n&gt; per row with the first V-column as its
     /// velocity, note "Date Time", and a V&lt;distance&gt; attribute in m/s per V-column. The LX names its distances in
-    /// metres (9.14 m = 10 yd), so the menu unit is the one in which every distance is a whole number: m, else yard,
-    /// else m rounded.</summary>
+    /// metres (9.14 m even when set to 10 yd), so the menu unit is m and the columns keep their metre names (V9.14).</summary>
     static ImportResult ReadLx(string text, string fileName, char sep, IReadOnlyList<Track> tracks)
     {
         var number = 0;
@@ -189,12 +188,11 @@ public static class LabradarImport
             if (LxColumn.Match(header[i]) is { Success: true } m
                 && double.TryParse(m.Groups[1].Value.Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var d))
                 found.Add((i, d * m.Groups[2].Value.ToLowerInvariant() switch { "yd" => Grt.Engine.Units.Yard, "ft" => ImportText.FtToM, _ => 1 }));
-        bool Whole(double factor) => found.All(c => Math.Abs(c.Metres / factor - Math.Round(c.Metres / factor)) < 0.02)
-            && found.Select(c => Math.Round(c.Metres / factor)).Distinct().Count() == found.Count;
-        var (unit, per) = Whole(1) ? ("m", 1.0) : Whole(Grt.Engine.Units.Yard) ? ("yard", Grt.Engine.Units.Yard) : ("m", 1.0);
-        var cols = found.Select(c => (c.Index, "V" + ((int)Math.Round(c.Metres / per)).ToString(System.Globalization.CultureInfo.InvariantCulture)))
+        // the LX writes its distances in metres (V9.14m even when it was set to 10 yd), so the series stays in metres,
+        // named by its metre distance to two places (V0, V9.14, V25)
+        var cols = found.Select(c => (c.Index, "V" + Math.Round(c.Metres, 2).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)))
             .DistinctBy(c => c.Item2).ToList();
-        return (cols, unit);
+        return (cols, "m");
     }
 
     static char? SepLine(string line) =>

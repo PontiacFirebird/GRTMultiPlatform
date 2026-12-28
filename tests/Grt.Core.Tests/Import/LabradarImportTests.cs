@@ -167,10 +167,11 @@ public sealed class LabradarImportTests : IDisposable
     {
         var charge = Assert.Single(LabradarImport.Read(Lx, "Series9.csv", []).Charges);
         Assert.Equal(("Series 9", "Labradar \"Series9.csv\"", "Labradar"), (Attr(charge, "name"), Attr(charge, "note"), Attr(charge, "source")));
-        Assert.Equal(("V0;V10", "V0", "yard"), (Attr(charge, "menu"), Attr(charge, "menuvalue"), Attr(charge, "menuunit")));   // 9.14 m = 10 yd
+        // an LX file writes its distances in metres, so the series is in metres too, even at 9.14 m (10 yd)
+        Assert.Equal(("V0;V9.14", "V0", "m"), (Attr(charge, "menu"), Attr(charge, "menuvalue"), Attr(charge, "menuunit")));
         Assert.Equal(["Shot1", "Shot2", "Shot3"], Shots(charge).Select(s => Attr(s, "name")));
         Near([2825.28 * 0.3048, 2832.04 * 0.3048, 2812.94 * 0.3048], Velocities(charge));
-        Near([2807.79 * 0.3048], [Num(Shots(charge)[0], "V10")]);
+        Near([2807.79 * 0.3048], [Num(Shots(charge)[0], "V9.14")]);
         Assert.Equal("2026-11-18 10:01:25", Attr(Shots(charge)[0], "note"));
     }
 
@@ -185,9 +186,10 @@ public sealed class LabradarImportTests : IDisposable
     [Fact]
     public void Lx_SemicolonFile_TakesCommaDecimals()
     {
-        var text = Lx.Replace(",", ";").Replace("2825.28", "2825,28");
+        var text = Lx.Replace(",", ";").Replace("2825.28", "2825,28").Replace("V9.14m", "V9,14m").Replace("KE9.14m", "KE9,14m");
         var charge = Assert.Single(LabradarImport.Read(text, "Series9.csv", []).Charges);
         Near([2825.28 * 0.3048], [Velocities(charge)[0]]);
+        Assert.Equal(("V0;V9.14", "m"), (Attr(charge, "menu"), Attr(charge, "menuunit")));
     }
 
     [Fact]
