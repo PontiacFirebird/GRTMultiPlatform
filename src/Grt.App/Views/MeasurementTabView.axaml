@@ -24,6 +24,11 @@
     <Style Selector="Grid.row.selected.editing Border.indent"><Setter Property="Background" Value="{DynamicResource GrtListSelected}" /></Style>
     <Style Selector="Grid.track DockPanel.name > v|CellEditor"><Setter Property="Margin" Value="20,0,0,0" /></Style>
     <Style Selector="v|CellEditor.stat"><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <!-- the heading over a shot's tracking points: their columns are velocity, distance and time -->
+    <Style Selector="Grid.row.trackhead TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+      <Setter Property="FontStyle" Value="Italic" />
+    </Style>
     <Style Selector="v|CellEditor.stat TextBlock"><Setter Property="Foreground" Value="{DynamicResource GrtDerived}" /></Style>
     <!-- GRT's shot mark: icn_shotpoint_mono tinted color_shotgroup_group_default, _flyer when excluded -->
     <Style Selector="Border.shotmark"><Setter Property="Background" Value="{DynamicResource GrtShotIncluded}" /></Style>
@@ -126,7 +131,7 @@
                   <!-- a LabRadar series' tracking diagram spans the table -->
                   <v:TrackDiagram Picture="{Binding Diagram}" Height="300" Margin="0,2,4,2" IsVisible="{Binding IsDiagram}" />
                   <v:ColumnsGrid MinHeight="{DynamicResource GrtRowHeight}" Classes="row" LineBrush="{DynamicResource GrtDerived}" Classes.header="{Binding IsHeader}"
-                        Classes.charge="{Binding IsCharge}" Classes.part="{Binding IsShotOrTrack}" Classes.track="{Binding IsTrack}" Classes.stat="{Binding IsStat}"
+                        Classes.charge="{Binding IsCharge}" Classes.part="{Binding IsShotOrTrack}" Classes.track="{Binding IsTrack}" Classes.trackhead="{Binding IsTrackHead}" Classes.stat="{Binding IsStat}"
                         Classes.odd="{Binding IsOdd}" Classes.excluded="{Binding IsExcluded}" IsVisible="{Binding !IsDiagram}"
                         Classes.editing="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).IsEditing}">
                     <Classes.selected>

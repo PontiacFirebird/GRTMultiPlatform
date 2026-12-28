@@ -200,6 +200,47 @@ public sealed class LabradarImportTests : IDisposable
         Assert.Equal(3, Shots(Assert.Single(MeasurementImport.ReadFile(ImportDevice.LabradarFile, path).Charges)).Count);
     }
 
+    // an LX series file in its "sep=;" form: semicolons with point decimals, "Series No" and "Shot ID", velocity
+    // units on their own line, trailing semicolons, the side "seriesNShots.csv" next to it
+    const string LxSep = """
+        sep=;
+        Device ID;LLXA0000000;;
+
+        Series No;002;;
+        Total number of shots;0003;;
+
+        Projectile Weight;150.00;grain;
+        Notes;test load;
+
+        Stats - Average;2700.10;fps;
+
+        Shot ID;V0;V9.15m;Ke0;Ke9.15m;PF9.15m;BC G1;BC G7;Date;Time
+        ;fps;fps;j;j;
+        0001;2701.50;2690.25;3300.00;3270.00;405.00;0.500;0.250;2026-04-22;09:29;
+        0002;2698.75;2688.00;3290.00;3260.00;404.00;0.510;0.255;2026-04-22;09:29;
+        0003;2700.05;2689.10;3295.00;3265.00;404.50;0.505;0.252;2026-04-22;09:30;
+
+        """;
+
+    [Fact]
+    public void Lx_SepSemicolonFile_PointDecimals_IsRead()
+    {
+        var charge = Assert.Single(LabradarImport.Read(LxSep, "series2.csv", []).Charges);
+        Assert.Equal(("V0;V9.15", "V0", "m"), (Attr(charge, "menu"), Attr(charge, "menuvalue"), Attr(charge, "menuunit")));
+        Assert.Equal(3, Shots(charge).Count);
+        Near([2701.50 * 0.3048, 2698.75 * 0.3048, 2700.05 * 0.3048], Velocities(charge));
+        Near([2690.25 * 0.3048], [Num(Shots(charge)[0], "V9.15")]);
+    }
+
+    [Fact]
+    public void FindReports_SkipsTheLxShotsSideFile()
+    {
+        Directory.CreateDirectory(Path.Combine(_dir, "LX"));
+        foreach (var name in new[] { "series2.csv", "series2Shots.csv" })
+            File.WriteAllText(Path.Combine(_dir, "LX", name), "");
+        Assert.Equal([Path.Combine(_dir, "LX", "series2.csv")], LabradarImport.FindReports(_dir));
+    }
+
     [Fact]
     public void FindReports_AlsoFindsLxSeriesFiles()
     {

@@ -163,8 +163,44 @@ public partial class ChartView : UserControl
     {
         if (_cross == null || !_cross.IsVisible) return;
         _cross.IsVisible = false;
-        Readout.Text = "";
+        ShowReadout(null);
         Plot.Refresh();
+    }
+
+    /// <summary>The readout above the chart as plain text (its runs joined), "" when hidden.</summary>
+    public string ReadoutText { get; private set; } = "";
+
+    /// <summary>The readout's v, p and e in their curve's colour (the chart's palette, so every
+    /// theme matches its traces); t and x in the plain text colour.</summary>
+    void ShowReadout(ViewModels.ChartReadout? r)
+    {
+        ReadoutText = r?.Text ?? "";
+        var inlines = Readout.Inlines ??= new Avalonia.Controls.Documents.InlineCollection();
+        inlines.Clear();
+        if (r != null) inlines.AddRange(ReadoutRuns(r, _painter.Colors));
+    }
+
+    /// <summary>A readout as text runs: v, p and e in the palette's velocity, pressure and energy colours, t and x
+    /// (and the gaps) with no colour of their own.</summary>
+    public static List<Avalonia.Controls.Documents.Run> ReadoutRuns(ViewModels.ChartReadout r, ChartPainter.Palette c)
+    {
+        var runs = new List<Avalonia.Controls.Documents.Run>();
+        for (int i = 0; i < r.Parts.Count; i++)
+        {
+            if (i > 0) runs.Add(new Avalonia.Controls.Documents.Run(ChartSeries.ReadoutGap));
+            var part = r.Parts[i];
+            var run = new Avalonia.Controls.Documents.Run(part.Text);
+            ScottPlot.Color? ink = part.Quantity switch
+            {
+                "v" => c.VelocityColor,
+                "p" => c.PressureColor,
+                "e" => c.EnergyColor,
+                _ => null,
+            };
+            if (ink is { } k) run.Foreground = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromArgb(k.A, k.R, k.G, k.B));
+            runs.Add(run);
+        }
+        return runs;
     }
 
     Point? _pressedAt;
@@ -198,11 +234,11 @@ public partial class ChartView : UserControl
         var yAxis = velocity ? axes.Right : axes.Left;
         var at = new Coordinates(r.X, velocity ? r.Velocity : r.Pressure);
         // the crosshair already there (the pointer moved up or down the same pixel column): no new render
-        if (_cross.IsVisible && _cross.Axes.YAxis == yAxis && _cross.Position == at && Readout.Text == r.Text) return;
+        if (_cross.IsVisible && _cross.Axes.YAxis == yAxis && _cross.Position == at && ReadoutText == r.Text) return;
         _cross.Axes.YAxis = yAxis;
         _cross.IsVisible = true;
         _cross.Position = at;
-        Readout.Text = r.Text;
+        ShowReadout(r);
         Plot.Refresh();   // queues one InvalidateVisual: moves within a frame share its render
     }
 }

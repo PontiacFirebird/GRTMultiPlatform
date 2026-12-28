@@ -14,7 +14,9 @@ using Grt.Core.Import;
 
 namespace Grt.App.ViewModels;
 
-public enum MeasurementRowKind { Header, Charge, Shot, Stat, Track, Diagram }
+/// <summary>TrackHead: the "Velocity | Distance | Time" line above a shot's open tracking points, as their columns
+/// reuse the table's Value, Pressure and Note columns.</summary>
+public enum MeasurementRowKind { Header, Charge, Shot, Stat, Track, Diagram, TrackHead }
 
 public enum MeasurementField { Name, Value, Pressure, Note }
 
@@ -65,12 +67,13 @@ public sealed record MeasurementRow(MeasurementRowKind Kind, string Property, st
     public bool IsStat => Kind == MeasurementRowKind.Stat;
     public bool IsTrack => Kind == MeasurementRowKind.Track;
     public bool IsDiagram => Kind == MeasurementRowKind.Diagram;
-    /// <summary>A track or diagram row: no cut, copy, paste or delete.</summary>
-    public bool IsChargePart => IsTrack || IsDiagram;
+    public bool IsTrackHead => Kind == MeasurementRowKind.TrackHead;
+    /// <summary>A track, track heading or diagram row: no cut, copy, paste or delete.</summary>
+    public bool IsChargePart => IsTrack || IsTrackHead || IsDiagram;
     public bool IsChargeOrShot => IsCharge || IsShot;
     public bool IsShotOrTrack => IsShot || IsTrack;
     /// <summary>A charge's shot, tracking point or stats row: GRT indents it under the charge's twisty.</summary>
-    public bool IsIndented => IsShot || IsTrack || IsStat;
+    public bool IsIndented => IsShot || IsTrack || IsTrackHead || IsStat;
     /// <summary>GRT's bands alternate per charge, per shot and per stats row.</summary>
     public bool IsOdd { get; init; }
 
@@ -1292,6 +1295,9 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
                     ValueEdit = v is { } y ? OneNumber(vel, y) : "", PressureEdit = WholeNumber(pres, s.PressureBar),
                 });
                 if (!tracks) continue;
+                // the tracking points' columns are velocity, distance and time, not the table's Value, Pressure, Note
+                rows.Add(new(MeasurementRowKind.TrackHead, "", Strings.Get("Report_Velocity"), Strings.Get("Sg_Distance"),
+                    Strings.Get("Chart_ByTime"), i) { ShotIndex = n });
                 for (var p = 0; p < s.Track.Count; p++)
                 {
                     var t = s.Track[p];

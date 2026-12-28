@@ -104,10 +104,45 @@ public class MeasurementColumnsViewModelTests
         Assert.Equal([("Track #1", "820.0 m/s", "0.00 yd", "0.0000 ms"), ("Track #2", "815.0 m/s", "1.00 yd", "1.2500 ms")],
             tracks.Select(r => (r.Property, r.Value, r.Pressure, r.Note)));
         Assert.Equal((0, 2, 1), (tracks[1].ChargeIndex, tracks[1].ShotIndex, tracks[1].TrackIndex));
-        Assert.Equal(_vm.Rows.ToList().IndexOf(Row("Shot0003")) + 1, _vm.Rows.ToList().IndexOf(tracks[0]));
+        Assert.Equal(_vm.Rows.ToList().IndexOf(Row("Shot0003")) + 2, _vm.Rows.ToList().IndexOf(tracks[0]));   // under the heading
         _vm.ToggleCommand.Execute(Row("Shot0003"));
-        Assert.DoesNotContain(_vm.Rows, r => r.IsTrack);
+        Assert.DoesNotContain(_vm.Rows, r => r.IsTrack || r.IsTrackHead);
         Assert.True(Series.IsExpanded);   // the charge stays open
+    }
+
+    // the tracking points' distance sits in the Pressure column and their time in Note: a heading line says so
+    [SampleFact]
+    public void OpenTrack_HasAHeadingLine_VelocityDistanceTime()
+    {
+        Assert.DoesNotContain(_vm.Rows, r => r.IsTrackHead);
+        _vm.ToggleCommand.Execute(Row("Shot0003"));
+        var rows = _vm.Rows.ToList();
+        var head = Assert.Single(rows, r => r.IsTrackHead);
+        Assert.Equal(("", "Velocity", "Distance", "Time"), (head.Property, head.Value, head.Pressure, head.Note));
+        Assert.Equal(rows.IndexOf(Row("Shot0003")) + 1, rows.IndexOf(head));
+        Assert.True(rows[rows.IndexOf(head) + 1].IsTrack);
+        Assert.Equal((0, 2, true), (head.ChargeIndex, head.ShotIndex, head.IsIndented));
+    }
+
+    [SampleFact]
+    public async Task TrackHeading_TakesNoEdits_NoCutOrDelete()
+    {
+        _vm.ToggleCommand.Execute(Row("Shot0003"));
+        var head = _vm.Rows.Single(r => r.IsTrackHead);
+        foreach (var f in Enum.GetValues<MeasurementField>()) Assert.False(_vm.CanEditCell(head, f));
+        Assert.False(head.HasToggle);
+        Assert.DoesNotContain(_vm.MenuFor(head), i => i.Command == _vm.DeleteCommand || i.Command == _vm.CutCommand);
+        _dialogs.Confirms.Enqueue(true);   // would delete the charge
+        await _vm.DeleteCommand.ExecuteAsync(head);
+        _vm.CutCommand.Execute(head);
+        Assert.False(_doc.CanUndo);
+    }
+
+    [SampleFact]
+    public void TrackHeading_OnlyUnderAnOpenTrack()
+    {
+        _vm.ToggleCommand.Execute(Row("Shot0001"));   // no tracking points: nothing opens
+        Assert.DoesNotContain(_vm.Rows, r => r.IsTrackHead);
     }
 
     [SampleFact]

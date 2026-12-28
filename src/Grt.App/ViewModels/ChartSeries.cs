@@ -25,8 +25,12 @@ public sealed record ChartCurve(string Label, bool IsMain, double[] X, double[] 
 }
 
 /// <summary>A vertical line at one of the engine's characteristic points (GRT: Pmax, 10%, z1, z2, 95%, Burnout).
-/// Value, when set, is drawn under the label (Burnout's time or bullet travel, as the axis).</summary>
-public sealed record ChartMarker(string Label, double X, string? Value = null);
+/// Value, when set, is drawn under the label (Burnout's time or bullet travel, as the axis). Kind gives z1, z2 and
+/// 95 % their own line colours; the rest share the gray.</summary>
+public sealed record ChartMarker(string Label, double X, string? Value = null, ChartMarkerKind Kind = ChartMarkerKind.Plain);
+
+/// <summary>Which of the engine's markers a line is, for its colour: z1, z2 and 95 % each have one, the rest are gray.</summary>
+public enum ChartMarkerKind { Plain, Z1, Z2, Burned95 }
 
 /// <summary>A horizontal line at a share of the max. allowed pressure (display unit).</summary>
 public sealed record ChartBand(string Label, double Pressure);
@@ -40,7 +44,15 @@ public sealed record ChartTrace(double[] X, double[] Pressure, bool Focused, str
 public sealed record TraceMenuItem(string Header, bool IsChecked, bool IsEnabled, Func<Task> Pick);
 
 /// <summary>The curve's values at one x, and the text the chart shows for them.</summary>
-public sealed record ChartReadout(double X, double Pressure, double Velocity, string Text);
+public sealed record ChartReadout(double X, double Pressure, double Velocity, string Text)
+{
+    /// <summary>The readout's parts in order, each with its quantity ("v", "p", "e", "t", "x"), so v, p and e can be drawn
+    /// in their curve's colour; Text is the parts joined.</summary>
+    public IReadOnlyList<ChartReadoutPart> Parts { get; init; } = [];
+}
+
+/// <summary>One "name = value unit" of a chart readout; Quantity is its name (v, p, e, t, x).</summary>
+public sealed record ChartReadoutPart(string Quantity, string Text);
 
 /// <summary>What a results diagram draws (ChartView, ChartPainter): the open load's chart and powder search's
 /// results diagram. Curves changing redraws; Axis is the p/x – p/t button.</summary>
@@ -140,6 +152,9 @@ public static class ChartSeries
 
     /// <summary>The curve's values at x (linear between points; X ascends); null off the curve. Text:
     /// v, p, e, t, x in that order, both t and x in either mode; a value the curve lacks is left out.</summary>
+    /// <summary>The space between a readout's parts.</summary>
+    public const string ReadoutGap = "   ";
+
     public static ChartReadout? ReadoutAt(ChartCurve c, double x, UnitSet u, ChartAxis axis)
     {
         if (c.X.Length == 0 || !(x >= c.X[0] && x <= c.X[^1])) return null;   // NaN too: a plot not rendered yet
@@ -151,15 +166,15 @@ public static class ChartSeries
         var inv = CultureInfo.InvariantCulture;
         string Part(string name, double value, string mask, Quantity q) =>
             $"{name} = {value.ToString(mask, inv)} {u.Result(q).Symbol}";
-        var parts = new List<string>
+        var parts = new List<ChartReadoutPart>
         {
-            Part("v", v, "0.0", Quantity.Velocity),
-            Part("p", p, "0", Quantity.Pressure),
+            new("v", Part("v", v, "0.0", Quantity.Velocity)),
+            new("p", Part("p", p, "0", Quantity.Pressure)),
         };
-        if (e is { } ev) parts.Add(Part("e", ev, "0", Quantity.Energy));
-        if (t is { } tv) parts.Add($"t = {tv.ToString("0.###", inv)} ms");
-        if (s is { } sv) parts.Add(Part("x", sv, "0.##", Quantity.Length));
-        return new(x, p, v, string.Join("   ", parts));
+        if (e is { } ev) parts.Add(new("e", Part("e", ev, "0", Quantity.Energy)));
+        if (t is { } tv) parts.Add(new("t", $"t = {tv.ToString("0.###", inv)} ms"));
+        if (s is { } sv) parts.Add(new("x", Part("x", sv, "0.##", Quantity.Length)));
+        return new(x, p, v, string.Join(ReadoutGap, parts.Select(q => q.Text))) { Parts = parts };
     }
 
     /// <summary>Where GRT puts its 5×5 squares on the main energy line: the first point, then each point at least
@@ -193,17 +208,18 @@ public static class ChartSeries
         if (!ResultView.HasNumbers(r)) return [];
         var len = u.Result(Quantity.Length);
         var marks = new List<ChartMarker>();
-        void Add(string key, int i)
+        void Add(string key, int i, ChartMarkerKind kind = ChartMarkerKind.Plain)
         {
             if (i < 0 || i >= r.Points.Count) return;
             var pt = r.Points[i];
-            marks.Add(new(Strings.Get(key), axis == ChartAxis.Time ? pt.time : len.FromBase(pt.xp)));
+            marks.Add(new(Strings.Get(key), axis == ChartAxis.Time ? pt.time : len.FromBase(pt.xp), Kind: kind));
         }
         Add("Chart_MarkPmax", r.PointIdxPmax);
         if (axis == ChartAxis.Time && r.Pmax10Time > 0) marks.Add(new(Strings.Get("Chart_Mark10"), r.Pmax10Time));   // GRT: p/t only
-        Add("Chart_MarkZ1", r.PointIdxZ1);
-        Add("Chart_MarkZ2", r.PointIdxZ2);
-        Add("Chart_Mark95", r.PointIdxBurnedEnergy95);
+        // z1, z2 and 95 % in their own colours, as they often sit close to Pmax's gray line
+        Add("Chart_MarkZ1", r.PointIdxZ1, ChartMarkerKind.Z1);
+        Add("Chart_MarkZ2", r.PointIdxZ2, ChartMarkerKind.Z2);
+        Add("Chart_Mark95", r.PointIdxBurnedEnergy95, ChartMarkerKind.Burned95);
         if (r.BurnoutInBarrel && r.PointIdxBurnout >= 0 && r.PointIdxBurnout < r.Points.Count)   // past the muzzle the engine clamps it there
         {
             // Its value under the label, in the axis' terms: ms on p/t, bullet travel on p/x

@@ -16,7 +16,23 @@ public sealed class ChartPainter
     /// and text, red/blue/teal curves).</summary>
     public sealed record Palette(Color BandText, Color FigureBg, Color DataBg, Color GridLine, Color Fg, Color Derived,
         Color Danger, Color PressureColor, Color VelocityColor, Color EnergyColor,
-        Color AreaPmax, Color AreaPmax15, Color AreaPmax25);
+        Color AreaPmax, Color AreaPmax15, Color AreaPmax25)
+    {
+        /// <summary>The z1, z2 and 95 % marker lines' own colours: apart from the curves' red, blue and
+        /// green and from the gray of Pmax and Burnout; a darker set on paper, a lighter one on a dark chart.</summary>
+        public Color Z1Color { get; init; }
+        public Color Z2Color { get; init; }
+        public Color Mark95Color { get; init; }
+
+        /// <summary>A marker line's colour: its own for z1, z2 and 95 %, else the gray (Derived).</summary>
+        public Color MarkerColor(ChartMarkerKind kind) => kind switch
+        {
+            ChartMarkerKind.Z1 => Z1Color,
+            ChartMarkerKind.Z2 => Z2Color,
+            ChartMarkerKind.Burned95 => Mark95Color,
+            _ => Derived,
+        };
+    }
 
     /// <summary>The preset key behind each palette color (likely; GRT draws its diagram from these keys).</summary>
     static readonly (string Key, Func<Palette, Color, Palette> Set)[] Keys =
@@ -36,8 +52,14 @@ public sealed class ChartPainter
         ("color_diagram_area_pmax25", (p, c) => p with { AreaPmax25 = c }),
     ];
 
-    public static readonly Palette Dark = Of(PresetColours.DefaultDark);
-    public static readonly Palette Light = Of(PresetColours.Default);
+    public static readonly Palette Dark = Of(PresetColours.DefaultDark) with
+    {
+        Z1Color = Color.FromHex("#f0a040"), Z2Color = Color.FromHex("#d58ae6"), Mark95Color = Color.FromHex("#e6d25a"),
+    };
+    public static readonly Palette Light = Of(PresetColours.Default) with
+    {
+        Z1Color = Color.FromHex("#c25e00"), Z2Color = Color.FromHex("#8e3fa8"), Mark95Color = Color.FromHex("#8a7400"),
+    };
 
     static Palette Of(PresetColours colours) =>
         Keys.Aggregate(new Palette(default, default, default, default, default, default, default, default, default, default,
@@ -219,13 +241,14 @@ public sealed class ChartPainter
         foreach (var m in layout.Markers)
         {
             var vl = plot.Add.VerticalLine(m.X);
-            vl.LineColor = c0.Derived;
+            var markColor = c0.MarkerColor(m.Kind);
+            vl.LineColor = markColor;
             vl.LinePattern = LinePattern.Dotted;
             vl.LabelText = m.Label;
             vl.LabelFontName = ChartView.LabelFont(m.Label);
             vl.LabelOppositeAxis = true;
             vl.LabelBackgroundColor = ScottPlot.Colors.Transparent;
-            vl.LabelFontColor = c0.Fg;
+            vl.LabelFontColor = m.Kind == ChartMarkerKind.Plain ? c0.Fg : markColor;   // the label in its line's colour
             vl.LabelFontSize = (float)(vl.LabelFontSize * TextScale);
             _markerLines.Add(vl);
             if (m.Value is not { } value) continue;

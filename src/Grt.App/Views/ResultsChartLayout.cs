@@ -25,7 +25,7 @@ public sealed record ResultsChartArea(double From, double? To, ResultsChartRole 
 
 /// <summary>An engine marker: a dotted vertical line, its label on the row above the plot (0 = the lowest), and its
 /// value (Burnout's) just inside the plot's top edge.</summary>
-public sealed record ResultsChartMarker(double X, string Label, string? Value, int Row);
+public sealed record ResultsChartMarker(double X, string Label, string? Value, int Row, ChartMarkerKind Kind = ChartMarkerKind.Plain);
 
 /// <summary>An axis' range as ScottPlot's AutoScale (for x) leaves it.</summary>
 public readonly record struct ResultsChartRange(double Min, double Max);
@@ -107,7 +107,7 @@ public sealed record ResultsChartLayout(
         var e = lines.Any(l => l.Axis == ResultsChartAxis.Energy) ? AutoRange(source, lines, ResultsChartAxis.Energy) : null;
 
         var (rows, top) = MarkerRows(source.Markers.Select(m => (m.X, m.Label)).ToList(), x, width, textScale);
-        var markers = source.Markers.Select((m, i) => new ResultsChartMarker(m.X, m.Label, m.Value, rows[i])).ToList();
+        var markers = source.Markers.Select((m, i) => new ResultsChartMarker(m.X, m.Label, m.Value, rows[i], m.Kind)).ToList();
         var below = BandSides(source.Bands.Select(b => b.Pressure).ToList(), p, height, top);
         var bands = source.Bands.Select((b, i) => new ResultsChartBand(b.Pressure, b.Label, i == 0 ? 1 : i == 1 ? .7 : .5, i > 0, below[i])).ToList();
         var note = source.Curves.Count > 0 ? source.ChartNote : null;

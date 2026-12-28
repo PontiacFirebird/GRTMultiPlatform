@@ -404,7 +404,6 @@ public class ScreenBuildTests
             var plot = chart.Plot.Plot;
             var cross = plot.GetPlottables().OfType<ScottPlot.Plottables.Crosshair>().Single();
             var main = vm.Curves.Last(c => c.IsMain);
-            var readout = chart.FindControl<TextBlock>("Readout")!;
             void Raise(double x, double y) =>
                 chart.Plot.RaiseEvent(new Avalonia.Input.PointerEventArgs(Avalonia.Input.InputElement.PointerMovedEvent, chart.Plot,
                     new Avalonia.Input.Pointer(Avalonia.Input.Pointer.GetNextFreeId(), Avalonia.Input.PointerType.Mouse, true),
@@ -428,7 +427,7 @@ public class ScreenBuildTests
                 var r = ChartSeries.ReadoutAt(main, x, vm.Units, vm.Axis)!;
                 Assert.True(cross.IsVisible);
                 Assert.Equal(r.X, cross.Position.X);
-                Assert.Equal(r.Text, readout.Text);
+                Assert.Equal(r.Text, chart.ReadoutText);
             }
 
             var v = On(main.X[^1] * 0.6, true);
@@ -463,7 +462,7 @@ public class ScreenBuildTests
             {
                 Assert.Equal(1, Move(off.X, 50));   // past the curve: the crosshair goes
                 Assert.False(cross.IsVisible);
-                Assert.Equal("", readout.Text);
+                Assert.Equal("", chart.ReadoutText);
             }
         }
         finally { w.Close(); }

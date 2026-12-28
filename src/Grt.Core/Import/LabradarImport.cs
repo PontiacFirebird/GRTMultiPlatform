@@ -106,15 +106,23 @@ public static class LabradarImport
     // an LX velocity column: V0.00m, V9.14m (the distance and its unit)
     static readonly Regex LxColumn = new(@"^V\s*(\d+(?:[.,]\d+)?)\s*(m|yd|ft)?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    /// <summary>The separator of a LabRadar LX file (its shot table starts with a "Shot Number" column), or null for
-    /// the original LabRadar report.</summary>
+    /// <summary>The separator of a LabRadar LX file, or null for the original LabRadar report. An LX shot table starts
+    /// with a "Shot Number" column, or (its "sep=;" form) with "Shot ID" and V-columns named by distance and unit
+    /// (V9.15m), where the report's are bare (V10).</summary>
     static char? LxSeparator(string text)
     {
         foreach (var line in ImportText.Lines(text))
+        {
             if (line.StartsWith("Shot Number", StringComparison.OrdinalIgnoreCase) && line.Length > 11 && line[11] is ',' or ';' or '\t')
                 return line[11];
+            if (line.StartsWith("Shot ID", StringComparison.OrdinalIgnoreCase) && line.Length > 7 && line[7] is ',' or ';' or '\t'
+                && line[7] is var sep && ImportText.Fields(line, sep).Any(c => LxColumn.Match(c) is { Success: true } m && m.Groups[2].Success))
+                return sep;
+        }
         return null;
     }
+
+    static bool IsLxHeader(string cell) => ImportText.Is(cell, "Shot Number") || ImportText.Is(cell, "Shot ID");
 
     /// <summary>A LabRadar LX series file (the report reader above finds nothing in it): "Series Number,9",
     /// then a "Shot Number,V0.00m,V9.14m,KE9.14m,…,Date,Time" header, a units row (",ft/s,ft/s,J,…") and one row per
@@ -143,8 +151,9 @@ public static class LabradarImport
                     continue;
                 }
             }
-            if (ImportText.Is(f[0], "Series Number")) number = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
-            else if (ImportText.Is(f[0], "Shot Number"))
+            if (SepLine(line) is not null) continue;
+            if (ImportText.Is(f[0], "Series Number") || ImportText.Is(f[0], "Series No")) number = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
+            else if (IsLxHeader(f[0]))
             {
                 cols = f;
                 seriesCol = f.FindIndex(c => ImportText.Is(c, "Series Number"));   // Series9Shots.csv names it per row
