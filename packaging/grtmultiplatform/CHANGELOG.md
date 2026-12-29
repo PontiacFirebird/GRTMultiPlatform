@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.63 (2026-12-29)
+
+- Help: **Result tabs** now explains the button left of a Measurements charge's name (shots and summary, shots only, summary only), so it is easy to find; the right-click menu has no Show shots / Show summary items. Asked for by Charlie.
+
 ## 1.1.62 (2026-12-29)
 
 - New: in the **Measurements** tab, the table icon left of a charge's name is now a button that picks what the charge shows: **shots and summary** (the start), **shots only** or **summary only**. Each click goes to the next one, its icon shows which is on (the table, a shot mark or Σ), and its tip says what the next click shows. The two right-click items Show shots and Show summary are gone, as the button does both (Charlie)
