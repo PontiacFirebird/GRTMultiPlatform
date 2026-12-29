@@ -144,6 +144,7 @@
                     <DockPanel Grid.Column="0" Classes="name" ClipToBounds="True">
                       <Border DockPanel.Dock="Left" Width="22" Classes.indent="{Binding IsIndented}" IsVisible="{Binding !IsHeader}">
                         <Button Classes="flat icon" IsVisible="{Binding HasToggle}" HorizontalAlignment="Center" ToolTip.Tip="{Binding ToggleTip}"
+                                ToolTip.Placement="Right" ToolTip.HorizontalOffset="8"
                                 Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).ToggleCommand}" CommandParameter="{Binding}">
                           <Panel Width="16" Height="16">
                             <!-- the way the lines will go: down = expand, up = collapse -->
@@ -152,9 +153,11 @@
                           </Panel>
                         </Button>
                       </Border>
-                      <!-- the charge's content: both (table), shots only (shot mark), summary only (Σ); a click shows the next -->
+                      <!-- the charge's content: both (table), shots only (shot mark), summary only (Σ); a click shows the next.
+                           Tooltips open to the right, so at the bottom of the window they never cover the button -->
                       <Button DockPanel.Dock="Left" Classes="flat icon content" IsVisible="{Binding IsCharge}" Margin="1,0" Padding="1"
                               ToolTip.Tip="{Binding ContentTip}" AutomationProperties.Name="{Binding ContentTip}"
+                              ToolTip.Placement="Right" ToolTip.HorizontalOffset="8"
                               Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CycleContentCommand}" CommandParameter="{Binding}">
                         <Panel Width="16" Height="16">
                           <Image Classes="table" Source="/Assets/Icons/icn_table_16x16.png" IsVisible="{Binding ShowsBoth}" />

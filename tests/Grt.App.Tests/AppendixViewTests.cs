@@ -605,6 +605,11 @@ public sealed class AppendixViewTests : IDisposable
         Button Content() => view.GetVisualDescendants<Button>().First(b => b.IsEffectivelyVisible && b.Command == m.CycleContentCommand
             && b.DataContext is MeasurementRow { IsCharge: true, ChargeIndex: 0 });
         Assert.Equal("Shots and summary shown. Click: shots only", ToolTip.GetTip(Content()));
+        // the tooltip opens to the right of the button, so near the window's bottom it never covers it
+        Assert.Equal(PlacementMode.Right, ToolTip.GetPlacement(Content()));
+        Assert.True(ToolTip.GetHorizontalOffset(Content()) > 0);
+        var toggle = view.GetVisualDescendants<Button>().First(b => b.IsEffectivelyVisible && b.Command == m.ToggleCommand);
+        Assert.Equal(PlacementMode.Right, ToolTip.GetPlacement(toggle));
         Click(Content());
         Assert.Equal(ChargeContent.ShotsOnly, m.Rows[1].Content);
         Assert.Equal("Shots only. Click: summary only", ToolTip.GetTip(Content()));

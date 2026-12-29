@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.64 (2026-12-29)
+
+- Fixed: in a Measurements tab, the tooltips of a charge's buttons (shots and summary, collapse) open to the right of the button, so near the bottom of the window they no longer cover it and swallow the click. Reported by Charlie.
+
 ## 1.1.63 (2026-12-29)
 
 - Help: **Result tabs** now explains the button left of a Measurements charge's name (shots and summary, shots only, summary only), so it is easy to find; the right-click menu has no Show shots / Show summary items. Asked for by Charlie.
