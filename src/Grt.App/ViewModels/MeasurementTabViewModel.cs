@@ -59,6 +59,20 @@ public sealed record MeasurementRow(MeasurementRowKind Kind, string Property, st
     /// <summary>A LabRadar series takes no new shots: their columns come from the device.</summary>
     public bool CanAddShot => IsCharge && !HasMenu;
     public bool HasToggle => IsCharge || HasTrack;
+    /// <summary>A charge's shots and summary: the button left of its name cycles Both → Shots only → Summary only.</summary>
+    public ChargeContent Content { get; init; }
+    public bool ShowsBoth => Content == ChargeContent.Both;
+    public bool ShowsShotsOnly => Content == ChargeContent.ShotsOnly;
+    public bool ShowsSummaryOnly => Content == ChargeContent.SummaryOnly;
+    public bool ShowsNeither => Content == ChargeContent.Neither;
+    /// <summary>The content button's tooltip and accessible name: what the charge shows and what a click shows next.</summary>
+    public string ContentTip => Strings.Get(Content switch
+    {
+        ChargeContent.ShotsOnly => "Meas_ContentShots",
+        ChargeContent.SummaryOnly => "Meas_ContentSummary",
+        ChargeContent.Neither => "Meas_ContentNeither",
+        _ => "Meas_ContentBoth",
+    });
     /// <summary>The twisty's tooltip and accessible name.</summary>
     public string ToggleTip => Strings.Get(IsExpanded ? "Meas_Collapse" : "Meas_Expand");
     public bool IsHeader => Kind == MeasurementRowKind.Header;
@@ -98,6 +112,9 @@ public sealed record MeasurementRow(MeasurementRowKind Kind, string Property, st
     /// <summary>GRT's ruler on a shot's pressure.</summary>
     public bool HasPressureRuler => IsShot;
 }
+
+/// <summary>What a charge row shows under it. Neither comes only from a file saved that way.</summary>
+public enum ChargeContent { Both, ShotsOnly, SummaryOnly, Neither }
 
 /// <summary>GRT's Measurement tab: charges, their shots and stats in the document's units. The tab is re-read from the
 /// document on every change. Shots shown, summary shown and folded are view state per charge, kept in the file's expanded /
@@ -569,6 +586,35 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             Show(Build());
         }
     }
+
+    /// <summary>The charge's content button: Both → Shots only → Summary only → Both (Neither → Both), kept in the load
+    /// file like Show Shots and Show Summary, as one undo step; any row of the charge.</summary>
+    [RelayCommand]
+    void CycleContent(MeasurementRow? row)
+    {
+        if (row is not { ChargeIndex: >= 0 } || row.ChargeIndex >= _shots.Count) return;
+        int c = row.ChargeIndex;
+        var (shots, summary) = Content(c) switch
+        {
+            ChargeContent.Both => (true, false),
+            ChargeContent.ShotsOnly => (false, true),
+            _ => (true, true),
+        };
+        void Set() { _shots[c] = shots; _summary[c] = summary; }
+        if (!Write(t => MeasurementEdit.SetShowStats(MeasurementEdit.SetExpanded(t, c, shots), c, summary), Set))
+        {
+            Set();
+            Show(Build());
+        }
+    }
+
+    ChargeContent Content(int c) => (_shots[c], _summary[c]) switch
+    {
+        (true, true) => ChargeContent.Both,
+        (true, false) => ChargeContent.ShotsOnly,
+        (false, true) => ChargeContent.SummaryOnly,
+        _ => ChargeContent.Neither,
+    };
 
     /// <summary>GRT's "Show Tracking Diagram": flips the series' ShowTrackingDiagram source option, one undo step.</summary>
     [RelayCommand]
@@ -1052,11 +1098,11 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         var c = row.ChargeIndex;
         var charge = _tab.Charges[c];
         var name = charge.Name;
-        List<MeasurementMenuItem> menu = [new(Strings.Format("Meas_ShowShots", name), ToggleShotsCommand, row, true, _shots[c])];
-        // GRT offers it on a series with tracks, between its siblings
+        // Show shots / Show summary moved to the charge's content button; GMP Web's chips still use them
+        List<MeasurementMenuItem> menu = [];
+        // GRT offers it on a series with tracks
         if (charge.HasTrack)
             menu.Add(new(Strings.Format("Meas_ShowTrackingDiagram", name), ToggleTrackingDiagramCommand, row, CanEdit, charge.ShowTrackingDiagram));
-        menu.Add(new(Strings.Format("Meas_ShowSummary", name), ToggleSummaryCommand, row, true, _summary[c]));
         if (row.IsChargePart) return [.. menu, .. Tail()];
         if (row.IsShot)
         {
@@ -1277,7 +1323,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             rows.Add(new(MeasurementRowKind.Charge, c.Name, ResultView.Charge(c.MassKg, mass), "", c.Note, i, !_folded[i])
             {
                 IsOdd = i % 2 == 1, MassMissing = c.MassKg <= 0, ValueEdit = ResultView.ChargeNumber(c.MassKg, mass),
-                Menu = string.Join(";", c.Menu), MenuValue = c.MenuValue,
+                Menu = string.Join(";", c.Menu), MenuValue = c.MenuValue, Content = Content(i),
             });
             if (_folded[i]) continue;   // the name line alone
             // Show Shots and Show Summary are independent: hidden shots keep the summary

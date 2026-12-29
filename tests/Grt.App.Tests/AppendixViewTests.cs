@@ -484,7 +484,7 @@ public sealed class AppendixViewTests : IDisposable
     }
 
     [SampleAvaloniaFact]
-    public void MeasurementMenu_HeaderSortsAndImports_ChargeHasThirteen()
+    public void MeasurementMenu_HeaderSortsAndImports_ChargeHasEleven()
     {
         OpenMeasurement();
         var menu = _w.GetVisualDescendants<MeasurementTabView>().Single().FindControl<ContextMenu>("RowMenu")!;
@@ -494,7 +494,7 @@ public sealed class AppendixViewTests : IDisposable
         menu.Close();
         Pump();
         Click(Cell("40.0 gr"), MouseButton.Right);
-        Assert.Equal(13, menu.Items.OfType<MenuItem>().Count());   // with Show Tracking Diagram and Import
+        Assert.Equal(11, menu.Items.OfType<MenuItem>().Count());   // with Show Tracking Diagram and Import; Show shots / summary are the content button
         Assert.True(menu.Items.OfType<MenuItem>().First().IsChecked);
         menu.Close();
     }
@@ -592,6 +592,28 @@ public sealed class AppendixViewTests : IDisposable
         Click(add);
         Assert.Contains("Charge 4", Texts);
         Assert.Equal(4, Stored.Charges.Count);
+    }
+
+    /// <summary>The table icon left of a charge's name is its content button: a click cycles Both → Shots only →
+    /// Summary only → Both, its tip says what's shown and what a click shows next.</summary>
+    [SampleAvaloniaFact]
+    public void MeasurementContentButton_CyclesTheCharge()
+    {
+        OpenMeasurement();
+        var m = (MeasurementTabViewModel)_vm.Selected!.AppendixTabs[0];
+        var view = _w.GetVisualDescendants<MeasurementTabView>().Single();
+        Button Content() => view.GetVisualDescendants<Button>().First(b => b.IsEffectivelyVisible && b.Command == m.CycleContentCommand
+            && b.DataContext is MeasurementRow { IsCharge: true, ChargeIndex: 0 });
+        Assert.Equal("Shots and summary shown. Click: shots only", ToolTip.GetTip(Content()));
+        Click(Content());
+        Assert.Equal(ChargeContent.ShotsOnly, m.Rows[1].Content);
+        Assert.Equal("Shots only. Click: summary only", ToolTip.GetTip(Content()));
+        Assert.Contains(Content().GetVisualDescendants<Border>(), b => b.Classes.Contains("shotmark") && b.IsEffectivelyVisible);
+        Click(Content());
+        Assert.Equal(ChargeContent.SummaryOnly, m.Rows[1].Content);
+        Assert.Contains(Content().GetVisualDescendants<TextBlock>(), t => t.Text == "Σ" && t.IsEffectivelyVisible);
+        Click(Content());
+        Assert.Equal(ChargeContent.Both, m.Rows[1].Content);
     }
 
     // GRT's table look: icons, edit marks, rulers, the "..." note editor and the list bands

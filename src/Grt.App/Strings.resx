@@ -2077,6 +2077,10 @@ Its files go back to how they were before it.</value></data>
   <data name="Meas_Collapse" xml:space="preserve"><value>Collapse</value></data>
   <data name="Meas_CollapseAll" xml:space="preserve"><value>Collapse all charges</value></data>
   <data name="Meas_ExpandAll" xml:space="preserve"><value>Expand all charges</value></data>
+  <data name="Meas_ContentBoth" xml:space="preserve"><value>Shots and summary shown. Click: shots only</value></data>
+  <data name="Meas_ContentShots" xml:space="preserve"><value>Shots only. Click: summary only</value></data>
+  <data name="Meas_ContentSummary" xml:space="preserve"><value>Summary only. Click: shots and summary</value></data>
+  <data name="Meas_ContentNeither" xml:space="preserve"><value>Shots and summary hidden. Click: shots and summary</value></data>
   <data name="Tab_Unsaved" xml:space="preserve"><value>unsaved changes</value></data>
   <data name="Ballistic_HintPositive" xml:space="preserve"><value>Type a number greater than 0.</value></data>
   <data name="Ballistic_HintNonNegative" xml:space="preserve"><value>Type a number of 0 or more.</value></data>

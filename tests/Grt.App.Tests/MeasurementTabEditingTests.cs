@@ -328,6 +328,62 @@ public class MeasurementTabEditingTests
         Assert.Equal(0, Count(r => r.IsStat));
     }
 
+    /// <summary>The charge's content button: Both → Shots only → Summary only → Both, each click one undo step, kept in
+    /// the file's expanded / expandedstats; the menu no longer offers Show shots / Show summary.</summary>
+    [SampleFact]
+    public void CycleContent_BothShotsSummaryBoth_StoredAsOneUndoStep()
+    {
+        int Count(Func<MeasurementRow, bool> kind) => _vm.Rows.Count(r => r.ChargeIndex == 0 && kind(r));
+        var stats = Count(r => r.IsStat);
+        var shots = Count(r => r.IsShot);
+        Assert.True(stats > 0 && shots > 0);
+        Assert.Equal(ChargeContent.Both, _vm.Rows[1].Content);
+        Assert.Equal("Shots and summary shown. Click: shots only", _vm.Rows[1].ContentTip);
+        Assert.DoesNotContain(_vm.MenuFor(_vm.Rows[1]), i => i.Command == _vm.ToggleShotsCommand || i.Command == _vm.ToggleSummaryCommand);
+
+        _vm.CycleContentCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.ShotsOnly, _vm.Rows[1].Content);
+        Assert.Equal((shots, 0), (Count(r => r.IsShot), Count(r => r.IsStat)));
+        Assert.True(Stored.Charges[0].Expanded);
+        Assert.False(Stored.Charges[0].ShowStats);
+
+        _vm.CycleContentCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.SummaryOnly, _vm.Rows[1].Content);
+        Assert.Equal((0, stats), (Count(r => r.IsShot), Count(r => r.IsStat)));
+        Assert.False(Stored.Charges[0].Expanded);
+        Assert.True(Stored.Charges[0].ShowStats);
+
+        _vm.CycleContentCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.Both, _vm.Rows[1].Content);
+        Assert.True(Stored.Charges[0].Expanded && Stored.Charges[0].ShowStats);
+
+        _doc.Undo();   // one click = one undo step: back to summary only
+        _vm.Refresh();
+        Assert.Equal(ChargeContent.SummaryOnly, _vm.Rows[1].Content);
+    }
+
+    /// <summary>A file saved with neither shots nor summary shows a faded button; a click shows both.</summary>
+    [SampleFact]
+    public void CycleContent_Neither_GoesToBoth()
+    {
+        _vm.ToggleShotsCommand.Execute(_vm.Rows[1]);
+        _vm.ToggleSummaryCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.Neither, _vm.Rows[1].Content);
+        _vm.CycleContentCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.Both, _vm.Rows[1].Content);
+    }
+
+    [SampleFact]
+    public void CycleContent_Locked_ChangesTheViewOnly()
+    {
+        _doc.Locked = true;
+        _vm.Refresh();
+        _vm.CycleContentCommand.Execute(_vm.Rows[1]);
+        Assert.Equal(ChargeContent.ShotsOnly, _vm.Rows[1].Content);
+        Assert.True(Stored.Charges[0].ShowStats);
+        Assert.False(_doc.CanUndo);
+    }
+
     [SampleFact]
     public void ToggleShotsAndSummary_Locked_StillToggleTheView()
     {
@@ -366,18 +422,19 @@ public class MeasurementTabEditingTests
         Assert.Equal(sort, _vm.MenuFor(_vm.Rows[0]).Select(i => AltText.Plain(i.Header)));
         var charge = _vm.MenuFor(_vm.Rows[1]);
         // 40.0 gr has a tracking point, so it offers its tracking diagram
-        Assert.Equal(["\"40.0 gr\": Show shots", "\"40.0 gr\": Show tracking diagram", "\"40.0 gr\": Show summary", "Move Up", "Move Down",
+        // Show shots / Show summary are the charge's content button now
+        Assert.Equal(["\"40.0 gr\": Show tracking diagram", "Move Up", "Move Down",
                 "Sort ascending", "Sort descending", "Cut", "Copy", "Paste", "Delete", "Import", "Chrono vs. simulation…"],
             charge.Select(i => AltText.Plain(i.Header)));
-        Assert.Equal([true, true, true, false, true, true, true, true, true, false, true, true, false], charge.Select(i => i.IsEnabled));   // nothing copied yet
-        Assert.Equal([true, true, true, null, null, null, null, null, null, null, null, null, null], charge.Select(i => i.IsChecked));
+        Assert.Equal([true, false, true, true, true, true, true, false, true, true, false], charge.Select(i => i.IsEnabled));   // nothing copied yet
+        Assert.Equal([true, null, null, null, null, null, null, null, null, null, null], charge.Select(i => i.IsChecked));
         Assert.Equal(charge.Select(i => AltText.Plain(i.Header)), _vm.MenuFor(_vm.Rows[6]).Select(i => AltText.Plain(i.Header)));   // a stats row
-        Assert.False(_vm.MenuFor(Row("Charge 3"))[3].IsEnabled);   // Move Down on the last charge
+        Assert.False(_vm.MenuFor(Row("Charge 3"))[1].IsEnabled);   // Move Down on the last charge (no tracks: no diagram item)
         var shot = _vm.MenuFor(_vm.Rows[4]);
-        Assert.Equal(["\"40.0 gr\": Show shots", "\"40.0 gr\": Show tracking diagram", "\"40.0 gr\": Show summary", "Leave out of the summary",
+        Assert.Equal(["\"40.0 gr\": Show tracking diagram", "Leave out of the summary",
                 "Cut", "Copy", "Paste", "Delete", "Import", "Chrono vs. simulation…"],
             shot.Select(i => AltText.Plain(i.Header)));
-        Assert.True(shot[3].IsChecked);
+        Assert.True(shot[1].IsChecked);
     }
 
     /// <summary>"Put the chart in the report": only on a shot with tracking
@@ -386,17 +443,17 @@ public class MeasurementTabEditingTests
     public void Menu_ShotWithTracks_OffersShowDiagramInReport()
     {
         var shot = _vm.MenuFor(_vm.Rows[2]);
-        Assert.Equal(["\"40.0 gr\": Show shots", "\"40.0 gr\": Show tracking diagram", "\"40.0 gr\": Show summary", "Leave out of the summary",
+        Assert.Equal(["\"40.0 gr\": Show tracking diagram", "Leave out of the summary",
                 "-", "Put the chart in the report", "-", "Cut", "Copy", "Paste", "Delete", "Import", "Chrono vs. simulation…"],
             shot.Select(i => AltText.Plain(i.Header)));
-        Assert.Equal(false, shot[5].IsChecked);   // the fixture's shot has showtrackdiagraminreport="false"
-        Assert.True(shot[5].IsEnabled);
-        Assert.Same(_vm.ToggleDiagramInReportCommand, shot[5].Command);
-        Assert.Null(shot[4].Command);
+        Assert.Equal(false, shot[3].IsChecked);   // the fixture's shot has showtrackdiagraminreport="false"
+        Assert.True(shot[3].IsEnabled);
+        Assert.Same(_vm.ToggleDiagramInReportCommand, shot[3].Command);
+        Assert.Null(shot[2].Command);
         Assert.DoesNotContain(_vm.MenuFor(_vm.Rows[3]), i => i.Header == "Put the chart in the report");   // no tracks
         Assert.DoesNotContain(_vm.MenuFor(_vm.Rows[1]), i => i.Header == "Put the chart in the report");   // the charge
         _doc.Locked = true;
-        Assert.False(_vm.MenuFor(_vm.Rows[2])[5].IsEnabled);
+        Assert.False(_vm.MenuFor(_vm.Rows[2])[3].IsEnabled);
     }
 
     [SampleFact]
@@ -406,7 +463,7 @@ public class MeasurementTabEditingTests
         Assert.True(Stored.Charges[0].Shots[0].ShowTrackDiagramInReport);
         Assert.Equal("true", (string?)LoadAppendix.Element(_doc, MeasurementFixture.Position)!
             .Elements("charge").First().Elements("shot").First().Attribute("showtrackdiagraminreport"));
-        Assert.True(_vm.MenuFor(_vm.Rows[2])[5].IsChecked);
+        Assert.True(_vm.MenuFor(_vm.Rows[2])[3].IsChecked);
         Assert.True(_doc.Changed);
         _vm.ToggleDiagramInReportCommand.Execute(_vm.Rows[2]);
         Assert.False(Stored.Charges[0].Shots[0].ShowTrackDiagramInReport);
@@ -930,6 +987,6 @@ public class MeasurementTabEditingTests
         Assert.False(_vm.SelectRange(Shot(1, 0)));
     }
 
-    // the charge's "Show Shots" tick (IsExpanded says whether the charge is folded)
-    bool ShotsShown(MeasurementRow charge) => _vm.MenuFor(charge).Single(i => i.Command == _vm.ToggleShotsCommand).IsChecked == true;
+    // the charge's content button shows its shots (IsExpanded says whether the charge is folded)
+    static bool ShotsShown(MeasurementRow charge) => charge.Content is ChargeContent.Both or ChargeContent.ShotsOnly;
 }

@@ -230,7 +230,7 @@ public class MeasurementColumnsViewModelTests
         var d = DiagramRow;
         Assert.All(Enum.GetValues<MeasurementField>(), f => Assert.False(_vm.CanEditCell(d, f)));
         Assert.False(d.HasToggle);
-        Assert.Equal(["\"Series 1\": Show shots", Diagram, "\"Series 1\": Show summary", "Import", "Chrono vs. simulation…"], _vm.MenuFor(d).Select(i => AltText.Plain(i.Header)));
+        Assert.Equal([Diagram, "Import", "Chrono vs. simulation…"], _vm.MenuFor(d).Select(i => AltText.Plain(i.Header)));
     }
 
     [SampleFact]
@@ -256,7 +256,7 @@ public class MeasurementColumnsViewModelTests
         foreach (var r in _vm.Rows.Where(r => r.ChargeIndex == 0))
             Assert.True(_vm.MenuFor(r).Single(i => AltText.Plain(i.Header) == Diagram).IsChecked);
         Assert.DoesNotContain(_vm.MenuFor(Row("Plain")), i => i.Header.Contains("Tracking"));
-        Assert.Equal(["\"Series 1\": Show shots", Diagram, "\"Series 1\": Show summary"], _vm.MenuFor(Series).Take(3).Select(i => AltText.Plain(i.Header)));
+        Assert.Equal([Diagram], _vm.MenuFor(Series).Take(1).Select(i => AltText.Plain(i.Header)));
     }
 
     [SampleFact]

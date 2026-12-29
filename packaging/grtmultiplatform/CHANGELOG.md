@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.62 (2026-12-29)
+
+- New: in the **Measurements** tab, the table icon left of a charge's name is now a button that picks what the charge shows: **shots and summary** (the start), **shots only** or **summary only**. Each click goes to the next one, its icon shows which is on (the table, a shot mark or Σ), and its tip says what the next click shows. The two right-click items Show shots and Show summary are gone, as the button does both (Charlie)
+
 ## 1.1.61 (2026-12-28)
 
 - New: on the results chart, the readout above the graph shows **v**, **p** and **e** in their curve's colour (velocity blue, pressure red, energy green, in each colour theme's own shades), so it is plain which number goes with which curve; t and x stay in the text colour. The **z1**, **z2** and **95 %** marker lines and their labels now have their own colours (orange, purple and yellow), so they stand apart from the gray Pmax line they often sit next to (FR-31, suggested by Scotty-B, decided by Charlie)

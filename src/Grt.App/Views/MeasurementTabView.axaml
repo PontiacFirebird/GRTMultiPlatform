@@ -152,8 +152,22 @@
                           </Panel>
                         </Button>
                       </Border>
-                      <Image DockPanel.Dock="Left" Classes="table" Source="/Assets/Icons/icn_table_16x16.png" Width="16" Height="16" Margin="2,0"
-                             IsVisible="{Binding IsCharge}" />
+                      <!-- the charge's content: both (table), shots only (shot mark), summary only (Σ); a click shows the next -->
+                      <Button DockPanel.Dock="Left" Classes="flat icon content" IsVisible="{Binding IsCharge}" Margin="1,0" Padding="1"
+                              ToolTip.Tip="{Binding ContentTip}" AutomationProperties.Name="{Binding ContentTip}"
+                              Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CycleContentCommand}" CommandParameter="{Binding}">
+                        <Panel Width="16" Height="16">
+                          <Image Classes="table" Source="/Assets/Icons/icn_table_16x16.png" IsVisible="{Binding ShowsBoth}" />
+                          <Image Classes="table" Source="/Assets/Icons/icn_table_16x16.png" Opacity="0.35" IsVisible="{Binding ShowsNeither}" />
+                          <Border Classes="shotmark" IsVisible="{Binding ShowsShotsOnly}">
+                            <Border.OpacityMask>
+                              <ImageBrush Source="/Assets/Icons/icn_shotpoint_mono_16x16.png" />
+                            </Border.OpacityMask>
+                          </Border>
+                          <TextBlock Text="Σ" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                     Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding ShowsSummaryOnly}" />
+                        </Panel>
+                      </Button>
                       <Border DockPanel.Dock="Left" Classes="shotmark" Width="16" Height="16" Margin="2,0" IsVisible="{Binding IsShot}">
                         <Border.OpacityMask>
                           <ImageBrush Source="/Assets/Icons/icn_shotpoint_mono_16x16.png" />

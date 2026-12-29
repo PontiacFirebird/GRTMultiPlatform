@@ -479,6 +479,6 @@ public class MeasurementTabClipboardTests
         Assert.False(doc.CanUndo);
     }
 
-    // the charge's "Show Shots" tick (IsExpanded says whether the charge is folded)
-    bool ShotsShown(MeasurementRow charge) => _vm.MenuFor(charge).Single(i => i.Command == _vm.ToggleShotsCommand).IsChecked == true;
+    // the charge's content button shows its shots (IsExpanded says whether the charge is folded)
+    static bool ShotsShown(MeasurementRow charge) => charge.Content is ChargeContent.Both or ChargeContent.ShotsOnly;
 }
