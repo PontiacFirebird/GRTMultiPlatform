@@ -64,6 +64,15 @@ public sealed partial class AppShell : ObservableObject
     /// session (GMP's own, GRT's line is always there).</summary>
     [ObservableProperty] bool _inspector = true;
 
+    /// <summary>Show the file location beneath the tabs, on by default and kept in the session.</summary>
+    [ObservableProperty] bool _showFileLocation = true;
+
+    /// <summary>Inspector insertion position in the toolbar; null keeps its original location.</summary>
+    [ObservableProperty] int? _inspectorToolbarPosition;
+
+    public const double DefaultInspectorToolbarWidth = 340, MinInspectorToolbarWidth = 160;
+    [ObservableProperty] double _inspectorToolbarWidth = DefaultInspectorToolbarWidth;
+
     /// <summary>View → Mono icons: GRT's black-and-white toolbar pictures instead of the colored ones (GRT's
     /// ViewMonoIcons, off by default), kept in the session.</summary>
     [ObservableProperty] bool _monoIcons;
@@ -291,7 +300,13 @@ public sealed partial class AppShell : ObservableObject
     }
 
     /// <summary>View ▸ Reset Window Positions: the panes go back to their default sizes too.</summary>
-    public void ResetSplits() => (ExpertSplits, CompactSplits) = (PaneSplits.Default, PaneSplits.Default);
+    public void ResetSplits()
+    {
+        (ExpertSplits, CompactSplits) = (PaneSplits.Default, PaneSplits.Default);
+        InspectorToolbarPosition = null;
+        InspectorToolbarWidth = DefaultInspectorToolbarWidth;
+        ToolbarGroupOrder = [];
+    }
 
     /// <summary>GRT's Arrangement_AutoRemoveInsert: a shown panel is removed, a hidden one inserted.</summary>
     public void TogglePanel(Panels panel)
@@ -382,6 +397,11 @@ public sealed partial class AppShell : ObservableObject
         Glow = session.Glow ?? false;
         PropellantGraph = session.PropellantGraph ?? true;
         Inspector = session.Inspector ?? true;
+        ShowFileLocation = session.ShowFileLocation ?? true;
+        InspectorToolbarPosition = session.InspectorToolbarPosition is >= 0 ? session.InspectorToolbarPosition : null;
+        InspectorToolbarWidth = session.InspectorToolbarWidth is { } width && double.IsFinite(width) && width >= MinInspectorToolbarWidth
+            ? width : DefaultInspectorToolbarWidth;
+        ToolbarGroupOrder = session.ToolbarGroupOrder?.Where(id => !string.IsNullOrWhiteSpace(id)).ToArray() ?? [];
         MonoIcons = session.MonoIcons;
         ExpertMode = session.ExpertMode ?? true;
         // Every start is Gordon's model alone, Compare off; a session saved in Kolbe's model is not restored
@@ -409,7 +429,10 @@ public sealed partial class AppShell : ObservableObject
     public LastOpen Save(LastOpen session) => session with
     {
         Dimensioning = Dimensioning, ValuesTable = ValuesTable, Effect3D = Effect3D ? true : null, Glow = Glow ? true : null,
-        PropellantGraph = PropellantGraph, Inspector = Inspector ? null : false, MonoIcons = MonoIcons,
+        PropellantGraph = PropellantGraph, Inspector = Inspector ? null : false, ShowFileLocation = ShowFileLocation ? null : false, MonoIcons = MonoIcons,
+        InspectorToolbarPosition = InspectorToolbarPosition,
+        InspectorToolbarWidth = InspectorToolbarWidth == DefaultInspectorToolbarWidth ? null : InspectorToolbarWidth,
+        ToolbarGroupOrder = ToolbarGroupOrder is { Length: > 0 } order ? order : null,
         DiagramMode = DiagramMode == ChartAxis.Time ? 1 : 0, DrawingActive = DrawingActive == 1 ? 1 : null,
         LadderDescending = LadderDescending ? true : null, TraceHermite = TraceHermite ? true : null,
         TraceCalibrate = TraceCalibrate ? true : null, ResultsSummary = Pref(ResultsSummary), ResultsLists = Pref(ResultsLists),

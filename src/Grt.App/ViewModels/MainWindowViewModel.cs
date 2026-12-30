@@ -176,6 +176,21 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>View → Inspector / Tool Tips.</summary>
     public bool Inspector { get => Shell.Inspector; set => Shell.Inspector = value; }
 
+    /// <summary>View → Show file location.</summary>
+    public bool ShowFileLocation { get => Shell.ShowFileLocation; set => Shell.ShowFileLocation = value; }
+
+    /// <summary>Inspector's toolbar insertion position, or null for its original location.</summary>
+    public int? InspectorToolbarPosition { get => Shell.InspectorToolbarPosition; set => Shell.InspectorToolbarPosition = value; }
+
+    /// <summary>Width of the Inspector toolbar section in device-independent pixels.</summary>
+    public double InspectorToolbarWidth { get => Shell.InspectorToolbarWidth; set => Shell.InspectorToolbarWidth = value; }
+
+    /// <summary>Toolbar section IDs in display order.</summary>
+    public string[] ToolbarGroupOrder { get => Shell.ToolbarGroupOrder; set => Shell.ToolbarGroupOrder = value; }
+
+    [RelayCommand]
+    void ToggleFileLocation() => ShowFileLocation = !ShowFileLocation;
+
     /// <summary>View → Mono icons, switched in every open window at once (IconSet.Mono).</summary>
     public bool MonoIcons { get => Shell.MonoIcons; set => Shell.MonoIcons = value; }
 

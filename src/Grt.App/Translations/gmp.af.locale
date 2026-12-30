@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Simbole en _afkortings…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Die mode_l van Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="M_ono ikone" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Skuif vensters" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Nuut" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nuwe oortjie" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nuw_e venster…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Kies alles" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Bereken skootgroepe" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Wys kaliberdatablad" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Wys lêerligging" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Wys die lêer in sy vouer" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Wys projek op skyf…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Grootte van _teks en nutsbalk…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Hierdie venster help u net om die algemene koeëlontwerpe en -materiale van mekaar te onderskei." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Koeëlbou en materiaal" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standaard:Gewone omhulde projektiel van normale wanddikte met loodkern;0:icn_bullet_type_jacketed_b:Standaard:Gewone gedeeltelik omhulde projektiel van normale wanddikte met loodkern;2:icn_bullet_type_thickwall:Sterk omhulsel:Omhulde projektiel met sterk omhulsel;2:icn_bullet_type_multicore:Multi-kern:Omhulde projektiel met verskeie loodkerne en omhulde brug;1:icn_bullet_type_lead_a:Soliede sagte lood:Soliede **sagte lood** projektiel;0:icn_bullet_type_lead_b:Soliede lood - bedek:Soliede loodprojektiel met elektrolitiese metaalbedekking;0:icn_bullet_type_lead_c:Soliede lood - bedek met laag:Soliede loodprojektiel met polimeerbedekking;2:icn_bullet_type_solid_brass_a:Soliede geelkoper:Soliede geelkoper projektiel;2:icn_bullet_type_solid_brass_b:Soliede geelkoper - spanningsverligting:Soliede geelkoper projektiel met spanningsverligting-groewe.;3:icn_bullet_type_solid_brass_c:Soliede geelkoper - dryfbande:Soliede geelkoper projektiel met dun dryfbande (lae wrywing), d.w.s. die projektielliggaam het landdeursnee (boor) en die dryfbande het groefdeursnee.&#10;**AANDAG!&#10;Projektiele met verligtingsgroewe is NIE dryfband-projektiele nie!**;4:icn_bullet_type_solid_copper_a:Soliede koper:Soliede koper projektiel;4:icn_bullet_type_solid_copper_b:Soliede koper - spanningsverligting:Soliede koper projektiel met spanningsverligting-groewe.;5:icn_bullet_type_solid_copper_c:Soliede koper - dryfbande:Soliede koper projektiel met dun dryfbande (lae wrywing), d.w.s. die projektielliggaam het landdeursnee (boor) en die dryfbande het groefdeursnee.&#10;**AANDAG!&#10;Projektiele met verligtingsgroewe is NIE dryfband-projektiele nie!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Sleep na die nutsbalk of na die Inspekteur se oorspronklike plek onder die oortjies. Ontmerk Beskou ▸ Skuif vensters om die posisie te sluit." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Sleep om die Inspekteur se grootte te verander" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Los die Inspekteur hier om dit onder die oortjies terug te sit" edited="false" />
  <constant name="GMP_Keys.kAction" value="Aksie" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Sel hieronder" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Volgende sel" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Net hierdie oortjie" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Die laaie loop met die model van Gordon's Reloading Tool. Klik om te verander." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Die laaie loop met die Kolbe model. Klik om te verander." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Sleep na 'n rand van 'n ander paneel om dit te skuif. Ontmerk Beskou ▸ Skuif vensters om die posisies te sluit." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 dekodeer" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 enkodeer" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex dekodeer" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Aan: in Kolbe se model word die molekulêre volume van die dryfgas in berekening gebring deur die Noble-Abel-kovolume te gebruik, 0,92 cm³/g. Af: ideale gas, die verbrande kruit behou sy korrels se eie volume, dieselfde gaswet as Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Hoeveel van die hitteverlies na die loop, uit Kolbe se hitteverlies-vergelyking, die model gebruik: 100%25 is die verstek, 0%25 laat die hitteverlies weg" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEK" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Skuif nutsbalkafdeling: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Sleep om hierdie nutsbalkafdeling te skuif. Ontmerk Beskou ▸ Skuif vensters om die posisies te sluit." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Voeg nuwe taal by" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Hooflettersensitief" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Vertaling korrek" edited="false" />

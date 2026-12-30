@@ -56,12 +56,17 @@
       </Menu.Styles>
     </Menu>
     <!-- the version label fills what the buttons leave, at the right end as GRT's -->
-    <DockPanel DockPanel.Dock="Top" Background="{DynamicResource GrtPanelBg}">
-    <!-- A narrow window wraps the buttons to a second row instead of cutting them off -->
-    <WrapPanel x:Name="Toolbar" DockPanel.Dock="Left" Orientation="Horizontal" Classes="toolbar" />
-    <TextBlock x:Name="VersionLabel" Text="{x:Static l:BuildInfo.VersionLabel}" Foreground="{DynamicResource GrtDanger}"
-               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8,6,10,0" TextTrimming="CharacterEllipsis" />
-    </DockPanel>
+    <Grid DockPanel.Dock="Top">
+      <DockPanel x:Name="ToolbarArea" Background="{DynamicResource GrtPanelBg}">
+        <!-- A narrow window wraps the buttons to a second row instead of cutting them off -->
+        <WrapPanel x:Name="Toolbar" DockPanel.Dock="Left" Orientation="Horizontal" Classes="toolbar" />
+        <TextBlock x:Name="VersionLabel" Text="{x:Static l:BuildInfo.VersionLabel}" Foreground="{DynamicResource GrtDanger}"
+                   HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8,6,10,0" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+      <Canvas IsHitTestVisible="False">
+        <Border x:Name="InspectorDropMarker" Width="4" Background="{DynamicResource GrtAccent}" IsVisible="False" />
+      </Canvas>
+    </Grid>
     <!-- Edit database on is shown in every window, not only by the tick in Extras -->
     <Border x:Name="DbEditBanner" DockPanel.Dock="Top" Background="{DynamicResource GrtDanger}" Padding="10,4"
             IsVisible="{Binding DbEdit.KolbeOn}">

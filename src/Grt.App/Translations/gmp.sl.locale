@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_imboli in okrajšave…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Ra_čunski model Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Enobarvne ikone" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Premikanje oken" edited="false" />
  <constant name="GMP_Cmd.kNew" value="No_vo" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nov zavihek" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="_Novo okno…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Izberi _vse" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Izračun skupin zadetkov" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Pokaži podatkovni list kalibra" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Pokaži mesto datoteke" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Pokaži datoteko v njeni mapi" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Pokaži projekt na _disku…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Velikost besedila in orodne vrstice…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="To okno vam le pomaga razlikovati med pogostimi zasnovami in materiali izstrelkov." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Informacije - Konstrukcija in material izstrelka" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standardni:Navaden izstrelek s plaščem običajne debeline stene in svinčenim jedrom;0:icn_bullet_type_jacketed_b:Standardni:Navaden delno oplaščen izstrelek običajne debeline stene in svinčenim jedrom;2:icn_bullet_type_thickwall:Močan plašč:Izstrelek z močnim plaščem;2:icn_bullet_type_multicore:Večjedrni:Izstrelek s plaščem z več svinčenimi jedri in oplaščenim mostičem;1:icn_bullet_type_lead_a:Masiven mehek svinec:Masiven izstrelek iz **mehkega svinca**;0:icn_bullet_type_lead_b:Masiven svinec - prevlečen s kovino:Masiven svinčen izstrelek z elektrolitsko kovinsko prevleko;0:icn_bullet_type_lead_c:Masiven svinec - prevlečen s polimerom:Masiven svinčen izstrelek s polimerno prevleko;2:icn_bullet_type_solid_brass_a:Masivna medenina:Masiven medeninast izstrelek;2:icn_bullet_type_solid_brass_b:Masivna medenina - razbremenilni utori:Masiven medeninast izstrelek z razbremenilnimi utori.;3:icn_bullet_type_solid_brass_c:Masivna medenina - vodilni obroči:Masiven medeninast izstrelek s tankimi vodilnimi obroči (majhno trenje), tj. telo izstrelka ima premer polj (vrtine), vodilni obroči pa premer žlebov.&#10;**POZOR!&#10;Izstrelki z razbremenilnimi utori NISO izstrelki z vodilnimi obroči!**;4:icn_bullet_type_solid_copper_a:Masivni baker:Masiven bakren izstrelek;4:icn_bullet_type_solid_copper_b:Masivni baker - razbremenilni utori:Masiven bakren izstrelek z razbremenilnimi utori.;5:icn_bullet_type_solid_copper_c:Masivni baker - vodilni obroči:Masiven bakren izstrelek s tankimi vodilnimi obroči (majhno trenje), tj. telo izstrelka ima premer polj (vrtine), vodilni obroči pa premer žlebov.&#10;**POZOR!&#10;Izstrelki z razbremenilnimi utori NISO izstrelki z vodilnimi obroči!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Povlecite na orodno vrstico ali na prvotno mesto Pregledovalnika pod zavihki. Počistite Pogled ▸ Premikanje oken, da zaklenete položaj." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Povlecite, da spremenite velikost Pregledovalnika" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Spustite Pregledovalnik sem, da ga vrnete pod zavihke" edited="false" />
  <constant name="GMP_Keys.kAction" value="Dejanje" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Celica spodaj" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Naslednja celica" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Samo ta zavihek" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Polnitve se računajo z modelom Gordon's Reloading Tool. Kliknite za spremembo." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Polnitve se računajo z modelom Kolbe. Kliknite za spremembo." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Povlecite na rob druge plošče, da jo premaknete. Počistite Pogled ▸ Premikanje oken, da zaklenete položaje." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Dekodiraj Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Kodiraj Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Dekodiraj Hex" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Vklopljeno: v Kolbejevem modelu se molekulski volumen potisnega plina upošteva z Noble-Ablovim kovolumnom, 0,92 cm³/g. Izklopljeno: idealni plin, zgoreli smodnik ohrani lastno prostornino zrn, enak plinski zakon kot Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Kolikšen del toplotnih izgub v cev, po Kolbejevi enačbi toplotnih izgub, uporablja model: 100 %25 je privzeto, 0 %25 izpusti toplotne izgube" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Premakni razdelek orodne vrstice: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Povlecite, da premaknete ta razdelek orodne vrstice. Počistite Pogled ▸ Premikanje oken, da zaklenete položaje." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Dodaj nov jezik" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Razlikuj velike in male črke" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Prevod je pravilen" edited="false" />

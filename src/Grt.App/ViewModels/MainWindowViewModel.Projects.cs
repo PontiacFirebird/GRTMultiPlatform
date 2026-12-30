@@ -88,7 +88,7 @@ public sealed partial class MainWindowViewModel
             ExportResultsPrefs = ExportResultsPrefs, ColorPresets = ColorPresets, FindPrefs = FindPrefs, Languages = Languages,
             Updates = Updates, DbEdit = DbEdit, NoDatabase = NoDatabase, Translate = Translate, Bnp1Store = Bnp1Store, Calibration = Calibration,
         };
-        foreach (var name in new[] { nameof(Dimensioning), nameof(ValuesTable), nameof(Effect3D), nameof(Glow), nameof(PropellantGraph), nameof(CautionLine), nameof(Inspector), nameof(MonoIcons),
+        foreach (var name in new[] { nameof(Dimensioning), nameof(ValuesTable), nameof(Effect3D), nameof(Glow), nameof(PropellantGraph), nameof(CautionLine), nameof(Inspector), nameof(ShowFileLocation), nameof(InspectorToolbarPosition), nameof(InspectorToolbarWidth), nameof(ToolbarGroupOrder), nameof(MonoIcons),
                      nameof(DiagramMode), nameof(DrawingActive), nameof(LadderDescending), nameof(TraceHermite), nameof(TraceCalibrate), nameof(ResultsSummary), nameof(ResultsLists), nameof(ExpertMode), nameof(ModelPerTab), nameof(Bnp1Model), nameof(CompareGrt), nameof(Bnp1HeatLoss), nameof(Bnp1Covolume),
                      nameof(ArrangementAtStartup), nameof(VerifyNotice), nameof(ExpertPanels), nameof(CompactPanels), nameof(ExpertSplits), nameof(CompactSplits) })
             vm.CopyPref(this, name);
@@ -106,6 +106,10 @@ public sealed partial class MainWindowViewModel
             case nameof(PropellantGraph): PropellantGraph = from.PropellantGraph; break;
             case nameof(CautionLine): CautionLine = from.CautionLine; break;
             case nameof(Inspector): Inspector = from.Inspector; break;
+            case nameof(ShowFileLocation): ShowFileLocation = from.ShowFileLocation; break;
+            case nameof(InspectorToolbarPosition): InspectorToolbarPosition = from.InspectorToolbarPosition; break;
+            case nameof(InspectorToolbarWidth): InspectorToolbarWidth = from.InspectorToolbarWidth; break;
+            case nameof(ToolbarGroupOrder): ToolbarGroupOrder = from.ToolbarGroupOrder; break;
             case nameof(MonoIcons): MonoIcons = from.MonoIcons; break;
             case nameof(DiagramMode): DiagramMode = from.DiagramMode; break;
             case nameof(DrawingActive): DrawingActive = from.DrawingActive; break;

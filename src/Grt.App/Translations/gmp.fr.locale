@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_ymboles et abréviations…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Le modèle de Gordon's Reloading Tool (par dé_faut)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="Icônes monoc_hromes" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Déplacer les fenêtres" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Nouveau" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nouvel onglet" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nouvelle fenê_tre…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Tout sélectionner" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Calculer les _groupements de tir" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Afficher la fiche technique du calibre" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Afficher l’emplacement du fichier" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Afficher le fichier dans son dossier" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Afficher le projet sur le disque…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Taille du texte et de la barre d'outils…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Cette fenêtre vous aide seulement à distinguer les constructions et matériaux de balles courants." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Construction et matériau du projectile" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Balle blindée ordinaire à paroi d'épaisseur normale avec noyau de plomb;0:icn_bullet_type_jacketed_b:Standard:Balle semi-blindée ordinaire à paroi d'épaisseur normale avec noyau de plomb;2:icn_bullet_type_thickwall:Chemise renforcée:Balle blindée à chemise renforcée;2:icn_bullet_type_multicore:Multi-noyaux:Balle blindée avec plusieurs noyaux de plomb et pont de chemise;1:icn_bullet_type_lead_a:Plomb tendre massif:Balle massive en **plomb tendre**;0:icn_bullet_type_lead_b:Plomb massif - plaqué:Balle en plomb massif avec revêtement métallique électrolytique;0:icn_bullet_type_lead_c:Plomb massif - enrobé:Balle en plomb massif avec revêtement polymère;2:icn_bullet_type_solid_brass_a:Laiton massif:Balle en laiton massif;2:icn_bullet_type_solid_brass_b:Laiton massif - décharge de contraintes:Balle en laiton massif avec rainures de décharge de contraintes.;3:icn_bullet_type_solid_brass_c:Laiton massif - bandes de guidage:Balle en laiton massif avec fines bandes de guidage (faible friction), c.-à-d. que le corps de la balle a le diamètre des champs (âme) et les bandes de guidage ont le diamètre à fond de rayures.&#10;**ATTENTION !&#10;Les projectiles à rainures de décharge ne sont PAS des projectiles à bandes de guidage !**;4:icn_bullet_type_solid_copper_a:Cuivre massif:Balle en cuivre massif;4:icn_bullet_type_solid_copper_b:Cuivre massif - décharge de contraintes:Balle en cuivre massif avec rainures de décharge de contraintes.;5:icn_bullet_type_solid_copper_c:Cuivre massif - bandes de guidage:Balle en cuivre massif avec fines bandes de guidage (faible friction), c.-à-d. que le corps de la balle a le diamètre des champs (âme) et les bandes de guidage ont le diamètre à fond de rayures.&#10;**ATTENTION !&#10;Les projectiles à rainures de décharge ne sont PAS des projectiles à bandes de guidage !**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Faites glisser vers la barre d’outils ou vers l’emplacement d’origine de l’Inspecteur, sous les onglets. Décochez Vue ▸ Déplacer les fenêtres pour verrouiller sa position." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Faites glisser pour redimensionner l’Inspecteur" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Déposez l’Inspecteur ici pour le replacer sous les onglets" edited="false" />
  <constant name="GMP_Keys.kAction" value="Action" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Cellule en dessous" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Cellule suivante" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Cet onglet seulement" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Les charges sont calculées avec le modèle de Gordon's Reloading Tool. Cliquez pour changer." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Les charges sont calculées avec le modèle Kolbe. Cliquez pour changer." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Faites glisser vers le bord d’un autre panneau pour le déplacer. Décochez Vue ▸ Déplacer les fenêtres pour verrouiller les positions." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Décoder le Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Encoder en Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Décoder l'hexadécimal" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Activé : dans le modèle de Kolbe, le volume moléculaire du gaz propulseur est pris en compte via le covolume de Noble-Abel, 0,92 cm³/g. Désactivé : gaz parfait, la poudre brûlée garde le volume propre de ses grains, la même loi des gaz que Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Part de la perte de chaleur vers le canon, selon l'équation de perte de chaleur de Kolbe, utilisée par le modèle : 100 %25 est la valeur par défaut, 0 %25 supprime la perte de chaleur" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJET" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Déplacer la section de la barre d’outils : {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Faites glisser pour déplacer cette section de la barre d’outils. Décochez Vue ▸ Déplacer les fenêtres pour verrouiller les positions." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Ajouter une nouvelle langue" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Respecter la casse" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Traduction correcte" edited="false" />

@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_ímbolos e abreviações…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="O modelo do Gordon'_s Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Ícones monocromáticos" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Mover janelas" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Novo" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nova aba" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nova _janela…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Selecionar tudo" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Calcular _grupamentos de tiros" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="Mostrar a _ficha técnica do calibre" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Mostrar local do arquivo" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Mostrar o arquivo na pasta" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Mostrar projeto no disco…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Tamanho do texto e da barra de ferramentas…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Esta janela serve apenas para ajudar você a distinguir as construções e os materiais de projéteis mais comuns." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Informações - Construção e material do projétil" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Padrão:Projétil encamisado comum, de espessura de parede normal, com núcleo de chumbo;0:icn_bullet_type_jacketed_b:Padrão:Projétil comum parcialmente encamisado, de espessura de parede normal, com núcleo de chumbo;2:icn_bullet_type_thickwall:Camisa reforçada:Projétil encamisado com camisa reforçada;2:icn_bullet_type_multicore:Múltiplos núcleos:Projétil encamisado com vários núcleos de chumbo e ponte de camisa;1:icn_bullet_type_lead_a:Chumbo maciço macio:Projétil de **chumbo macio** maciço;0:icn_bullet_type_lead_b:Chumbo maciço - banhado:Projétil de chumbo maciço com revestimento metálico eletrolítico;0:icn_bullet_type_lead_c:Chumbo maciço - revestido:Projétil de chumbo maciço com revestimento de polímero;2:icn_bullet_type_solid_brass_a:Latão maciço:Projétil de latão maciço;2:icn_bullet_type_solid_brass_b:Latão maciço - alívio de tensão:Projétil de latão maciço com sulcos de alívio de tensão.;3:icn_bullet_type_solid_brass_c:Latão maciço - cintas de condução:Projétil de latão maciço com cintas de condução finas (baixo atrito), ou seja, o corpo do projétil tem o diâmetro dos cheios (alma) e as cintas de condução têm o diâmetro das raias.&#10;**ATENÇÃO!&#10;Projéteis com sulcos de alívio NÃO são projéteis com cintas de condução!**;4:icn_bullet_type_solid_copper_a:Cobre maciço:Projétil de cobre maciço;4:icn_bullet_type_solid_copper_b:Cobre maciço - alívio de tensão:Projétil de cobre maciço com sulcos de alívio de tensão.;5:icn_bullet_type_solid_copper_c:Cobre maciço - cintas de condução:Projétil de cobre maciço com cintas de condução finas (baixo atrito), ou seja, o corpo do projétil tem o diâmetro dos cheios (alma) e as cintas de condução têm o diâmetro das raias.&#10;**ATENÇÃO!&#10;Projéteis com sulcos de alívio NÃO são projéteis com cintas de condução!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Arraste para a barra de ferramentas ou para o local original do Inspetor, abaixo das guias. Desmarque Exibir ▸ Mover janelas para bloquear a posição." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Arraste para redimensionar o Inspetor" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Solte o Inspetor aqui para devolvê-lo abaixo das guias" edited="false" />
  <constant name="GMP_Keys.kAction" value="Ação" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Célula abaixo" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Próxima célula" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Somente esta aba" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="As cargas são calculadas com o modelo do Gordon's Reloading Tool. Clique para mudar." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="As cargas são calculadas com o modelo Kolbe. Clique para mudar." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Arraste até a borda de outro painel para movê-lo. Desmarque Exibir ▸ Mover janelas para bloquear as posições." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Decodificar Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Codificar em Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Decodificar hex" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Ligado: no modelo de Kolbe, o volume molecular do gás propelente é considerado pelo covolume de Noble-Abel, 0,92 cm³/g. Desligado: gás ideal, a pólvora queimada mantém o volume próprio dos seus grãos, a mesma lei dos gases do Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Quanto da perda de calor para o cano, pela equação de perda de calor de Kolbe, o modelo usa: 100%25 é o padrão, 0%25 deixa a perda de calor de fora" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJETO" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Mover seção da barra de ferramentas: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Arraste para mover esta seção da barra de ferramentas. Desmarque Exibir ▸ Mover janelas para bloquear as posições." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Adicionar novo idioma" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Diferenciar maiúsculas de minúsculas" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Tradução correta" edited="false" />

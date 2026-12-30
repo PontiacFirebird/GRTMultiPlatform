@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_imboluri și abrevieri…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Modelul Gordon's Reloading Tool (cel obi_șnuit)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Pictograme monocrome" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Mutare ferestre" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Nou" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Filă nouă" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="_Fereastră nouă…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Selectare totală" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Calculare _grupaje" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Afișează fișa tehnică a calibrului" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Afișează locația fișierului" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="Afișare fișier în _dosarul său" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Afișare proiect pe disc…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Dimensiune text _și bară de instrumente…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Această fereastră vă ajută doar să deosebiți construcțiile și materialele uzuale ale proiectilelor." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Construcția și materialul proiectilului" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Proiectil cămășuit obișnuit, cu grosime normală a cămășii și miez de plumb;0:icn_bullet_type_jacketed_b:Standard:Proiectil obișnuit parțial cămășuit, cu grosime normală a cămășii și miez de plumb;2:icn_bullet_type_thickwall:Cămașă groasă:Proiectil cămășuit cu cămașă groasă;2:icn_bullet_type_multicore:Multi-miez:Proiectil cămășuit cu mai multe miezuri de plumb și punte de cămașă;1:icn_bullet_type_lead_a:Plumb moale masiv:Proiectil masiv de **plumb moale**;0:icn_bullet_type_lead_b:Plumb masiv - placat:Proiectil masiv de plumb cu strat metalic electrolitic;0:icn_bullet_type_lead_c:Plumb masiv - acoperit:Proiectil masiv de plumb cu strat polimeric;2:icn_bullet_type_solid_brass_a:Alamă masivă:Proiectil masiv de alamă;2:icn_bullet_type_solid_brass_b:Alamă masivă - cu degrevare:Proiectil masiv de alamă cu canale de degrevare a tensiunilor.;3:icn_bullet_type_solid_brass_c:Alamă masivă - benzi de ghidare:Proiectil masiv de alamă cu benzi de ghidare înguste (frecare redusă), adică corpul proiectilului are diametrul plinurilor (al țevii), iar benzile de ghidare au diametrul ghinturilor.&#10;**ATENȚIE!&#10;Proiectilele cu canale de degrevare NU sunt proiectile cu benzi de ghidare!**;4:icn_bullet_type_solid_copper_a:Cupru masiv:Proiectil masiv de cupru;4:icn_bullet_type_solid_copper_b:Cupru masiv - cu degrevare:Proiectil masiv de cupru cu canale de degrevare a tensiunilor.;5:icn_bullet_type_solid_copper_c:Cupru masiv - benzi de ghidare:Proiectil masiv de cupru cu benzi de ghidare înguste (frecare redusă), adică corpul proiectilului are diametrul plinurilor (al țevii), iar benzile de ghidare au diametrul ghinturilor.&#10;**ATENȚIE!&#10;Proiectilele cu canale de degrevare NU sunt proiectile cu benzi de ghidare!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Trageți pe bara de instrumente sau în locul inițial al Inspectorului, sub file. Debifați Vizualizare ▸ Mutare ferestre pentru a-i bloca poziția." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Trageți pentru a redimensiona Inspectorul" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Plasați Inspectorul aici pentru a-l readuce sub file" edited="false" />
  <constant name="GMP_Keys.kAction" value="Acțiune" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Celula de dedesubt" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Celula următoare" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Doar această filă" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Încărcăturile se calculează cu modelul Gordon's Reloading Tool. Faceți clic pentru a schimba." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Încărcăturile se calculează cu modelul Kolbe. Faceți clic pentru a schimba." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Trageți la marginea altui panou pentru a-l muta. Debifați Vizualizare ▸ Mutare ferestre pentru a bloca pozițiile." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Decodare Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Codificare Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Decodare hex" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Activat: în modelul lui Kolbe, volumul molecular al gazului propulsor este luat în calcul prin covolumul Noble-Abel, 0,92 cm³/g. Dezactivat: gaz ideal, pulberea arsă își păstrează volumul propriu al granulelor, aceeași lege a gazelor ca în Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Cât din pierderea de căldură către țeavă, conform ecuației pierderii de căldură a lui Kolbe, folosește modelul: 100 %25 este implicit, 0 %25 omite pierderea de căldură" edited="false" />
  <constant name="GMP_Title.kProject" value="PROIECT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Mută secțiunea barei de instrumente: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Trageți pentru a muta această secțiune a barei de instrumente. Debifați Vizualizare ▸ Mutare ferestre pentru a bloca pozițiile." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Adăugare limbă nouă" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Distingere majuscule/minuscule" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Traducere corectă" edited="false" />

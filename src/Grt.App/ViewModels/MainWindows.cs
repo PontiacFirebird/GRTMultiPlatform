@@ -176,7 +176,7 @@ public sealed class MainWindows
     [
         nameof(MainWindowViewModel.Dimensioning), nameof(MainWindowViewModel.ValuesTable),
         nameof(MainWindowViewModel.Effect3D), nameof(MainWindowViewModel.Glow),
-        nameof(MainWindowViewModel.PropellantGraph), nameof(MainWindowViewModel.CautionLine), nameof(MainWindowViewModel.Inspector), nameof(MainWindowViewModel.MonoIcons),
+        nameof(MainWindowViewModel.PropellantGraph), nameof(MainWindowViewModel.CautionLine), nameof(MainWindowViewModel.Inspector), nameof(MainWindowViewModel.ShowFileLocation), nameof(MainWindowViewModel.InspectorToolbarPosition), nameof(MainWindowViewModel.InspectorToolbarWidth), nameof(MainWindowViewModel.ToolbarGroupOrder), nameof(MainWindowViewModel.MonoIcons),
         nameof(MainWindowViewModel.DiagramMode), nameof(MainWindowViewModel.DrawingActive),
         nameof(MainWindowViewModel.LadderDescending), nameof(MainWindowViewModel.ResultsSummary),
         nameof(MainWindowViewModel.TraceHermite), nameof(MainWindowViewModel.TraceCalibrate),

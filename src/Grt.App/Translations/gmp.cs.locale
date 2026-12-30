@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_ymboly a zkratky…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="V_ýpočetní model Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Jednobarevné ikony" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Přesouvat okna" edited="false" />
  <constant name="GMP_Cmd.kNew" value="Nov_ý" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nový panel" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="_Nové okno…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Vybr_at vše" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Spočítat skupiny ran" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Zobrazit katalogový list ráže" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Zobrazit umístění souboru" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="Zobrazit soubor v _jeho složce" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Zobrazit projekt na _disku…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Velikost textu _a panelu nástrojů…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Toto okno vám pouze pomáhá rozlišit běžné konstrukce a materiály střel." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Konstrukce a materiál střely" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standardní:Běžná plášťová střela s normální tloušťkou pláště a olověným jádrem;0:icn_bullet_type_jacketed_b:Standardní:Běžná částečně plášťová střela s normální tloušťkou pláště a olověným jádrem;2:icn_bullet_type_thickwall:Silný plášť:Plášťová střela se silným pláštěm;2:icn_bullet_type_multicore:Vícejádrová:Plášťová střela s několika olověnými jádry a plášťovým můstkem;1:icn_bullet_type_lead_a:Plná z měkkého olova:Plná střela z **měkkého olova**;0:icn_bullet_type_lead_b:Plná olověná - pokovená:Plná olověná střela s elektrolytickým kovovým povlakem;0:icn_bullet_type_lead_c:Plná olověná - potažená:Plná olověná střela s polymerovým povlakem;2:icn_bullet_type_solid_brass_a:Plná mosazná:Plná mosazná střela;2:icn_bullet_type_solid_brass_b:Plná mosazná - odlehčující drážky:Plná mosazná střela s odlehčujícími drážkami.;3:icn_bullet_type_solid_brass_c:Plná mosazná - vodicí pásky:Plná mosazná střela s tenkými vodicími páskami (nízké tření), tj. tělo střely má průměr vývrtu (přes pole) a vodicí pásky mají průměr v drážkách.&#10;**POZOR!&#10;Projektily s odlehčujícími drážkami NEJSOU projektily s vodicími páskami!**;4:icn_bullet_type_solid_copper_a:Plná měděná:Plná měděná střela;4:icn_bullet_type_solid_copper_b:Plná měděná - odlehčující drážky:Plná měděná střela s odlehčujícími drážkami.;5:icn_bullet_type_solid_copper_c:Plná měděná - vodicí pásky:Plná měděná střela s tenkými vodicími páskami (nízké tření), tj. tělo střely má průměr vývrtu (přes pole) a vodicí pásky mají průměr v drážkách.&#10;**POZOR!&#10;Projektily s odlehčujícími drážkami NEJSOU projektily s vodicími páskami!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Přetáhněte na panel nástrojů nebo na původní místo Inspektora pod kartami. Zrušením volby Zobrazit ▸ Přesouvat okna pozici uzamknete." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Tažením změníte velikost Inspektora" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Sem přetáhněte Inspektora a vraťte ho pod karty" edited="false" />
  <constant name="GMP_Keys.kAction" value="Akce" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Buňka níže" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Další buňka" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Jen tuto kartu" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Náplně se počítají modelem Gordon's Reloading Tool. Kliknutím změníte." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Náplně se počítají modelem Kolbe. Kliknutím změníte." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Přetažením k okraji jiného panelu ho přesunete. Zrušením volby Zobrazit ▸ Přesouvat okna pozice uzamknete." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Dekódovat Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Kódovat Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Dekódovat Hex" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Zapnuto: v Kolbeho modelu se molekulární objem hnacího plynu zohledňuje pomocí Noble-Abelova kovolumu, 0,92 cm³/g. Vypnuto: ideální plyn, spálený prach si ponechává vlastní objem zrn, stejný plynový zákon jako Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Jakou část tepelné ztráty do hlavně, podle Kolbeho rovnice tepelné ztráty, model používá: 100 %25 je výchozí, 0 %25 tepelnou ztrátu vynechá" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Přesunout část panelu nástrojů: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Tažením přesunete tuto část panelu nástrojů. Zrušením volby Zobrazit ▸ Přesouvat okna pozice uzamknete." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Přidat nový jazyk" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Rozlišovat velká a malá písmena" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Překlad je správný" edited="false" />

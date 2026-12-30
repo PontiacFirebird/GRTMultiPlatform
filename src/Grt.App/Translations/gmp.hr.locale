@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Simboli i _kratice…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Ra_čunski model programa Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Jednobojne ikone" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Premještanje prozora" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Novo" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nova kartica" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Novi p_rozor…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Odaberi sve" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Izračunaj grupe pogodaka" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Prikaži podatkovni list kalibra" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Prikaži mjesto datoteke" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Prikaži datoteku u njezinoj mapi" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Prikaži projekt na _disku…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Veličina teksta i _alatne trake…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Ovaj prozor samo vam pomaže razlikovati uobičajene konstrukcije i materijale zrna." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Informacije - Konstrukcija i materijal zrna" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standardno:Obično zrno s košuljicom normalne debljine stijenke s olovnom jezgrom;0:icn_bullet_type_jacketed_b:Standardno:Obično djelomično obloženo zrno normalne debljine stijenke s olovnom jezgrom;2:icn_bullet_type_thickwall:Jaka košuljica:Zrno s jakom košuljicom;2:icn_bullet_type_multicore:Višejezgreno:Zrno s košuljicom s više olovnih jezgri i obloženim mostom;1:icn_bullet_type_lead_a:Puno meko olovo:Puno zrno od **mekog olova**;0:icn_bullet_type_lead_b:Puno olovo - presvučeno metalom:Puno olovno zrno s elektrolitskom metalnom prevlakom;0:icn_bullet_type_lead_c:Puno olovo - premazano:Puno olovno zrno s polimernom prevlakom;2:icn_bullet_type_solid_brass_a:Puna mjed:Puno mjedeno zrno;2:icn_bullet_type_solid_brass_b:Puna mjed - rasterećenje naprezanja:Puno mjedeno zrno s utorima za rasterećenje naprezanja.;3:icn_bullet_type_solid_brass_c:Puna mjed - vodeći pojasevi:Puno mjedeno zrno s tankim vodećim pojasevima (malo trenje), tj. tijelo zrna ima promjer polja (provrta), a vodeći pojasevi imaju promjer žljebova.&#10;**PAŽNJA!&#10;Zrna s utorima za rasterećenje NISU zrna s vodećim pojasevima!**;4:icn_bullet_type_solid_copper_a:Puni bakar:Puno bakreno zrno;4:icn_bullet_type_solid_copper_b:Puni bakar - rasterećenje naprezanja:Puno bakreno zrno s utorima za rasterećenje naprezanja.;5:icn_bullet_type_solid_copper_c:Puni bakar - vodeći pojasevi:Puno bakreno zrno s tankim vodećim pojasevima (malo trenje), tj. tijelo zrna ima promjer polja (provrta), a vodeći pojasevi imaju promjer žljebova.&#10;**PAŽNJA!&#10;Zrna s utorima za rasterećenje NISU zrna s vodećim pojasevima!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Povucite na alatnu traku ili na izvorno mjesto Inspektora ispod kartica. Isključite Prikaz ▸ Premještanje prozora da biste zaključali položaj." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Povucite da biste promijenili veličinu Inspektora" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Ispustite Inspektora ovdje da biste ga vratili ispod kartica" edited="false" />
  <constant name="GMP_Keys.kAction" value="Radnja" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Ćelija ispod" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Sljedeća ćelija" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Samo ovu karticu" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Punjenja se računaju modelom programa Gordon's Reloading Tool. Kliknite za promjenu." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Punjenja se računaju Kolbe modelom. Kliknite za promjenu." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Povucite do ruba druge ploče da biste je premjestili. Isključite Prikaz ▸ Premještanje prozora da biste zaključali položaje." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 dekodiraj" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 kodiraj" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex dekodiraj" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Uključeno: u Kolbeovu modelu molekularni volumen pogonskog plina uzima se u obzir pomoću Noble-Abelova kovolumena, 0,92 cm³/g. Isključeno: idealni plin, izgorjeli barut zadržava vlastiti volumen svojih zrna, isti plinski zakon kao u programu Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Koliki dio toplinskih gubitaka u cijev, prema Kolbeovoj jednadžbi toplinskih gubitaka, model koristi: 100 %25 je zadano, 0 %25 izostavlja toplinske gubitke" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Premjesti odjeljak alatne trake: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Povucite da biste premjestili ovaj odjeljak alatne trake. Isključite Prikaz ▸ Premještanje prozora da biste zaključali položaje." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Dodaj novi jezik" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Razlikuj velika i mala slova" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Prijevod je točan" edited="false" />

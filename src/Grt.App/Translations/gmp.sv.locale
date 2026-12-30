@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Symboler och _förkortningar…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Gordo_n's Reloading Tools modell" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Enfärgade ikoner" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Flytta fönster" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Ny" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Ny flik" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nytt _fönster…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Markera allt" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Beräkna _skottgrupper" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Visa kaliberdatablad" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Visa filens plats" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Visa filen i dess mapp" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Visa projektet på disken…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Storlek på text _och verktygsfält…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Det här fönstret hjälper dig bara att skilja mellan vanliga kulkonstruktioner och material." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Projektilens konstruktion och material" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Vanlig mantlad kula med normal manteltjocklek och blykärna;0:icn_bullet_type_jacketed_b:Standard:Vanlig delvis mantlad kula med normal manteltjocklek och blykärna;2:icn_bullet_type_thickwall:Kraftig mantel:Mantlad kula med kraftig mantel;2:icn_bullet_type_multicore:Flerkärnig:Mantlad kula med flera blykärnor och mantlad brygga;1:icn_bullet_type_lead_a:Massivt mjukt bly:Massiv kula av **mjukt bly**;0:icn_bullet_type_lead_b:Massivt bly - pläterad:Massiv blykula med elektrolytisk metallbeläggning;0:icn_bullet_type_lead_c:Massivt bly - belagd:Massiv blykula med polymerbeläggning;2:icn_bullet_type_solid_brass_a:Massiv mässing:Massiv mässingskula;2:icn_bullet_type_solid_brass_b:Massiv mässing - avlastningsspår:Massiv mässingskula med avlastningsspår.;3:icn_bullet_type_solid_brass_c:Massiv mässing - styrband:Massiv mässingskula med smala styrband (låg friktion), dvs. kulkroppen har fältdiameter (loppdiameter) och styrbanden har räfflebottendiameter.&#10;**OBSERVERA!&#10;Projektiler med avlastningsspår är INTE projektiler med styrband!**;4:icn_bullet_type_solid_copper_a:Massiv koppar:Massiv kopparkula;4:icn_bullet_type_solid_copper_b:Massiv koppar - avlastningsspår:Massiv kopparkula med avlastningsspår.;5:icn_bullet_type_solid_copper_c:Massiv koppar - styrband:Massiv kopparkula med smala styrband (låg friktion), dvs. kulkroppen har fältdiameter (loppdiameter) och styrbanden har räfflebottendiameter.&#10;**OBSERVERA!&#10;Projektiler med avlastningsspår är INTE projektiler med styrband!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Dra till verktygsfältet eller till Inspektörens ursprungliga plats under flikarna. Avmarkera Visa ▸ Flytta fönster för att låsa positionen." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Dra för att ändra storlek på Inspektören" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Släpp Inspektören här för att lägga tillbaka den under flikarna" edited="false" />
  <constant name="GMP_Keys.kAction" value="Åtgärd" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Cellen nedanför" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Nästa cell" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Bara den här fliken" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Laddningarna räknas med Gordon's Reloading Tools modell. Klicka för att byta." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Laddningarna räknas med Kolbe-modellen. Klicka för att byta." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Dra till kanten av en annan panel för att flytta den. Avmarkera Visa ▸ Flytta fönster för att låsa positionerna." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64-avkoda" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64-koda" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex-avkoda" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="På: i Kolbes modell tas drivgasens molekylvolym med genom Noble-Abels kovolym, 0,92 cm³/g. Av: ideal gas, det förbrända krutet behåller kornens egen volym, samma gaslag som Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Hur mycket av värmeförlusten till pipan, enligt Kolbes värmeförlustekvation, modellen använder: 100 %25 är standard, 0 %25 utelämnar värmeförlusten" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Flytta verktygsfältsavsnitt: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Dra för att flytta det här avsnittet i verktygsfältet. Avmarkera Visa ▸ Flytta fönster för att låsa positionerna." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Lägg till nytt språk" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Skiftlägeskänslig" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Översättningen är korrekt" edited="false" />

@@ -173,6 +173,7 @@ public static class MenuModel
                 new("Cmd_PropellantGraph") { Command = "TogglePropellantGraphCommand", Toggle = MenuToggle.CheckBox, Checked = "PropellantGraph" },
                 // The info line above the panels, on by default; off gives its room to the panels
                 new("Cmd_Inspector") { Command = "ToggleInspectorCommand", Toggle = MenuToggle.CheckBox, Checked = "Inspector" },
+                new("Cmd_ShowFileLocation") { Command = "ToggleFileLocationCommand", Toggle = MenuToggle.CheckBox, Checked = "ShowFileLocation", DesktopOnly = true },
                 Sep,
                 new("Cmd_Appearance") { Command = "OpenAppearanceCommand" },
                 new("Cmd_MonoIcons") { Command = "ToggleMonoIconsCommand", Toggle = MenuToggle.CheckBox, Checked = "MonoIcons" },

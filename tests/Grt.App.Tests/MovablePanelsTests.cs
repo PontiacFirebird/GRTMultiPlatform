@@ -118,6 +118,297 @@ public sealed class MovablePanelsTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void Inspector_DocksInToolbar_SurvivesSessionAndReset()
+    {
+        Open();
+        _vm!.MoveWindows = true;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var start = At(Named("MoveHandleI"), 0.5, 0.5);
+        var target = At(toolbar, 0.3, 0.5);
+        window.MouseDown(start, MouseButton.Left);
+        window.MouseMove(target);
+        window.MouseUp(target, MouseButton.Left);
+        Pump();
+        Assert.NotNull(_vm.InspectorToolbarPosition);
+        var section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        var firstInfo = section.Children.OfType<Control>().Single(c => c.Name == "InfoBar");
+        Assert.True(firstInfo.IsEffectivelyVisible);
+        var firstPosition = _vm.InspectorToolbarPosition;
+        var handle = section.Children.OfType<Border>().Single(c => c.Name == "InspectorToolbarHandle");
+        start = At(handle, 0.5, 0.5);
+        target = At(toolbar, 0.01, 0.5);
+        var marker = window.FindControl<Border>("InspectorDropMarker")!;
+        window.MouseDown(start, MouseButton.Left);
+        window.MouseMove(target);
+        Pump();
+        Assert.True(marker.IsVisible);
+        window.MouseUp(target, MouseButton.Left);
+        Pump();
+        Assert.False(marker.IsVisible);
+        Assert.NotEqual(firstPosition, _vm.InspectorToolbarPosition);
+        _vm.MoveWindows = false;
+        Pump();
+        Assert.False(handle.IsEffectivelyVisible);
+        _vm.Inspector = false;
+        Pump();
+        Assert.False(section.IsEffectivelyVisible);
+        _vm.Inspector = true;
+        Pump();
+        Assert.True(section.IsEffectivelyVisible);
+        var label = window.GetVisualDescendants<TextBlock>().First(t => t.Classes.Contains("label") && t.IsEffectivelyVisible &&
+            t.DataContext is FieldViewModel { Info.Length: > 0 } && window.InputHitTest(At(t, 0.5, 0.5)) == t);
+        var info = firstInfo.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "InfoLine");
+        var expectedHelp = ((FieldViewModel)label.DataContext!).Info;
+        window.MouseMove(At(label, 0.5, 0.5));
+        var deadline = DateTime.UtcNow.AddSeconds(3);
+        while (info.Text != expectedHelp && DateTime.UtcNow < deadline)
+        {
+            Thread.Sleep(10);
+            Dispatcher.UIThread.RunJobs();
+        }
+        Assert.Equal(expectedHelp, info.Text);
+        _ws.New();
+        Pump();
+        var secondInfo = section.Children.OfType<Control>().Single(c => c.Name == "InfoBar");
+        Assert.NotSame(firstInfo, secondInfo);
+        var saved = _vm.LastOpen();
+        var restored = System.Text.Json.JsonSerializer.Deserialize<LastOpen>(System.Text.Json.JsonSerializer.Serialize(saved))!;
+        Assert.Equal(saved.InspectorToolbarPosition, restored.InspectorToolbarPosition);
+        window.Close();
+        _vm.Dispose();
+        _window = null;
+        Open(restored);
+        toolbar = _window!.FindControl<WrapPanel>("Toolbar")!;
+        Assert.Contains(toolbar.Children, c => c.Name == "InspectorToolbarSection");
+        Menu("Cmd_ResetWindows").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+        Pump();
+        Assert.Null(_vm!.InspectorToolbarPosition);
+        Assert.DoesNotContain(toolbar.Children, c => c.Name == "InspectorToolbarSection");
+        Assert.True(Named("InfoBar").IsEffectivelyVisible);
+    }
+
+    [AvaloniaFact]
+    public void Inspector_DropsOnEmptyRightSideOfToolbar()
+    {
+        Open();
+        _vm!.MoveWindows = true;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var row = (Control)toolbar.Parent!;
+        var start = At(Named("MoveHandleI"), 0.5, 0.5);
+        var end = At(row, 0.99, 0.5);
+        Assert.True(end.X > At(toolbar, 1, 0).X);
+        var marker = window.FindControl<Border>("InspectorDropMarker")!;
+        window.MouseDown(start, MouseButton.Left);
+        window.MouseMove(end);
+        Pump();
+        Assert.True(marker.IsVisible);
+        window.MouseUp(end, MouseButton.Left);
+        Pump();
+        Assert.False(marker.IsVisible);
+        Assert.NotNull(_vm.InspectorToolbarPosition);
+        Assert.Contains(toolbar.Children, c => c.Name == "InspectorToolbarSection");
+    }
+
+    [AvaloniaFact]
+    public void Inspector_CanBeDraggedBackBelowTabs_WhenPathIsHidden()
+    {
+        Open();
+        _vm!.InspectorToolbarPosition = 3;
+        _vm.MoveWindows = true;
+        _vm.ShowFileLocation = false;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        var handle = section.Children.OfType<Border>().Single(c => c.Name == "InspectorToolbarHandle");
+        var start = At(handle, 0.5, 0.5);
+        window.MouseDown(start, MouseButton.Left);
+        Pump();
+        var target = Named("InspectorReturnTarget");
+        Assert.True(target.IsEffectivelyVisible);
+        window.KeyPress(Key.Escape, RawInputModifiers.None, PhysicalKey.Escape, null);
+        Pump();
+        Assert.False(target.IsVisible);
+        Assert.Equal(3, _vm.InspectorToolbarPosition);
+        window.MouseUp(start, MouseButton.Left);
+        window.MouseDown(start, MouseButton.Left);
+        Pump();
+        Assert.True(target.IsEffectivelyVisible);
+        var end = At(target, 0.5, 0.5);
+        window.MouseMove(end);
+        window.MouseUp(end, MouseButton.Left);
+        Pump();
+        Assert.Null(_vm.InspectorToolbarPosition);
+        Assert.False(target.IsVisible);
+        Assert.True(Named("InfoBar").IsEffectivelyVisible);
+        Assert.True(At(Named("InfoBar"), 0, 0).Y < At(Named("PanelScroll"), 0, 0).Y);
+        Assert.False(Named("PathLine").IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Inspector_WidthCanBeResizedAndRestored()
+    {
+        Open();
+        _vm!.InspectorToolbarPosition = 3;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        var grip = section.Children.OfType<Border>().Single(c => c.Name == "InspectorResizeGrip");
+        Assert.False(grip.IsVisible);
+        var before = section.Bounds.Width;
+        _vm.MoveWindows = true;
+        Pump();
+        Assert.True(grip.IsEffectivelyVisible);
+        Drag(grip, new Vector(90, 0));
+        Assert.InRange(section.Bounds.Width, before + 89, before + 91);
+        Assert.Equal(before + 90, _vm.InspectorToolbarWidth, 1);
+        Drag(grip, new Vector(-40, 0));
+        Assert.Equal(before + 50, _vm.InspectorToolbarWidth, 1);
+        _vm.MoveWindows = false;
+        Pump();
+        Assert.False(grip.IsVisible);
+        Drag(grip, new Vector(60, 0));
+        Assert.Equal(before + 50, _vm.InspectorToolbarWidth, 1);
+        var saved = System.Text.Json.JsonSerializer.Deserialize<LastOpen>(System.Text.Json.JsonSerializer.Serialize(_vm.LastOpen()))!;
+        window.Close();
+        _vm.Dispose();
+        _window = null;
+        Open(saved);
+        toolbar = _window!.FindControl<WrapPanel>("Toolbar")!;
+        section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        Assert.Equal(before + 50, section.Bounds.Width, 1);
+        Menu("Cmd_ResetWindows").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+        Pump();
+        Assert.Equal(AppShell.DefaultInspectorToolbarWidth, _vm!.InspectorToolbarWidth);
+    }
+
+    [AvaloniaFact]
+    public void Inspector_CanFillTheEntireToolbar_AndRestoreItsWidth()
+    {
+        Open();
+        _vm!.InspectorToolbarPosition = 3;
+        _vm.MoveWindows = true;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var area = window.FindControl<DockPanel>("ToolbarArea")!;
+        var section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        var grip = section.Children.OfType<Border>().Single(c => c.Name == "InspectorResizeGrip");
+        Assert.True(area.Bounds.Width > 1200);
+        var start = At(grip, 0.5, 0.5);
+        var edge = new Point(At(area, 1, 0).X - 2, start.Y);
+        window.MouseDown(start, MouseButton.Left);
+        window.MouseMove(edge);
+        window.MouseUp(edge, MouseButton.Left);
+        Pump();
+        Assert.Equal(area.Bounds.Width, section.Bounds.Width, 1);
+        Assert.Equal(area.Bounds.Width, _vm.InspectorToolbarWidth, 1);
+        var saved = System.Text.Json.JsonSerializer.Deserialize<LastOpen>(System.Text.Json.JsonSerializer.Serialize(_vm.LastOpen()))!;
+        window.Close();
+        _vm.Dispose();
+        _window = null;
+        Open(saved);
+        var reopened = _window!;
+        area = reopened.FindControl<DockPanel>("ToolbarArea")!;
+        section = reopened.FindControl<WrapPanel>("Toolbar")!.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        Assert.Equal(area.Bounds.Width, section.Bounds.Width, 1);
+    }
+
+    [AvaloniaFact]
+    public void Inspector_NarrowWindow_KeepsResizeGripReachable()
+    {
+        Open();
+        _vm!.InspectorToolbarPosition = 3;
+        _vm.InspectorToolbarWidth = 1000;
+        _vm.MoveWindows = true;
+        _window!.Width = 600;
+        Pump();
+        var toolbar = _window.FindControl<WrapPanel>("Toolbar")!;
+        var section = toolbar.Children.OfType<StackPanel>().Single(c => c.Name == "InspectorToolbarSection");
+        var grip = section.Children.OfType<Border>().Single(c => c.Name == "InspectorResizeGrip");
+        Assert.True(At(grip, 1, 0).X <= _window.ClientSize.Width);
+        var start = At(grip, 0.5, 0.5);
+        _window.MouseDown(start, MouseButton.Left);
+        _window.MouseMove(start + new Vector(-80, 0));
+        _window.MouseUp(start + new Vector(-80, 0), MouseButton.Left);
+        Pump();
+        Assert.True(_vm.InspectorToolbarWidth < 1000);
+    }
+
+    [AvaloniaFact]
+    public void Inspector_DragOutsideToolbar_ClearsPreviewAndDoesNotMove()
+    {
+        Open();
+        _vm!.MoveWindows = true;
+        Pump();
+        var window = _window!;
+        var toolbar = window.FindControl<WrapPanel>("Toolbar")!;
+        var marker = window.FindControl<Border>("InspectorDropMarker")!;
+        var start = At(Named("MoveHandleI"), 0.5, 0.5);
+        window.MouseDown(start, MouseButton.Left);
+        window.MouseMove(At(toolbar, 0.5, 0.5));
+        Pump();
+        Assert.True(marker.IsVisible);
+        var outside = At(Named("ResultsColumn"), 0.5, 0.5);
+        window.MouseMove(outside);
+        Pump();
+        Assert.False(marker.IsVisible);
+        window.MouseUp(outside, MouseButton.Left);
+        Pump();
+        Assert.Null(_vm.InspectorToolbarPosition);
+    }
+
+    [AvaloniaFact]
+    public void MoveHandles_StayInsideTheScrolledViewport()
+    {
+        Open();
+        _window!.Width = 600;
+        _vm!.MoveWindows = true;
+        Pump();
+        var scroll = (ScrollViewer)Named("PanelScroll");
+        Assert.True(scroll.Extent.Width > scroll.Viewport.Width);
+        scroll.Offset = new Vector(scroll.Extent.Width - scroll.Viewport.Width, 0);
+        Pump();
+        var viewportLeft = At(scroll, 0, 0).X;
+        var viewportRight = viewportLeft + scroll.Viewport.Width;
+        foreach (var id in "CADPFR")
+        {
+            var handle = Named("MoveHandle" + id);
+            if (!handle.IsEffectivelyVisible) continue;
+            Assert.InRange(At(handle, 0, 0).X, viewportLeft - 1, viewportRight + 1);
+            Assert.InRange(At(handle, 1, 0).X, viewportLeft - 1, viewportRight + 1);
+        }
+    }
+
+    [AvaloniaFact]
+    public void FileLocation_CanBeHiddenAndRestoredFromSession()
+    {
+        Open();
+        var item = Menu("Cmd_ShowFileLocation");
+        Assert.True(item.IsChecked);
+        Assert.True(Named("PathLine").IsEffectivelyVisible);
+        item.Command!.Execute(null);
+        Pump();
+        Assert.False(item.IsChecked);
+        Assert.False(Named("PathLine").IsEffectivelyVisible);
+        var saved = _vm!.LastOpen();
+        Assert.False(saved.ShowFileLocation);
+        _window!.Close();
+        _vm.Dispose();
+        _window = null;
+        Open(saved);
+        Assert.False(Named("PathLine").IsEffectivelyVisible);
+        Menu("Cmd_ShowFileLocation").Command!.Execute(null);
+        Pump();
+        Assert.True(Named("PathLine").IsEffectivelyVisible);
+    }
+
+    [AvaloniaFact]
     public void HiddenPanels_ReturnToTheirPlace_AndResultsMenuStillMovesResults()
     {
         Open();
@@ -230,6 +521,15 @@ public sealed class MovablePanelsTests : IDisposable
         Assert.Equal("D|APF|C|R", second.ExpertSplits.Arrangement);
         Assert.True(first.MoveWindows);
         Assert.False(second.MoveWindows);
+        first.ShowFileLocation = false;
+        Assert.False(second.ShowFileLocation);
+        Assert.False(group.Session().ShowFileLocation);
+        first.InspectorToolbarPosition = 3;
+        Assert.Equal(3, second.InspectorToolbarPosition);
+        Assert.Equal(3, group.Session().InspectorToolbarPosition);
+        first.InspectorToolbarWidth = 470;
+        Assert.Equal(470, second.InspectorToolbarWidth);
+        Assert.Equal(470, group.Session().InspectorToolbarWidth);
         Assert.Equal("D|APF|C|R", group.Session().ExpertSplits!.Arrangement);
     }
 

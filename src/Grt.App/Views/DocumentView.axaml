@@ -6,12 +6,18 @@
              xmlns:v="using:Grt.App.Views"
              x:Class="Grt.App.Views.DocumentView"
              x:DataType="vm:DocumentViewModel">
-  <DockPanel>
+  <Grid>
+  <DockPanel x:Name="DocumentBody">
     <!-- A double-click shows the load in the file manager; Transparent so the whole line takes it. -->
     <!-- The active tab's text color, as GRT's flat tab field draws its file path bar (TextColor). Small, so it
          reads as a breadcrumb (the colour stays a report). -->
     <TextBlock x:Name="PathLine" Classes="small" DockPanel.Dock="Top" Text="{Binding PathText}" ToolTip.Tip="{Binding PathTip}"
-               DoubleTapped="OnPathDoubleTapped" Background="Transparent" TextTrimming="CharacterEllipsis" Margin="6,3,6,1" Foreground="{DynamicResource TabItemHeaderForegroundSelected}" />
+               DoubleTapped="OnPathDoubleTapped" Background="Transparent" TextTrimming="CharacterEllipsis" Margin="6,3,6,1" Foreground="{DynamicResource TabItemHeaderForegroundSelected}"
+               IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShowFileLocation, FallbackValue=True}" />
+    <Border x:Name="InspectorReturnTarget" DockPanel.Dock="Top" Margin="6,1,6,4" Height="32" IsVisible="False"
+            Background="{DynamicResource GrtSelectedTint}" BorderBrush="{DynamicResource GrtAccent}" BorderThickness="1" IsHitTestVisible="False">
+      <TextBlock Text="{l:Str InspectorReturn_Target}" VerticalAlignment="Center" Margin="8,0" />
+    </Border>
     <!-- GRT's info line: the help of the property row under the mouse; lined up with the path, a little air below.
          A long help wraps (CBTO, BBTO) rather than running off the window. The line is always two
          lines tall, so the panels below never move as the mouse goes from a short help to a long one; a help that
@@ -84,8 +90,9 @@
       <GridSplitter x:Name="Split2" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
       <GridSplitter x:Name="Split3" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
     </Grid>
-    <Canvas x:Name="MoveOverlay" />
     </Grid>
     </ScrollViewer>
   </DockPanel>
+  <Canvas x:Name="MoveOverlay" />
+  </Grid>
 </UserControl>

@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="_Symbole und Abkürzungen…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Modell von Gordon's Reloading _Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Mono-Symbole" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Fenster verschieben" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Neu" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Neuer Tab" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Neues Fenste_r…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Alles auswä_hlen" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Schussgruppen berechnen" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="Kaliber-Datenblatt _anzeigen" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Dateipfad anzeigen" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Datei in ihrem Ordner zeigen" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Projekt _auf dem Datenträger anzeigen…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Größe von Text und Werkzeugleiste…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Dieses Fenster hilft Ihnen nur, die gängigen Geschossbauarten und -materialien zu unterscheiden." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Geschossaufbau und Material" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Normales Mantelgeschoss mit normaler Wandstärke und Bleikern;0:icn_bullet_type_jacketed_b:Standard:Normales Teilmantelgeschoss mit normaler Wandstärke und Bleikern;2:icn_bullet_type_thickwall:Starker Mantel:Mantelgeschoss mit starkem Mantel;2:icn_bullet_type_multicore:Mehrkern:Mantelgeschoss mit mehreren Bleikernen und Mantelsteg;1:icn_bullet_type_lead_a:Vollblei weich:Vollgeschoss aus **weichem Blei**;0:icn_bullet_type_lead_b:Vollblei - plattiert:Vollbleigeschoss mit elektrolytischer Metallbeschichtung;0:icn_bullet_type_lead_c:Vollblei - beschichtet:Vollbleigeschoss mit Polymerbeschichtung;2:icn_bullet_type_solid_brass_a:Vollmessing:Vollmessinggeschoss;2:icn_bullet_type_solid_brass_b:Vollmessing - Entlastungsnuten:Vollmessinggeschoss mit Entlastungsnuten.;3:icn_bullet_type_solid_brass_c:Vollmessing - Führungsbänder:Vollmessinggeschoss mit dünnen Führungsbändern (geringe Reibung), d. h. der Geschosskörper hat Felddurchmesser (Bohrungsdurchmesser) und die Führungsbänder haben Zugdurchmesser.&#10;**ACHTUNG!&#10;Geschosse mit Entlastungsnuten sind KEINE Führungsband-Geschosse!**;4:icn_bullet_type_solid_copper_a:Vollkupfer:Vollkupfergeschoss;4:icn_bullet_type_solid_copper_b:Vollkupfer - Entlastungsnuten:Vollkupfergeschoss mit Entlastungsnuten.;5:icn_bullet_type_solid_copper_c:Vollkupfer - Führungsbänder:Vollkupfergeschoss mit dünnen Führungsbändern (geringe Reibung), d. h. der Geschosskörper hat Felddurchmesser (Bohrungsdurchmesser) und die Führungsbänder haben Zugdurchmesser.&#10;**ACHTUNG!&#10;Geschosse mit Entlastungsnuten sind KEINE Führungsband-Geschosse!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Auf die Symbolleiste oder an den ursprünglichen Platz des Inspektors unter den Registerkarten ziehen. Ansicht ▸ Fenster verschieben abwählen, um die Position zu sperren." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Ziehen, um die Breite des Inspektors zu ändern" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Inspektor hier ablegen, um ihn wieder unter die Registerkarten zu setzen" edited="false" />
  <constant name="GMP_Keys.kAction" value="Aktion" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Zelle darunter" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Nächste Zelle" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Nur diesen Tab" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Die Ladungen rechnen mit dem Modell von Gordon's Reloading Tool. Klicken zum Wechseln." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Die Ladungen rechnen mit dem Kolbe-Modell. Klicken zum Wechseln." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Zum Verschieben an den Rand eines anderen Bereichs ziehen. Ansicht ▸ Fenster verschieben abwählen, um die Positionen zu sperren." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 dekodieren" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 kodieren" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex dekodieren" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Ein: In Kolbes Modell wird das Molekülvolumen des Treibgases über das Noble-Abel-Kovolumen berücksichtigt, 0,92 cm³/g. Aus: ideales Gas, das verbrannte Pulver behält das Eigenvolumen seiner Körner, dasselbe Gasgesetz wie Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Wie viel vom Wärmeverlust an den Lauf, nach Kolbes Wärmeverlustgleichung, das Modell verwendet: 100 %25 ist der Standard, 0 %25 lässt den Wärmeverlust weg" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Symbolleistengruppe verschieben: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Ziehen, um diese Gruppe der Symbolleiste zu verschieben. Ansicht ▸ Fenster verschieben abwählen, um die Positionen zu sperren." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Neue Sprache hinzufügen" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Groß-/Kleinschreibung beachten" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Übersetzung korrekt" edited="false" />

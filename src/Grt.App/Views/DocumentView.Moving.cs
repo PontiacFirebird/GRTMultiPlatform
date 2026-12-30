@@ -63,8 +63,33 @@ public partial class DocumentView
             _handles.Add(pane.Id, handle);
             MoveOverlay.Children.Add(handle);
         }
+        var inspectorHandle = new Border
+        {
+            Name = "MoveHandleI", Height = 25, Cursor = new Cursor(StandardCursorType.SizeAll),
+            Child = new TextBlock { Text = Strings.Plain("Cmd_Inspector"), Margin = new Thickness(8, 2), VerticalAlignment = VerticalAlignment.Center },
+        };
+        inspectorHandle[!Border.BackgroundProperty] = new DynamicResourceExtension("GrtSelectedBg");
+        ToolTip.SetTip(inspectorHandle, Strings.Get("InspectorMove_Tip"));
+        AutomationProperties.SetName(inspectorHandle, Strings.Plain("Cmd_Inspector"));
+        inspectorHandle.PointerPressed += OnMovePressed;
+        inspectorHandle.PointerMoved += OnMovePointer;
+        inspectorHandle.PointerReleased += OnMoveReleased;
+        inspectorHandle.PointerCaptureLost += OnMoveCaptureLost;
+        _handles.Add('I', inspectorHandle);
+        MoveOverlay.Children.Add(inspectorHandle);
         MoveOverlay.IsVisible = MoveWindows;
         LayoutUpdated += (_, _) => PositionHandles();
+    }
+
+    internal Control InspectorControl => InfoBar;
+    internal Control InspectorReturnDropTarget => InspectorReturnTarget;
+
+    internal void ReturnInspector()
+    {
+        if (InfoBar.Parent is Panel parent) parent.Children.Remove(InfoBar);
+        InfoBar.ClearValue(DataContextProperty);
+        InfoBar.ClearValue(WidthProperty);
+        DocumentBody.Children.Insert(1, InfoBar);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -78,18 +103,40 @@ public partial class DocumentView
         }
     }
 
+    Rect? VisiblePaneBounds(Pane pane)
+    {
+        if (!pane.Control.IsEffectivelyVisible || pane.Control.TranslatePoint(default, MoveOverlay) is not { } origin) return null;
+        var rect = new Rect(origin, pane.Control.Bounds.Size);
+        if (pane.Control.Parent != DocumentBody)
+        {
+            if (PanelScroll.TranslatePoint(default, MoveOverlay) is not { } scrollOrigin) return null;
+            var viewport = new Rect(scrollOrigin, PanelScroll.Viewport);
+            rect = rect.Intersect(viewport);
+        }
+        return rect.Width > 0 && rect.Height > 0 ? rect : null;
+    }
+
     void PositionHandles()
     {
         if (!MoveWindows || !IsEffectivelyVisible) return;
         foreach (var pane in _movablePanes)
         {
             var handle = _handles[pane.Id];
-            var point = pane.Control.TranslatePoint(default, MoveOverlay);
-            handle.IsVisible = pane.Control.IsEffectivelyVisible && point.HasValue && pane.Control.Bounds.Width > 0;
-            if (!handle.IsVisible || point is not { } at) continue;
-            Canvas.SetLeft(handle, at.X);
-            Canvas.SetTop(handle, at.Y);
-            handle.Width = pane.Control.Bounds.Width;
+            var rect = VisiblePaneBounds(pane);
+            handle.IsVisible = rect.HasValue;
+            if (rect is not { } bounds) continue;
+            Canvas.SetLeft(handle, bounds.X);
+            Canvas.SetTop(handle, bounds.Y);
+            handle.Width = bounds.Width;
+        }
+        var inspector = _handles['I'];
+        var origin = InfoBar.TranslatePoint(default, MoveOverlay);
+        inspector.IsVisible = InfoBar.Parent == DocumentBody && InfoBar.IsEffectivelyVisible && origin.HasValue;
+        if (inspector.IsVisible && origin is { } at)
+        {
+            Canvas.SetLeft(inspector, at.X);
+            Canvas.SetTop(inspector, at.Y);
+            inspector.Width = InfoBar.Bounds.Width;
         }
     }
 
@@ -107,13 +154,16 @@ public partial class DocumentView
     void OnMovePointer(object? sender, PointerEventArgs e)
     {
         if (_dragging is not { } moving) return;
+        if (moving == 'I')
+        {
+            if (TopLevel.GetTopLevel(this) is MainWindow main) main.PreviewInspectorDrop(e.GetPosition(main));
+            return;
+        }
         var point = e.GetPosition(MoveOverlay);
         if (Math.Abs(point.X - _dragStart.X) < 6 && Math.Abs(point.Y - _dragStart.Y) < 6) { ShowDrop(null); return; }
         foreach (var pane in _movablePanes)
         {
-            if (pane.Id == moving || !pane.Control.IsEffectivelyVisible || pane.Control.TranslatePoint(default, MoveOverlay) is not { } origin) continue;
-            var rect = new Rect(origin, pane.Control.Bounds.Size);
-            if (!rect.Contains(point) || rect.Width <= 0 || rect.Height <= 0) continue;
+            if (pane.Id == moving || VisiblePaneBounds(pane) is not { } rect || !rect.Contains(point)) continue;
             var x = (point.X - rect.X) / rect.Width;
             var y = (point.Y - rect.Y) / rect.Height;
             var nearest = new[] { x, 1 - x, y, 1 - y };
@@ -148,6 +198,15 @@ public partial class DocumentView
     void OnMoveReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (_dragging is not { } moving) return;
+        if (moving == 'I')
+        {
+            var main = TopLevel.GetTopLevel(this) as MainWindow;
+            var point = main is null ? default : e.GetPosition(main);
+            CancelMove();
+            main?.DropInspector(point);
+            e.Handled = true;
+            return;
+        }
         OnMovePointer(sender, e);
         var drop = _drop;
         CancelMove();
@@ -176,6 +235,7 @@ public partial class DocumentView
 
     void CancelMove()
     {
+        if (_dragging == 'I' && TopLevel.GetTopLevel(this) is MainWindow main) main.ClearInspectorDrop();
         _dragging = null;
         ShowDrop(null);
         var pointer = _dragPointer;

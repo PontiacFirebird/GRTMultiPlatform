@@ -150,7 +150,7 @@ public sealed partial class AccessKeyTests
             {
                 var t = text(key);
                 if (Strings.AccessKey(t) is { } letter) keyed.Add((key, letter));
-                else if (scope.Every && key != "Cmd_MoveWindows") problems.Add($"{scope.Name}: {key} \"{t}\" has no Alt letter");
+                else if (scope.Every && key is not ("Cmd_MoveWindows" or "Cmd_ShowFileLocation")) problems.Add($"{scope.Name}: {key} \"{t}\" has no Alt letter");
                 if (IsCjk(code) && Strings.AccessKeyAt(t) is var at and >= 0 && !(at > 0 && t[at - 1] == '(' && t.IndexOf(')', at) == at + 2))
                     problems.Add($"{scope.Name}: {key} \"{t}\" is not written \"…(_X)\"");
             }

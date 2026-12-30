@@ -37,6 +37,8 @@ public partial class MainWindow : Window
         MenuBuilder.FillMenu(MainMenu, menus);
         MenuBarClicks.Attach(MainMenu);
         MenuBuilder.FillToolbar(Toolbar, menus);
+        InitializeToolbarGroups();
+        InitializeInspectorToolbar();
         MenuBuilder.AddKeyBindings(this);
         EditMenu.SubmenuOpened += OnEditMenuOpened;
         AddHandler(KeyDownEvent, OnUndoKey, RoutingStrategies.Tunnel);
@@ -405,6 +407,8 @@ public partial class MainWindow : Window
     {
         DataContext = vm;
         vm.PropertyChanged += FollowSelectedTab;
+        vm.PropertyChanged += InspectorToolbarChanged;
+        RefreshInspectorToolbar();
         vm.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainWindowViewModel.Bnp1Model) && vm.Bnp1Model && IsActive && !vm.Shell.ShowingTab)

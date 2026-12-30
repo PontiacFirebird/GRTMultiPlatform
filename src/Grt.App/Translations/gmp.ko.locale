@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="기호 및 약어(_S)…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Gordon's Reloading Tool 모델(_F)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="단색 아이콘(_N)" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="창 이동" edited="false" />
  <constant name="GMP_Cmd.kNew" value="새로 만들기(_N)" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="새 탭(_N)" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="새 창(_W)…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="모두 선택(_S)" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="탄착군 계산(_S)" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="구경 데이터시트 표시(_B)" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="파일 위치 표시" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="폴더에서 파일 보기(_S)" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="디스크에서 프로젝트 보기(_D)…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="텍스트 및 도구 모음 크기(_O)…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="이 창은 일반적인 탄두 설계와 재질을 구별하는 데만 도움을 줍니다." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="정보 - 탄두 구조와 재질" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:표준:일반 벽 두께의 납 코어 일반 재킷 탄두;0:icn_bullet_type_jacketed_b:표준:일반 벽 두께의 납 코어 일반 부분 재킷 탄두;2:icn_bullet_type_thickwall:두꺼운 재킷:두꺼운 재킷이 있는 재킷 탄두;2:icn_bullet_type_multicore:다중 코어:납 코어가 여러 개이고 재킷 브리지가 있는 재킷 탄두;1:icn_bullet_type_lead_a:순연(연질):**연질 납** 탄두;0:icn_bullet_type_lead_b:순연 - 도금:전해 금속 코팅을 입힌 납 탄두;0:icn_bullet_type_lead_c:순연 - 코팅:폴리머 코팅을 입힌 납 탄두;2:icn_bullet_type_solid_brass_a:솔리드 황동:솔리드 황동 탄두;2:icn_bullet_type_solid_brass_b:솔리드 황동 - 응력 완화:응력 완화 홈이 있는 솔리드 황동 탄두.;3:icn_bullet_type_solid_brass_c:솔리드 황동 - 구동 밴드:얇은 구동 밴드가 있는 솔리드 황동 탄두(저마찰). 즉 탄두 몸통은 랜드(보어) 지름이고 구동 밴드는 강선 홈 지름입니다.&#10;**주의!&#10;완화 홈이 있는 탄두는 구동 밴드 탄두가 아닙니다!**;4:icn_bullet_type_solid_copper_a:솔리드 구리:솔리드 구리 탄두;4:icn_bullet_type_solid_copper_b:솔리드 구리 - 응력 완화:응력 완화 홈이 있는 솔리드 구리 탄두.;5:icn_bullet_type_solid_copper_c:솔리드 구리 - 구동 밴드:얇은 구동 밴드가 있는 솔리드 구리 탄두(저마찰). 즉 탄두 몸통은 랜드(보어) 지름이고 구동 밴드는 강선 홈 지름입니다.&#10;**주의!&#10;완화 홈이 있는 탄두는 구동 밴드 탄두가 아닙니다!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="도구 모음이나 탭 아래 검사기의 원래 위치로 끕니다. 보기 ▸ 창 이동 선택을 해제하면 위치가 고정됩니다." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="끌어서 검사기 크기 조절" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="검사기를 여기에 놓으면 탭 아래로 돌아갑니다" edited="false" />
  <constant name="GMP_Keys.kAction" value="작업" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="아래 셀" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="다음 셀" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="이 탭만" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="로드는 Gordon's Reloading Tool 모델로 계산됩니다. 클릭하여 변경합니다." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="로드는 Kolbe 모델로 계산됩니다. 클릭하여 변경합니다." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="다른 패널의 가장자리로 끌어 이동합니다. 보기 ▸ 창 이동 선택을 해제하면 위치가 고정됩니다." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 디코딩" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 인코딩" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex 디코딩" edited="false" />
@@ -1938,6 +1944,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="켜짐: Kolbe의 모델에서는 추진 가스의 분자 부피를 Noble-Abel 코볼륨 0.92 cm³/g으로 반영합니다. 꺼짐: 이상 기체로, 연소된 화약이 알갱이 자체의 부피를 유지하며 Gordon's Reloading Tool과 같은 기체 법칙입니다." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="모델이 사용하는, Kolbe의 열 손실 방정식에 따른 총열 열 손실 비율: 100%25가 기본값, 0%25는 열 손실 없음" edited="false" />
  <constant name="GMP_Title.kProject" value="프로젝트" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="도구 모음 구역 이동: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="끌어서 도구 모음의 이 구역을 이동합니다. 보기 ▸ 창 이동 선택을 해제하면 위치가 고정됩니다." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="새 언어 추가" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="대소문자 구분" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="번역이 맞음" edited="false" />

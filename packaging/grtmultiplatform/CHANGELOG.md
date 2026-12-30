@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.65 (2026-12-29)
+
+- New: **View ▸ Move Windows** lets you drag the main window's panels, the Inspector and the toolbar sections to new places; unchecking it locks them. A docked Inspector can be widened up to the whole toolbar. **Reset Window Positions** restores the original layout.
+- New: **View ▸ Show file location** shows or hides the file path below the tabs.
+
 ## 1.1.64 (2026-12-29)
 
 - Fixed: in a Measurements tab, the tooltips of a charge's buttons (shots and summary, collapse) open to the right of the button, so near the bottom of the window they no longer cover it and swallow the click. Reported by Charlie.
