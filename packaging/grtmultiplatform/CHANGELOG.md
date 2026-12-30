@@ -2,10 +2,22 @@
 
 Newest first.
 
-## 1.1.65 (2026-12-29)
+## 1.1.68 (2026-12-30)
 
 - New: **View ▸ Move Windows** lets you drag the main window's panels, the Inspector and the toolbar sections to new places; unchecking it locks them. A docked Inspector can be widened up to the whole toolbar. **Reset Window Positions** restores the original layout.
 - New: **View ▸ Show file location** shows or hides the file path below the tabs.
+
+## 1.1.67 (2026-12-30)
+
+- Help: the **Questions and answers** list at the bottom of the Help start page (F1) now shows the same 18 questions and guides as the **Questions and answers** page, in the same order. It was missing four (portable mode after the first run, where GMP Web keeps your loads, GMP Web already open in another tab, and the short names such as V₀ and Pmax), so searching found more than the start page showed. A test keeps the two lists the same. Also in GMP Web. Reported by Charlie (#46).
+
+## 1.1.66 (2026-12-30)
+
+- Help: **Update GRTMultiPlatform to a newer version** no longer says not to unzip over the old folder. On Windows that is now the simplest way: close the program, unzip the new zip over the old folder and replace the files; your data is not in the zip, so the UserData folder, your loads and a copied database stay, in Local and Portable mode. On macOS, drag the new app onto the old one and choose Replace. Unzipping into a new folder still works, and the portable copy offer is unchanged. Pointed out by Charlie.
+
+## 1.1.65 (2026-12-30)
+
+- Help: new question in **Questions and answers**: **How do I switch to portable mode after the first run?** Close the program, make an empty UserData folder next to it, start it and choose **Copy** to bring your data over; how to go back to Local, and what happens with new versions. Asked for by Charlie.
 
 ## 1.1.64 (2026-12-29)
 
