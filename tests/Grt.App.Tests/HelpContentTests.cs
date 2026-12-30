@@ -29,6 +29,26 @@ public sealed class HelpContentTests
         _ => [],
     });
 
+    /// <summary>The start page's "Questions and answers" table lists exactly the questions and guides of faq:faq,
+    /// in the same order and with the same titles, so neither list hides a page the other shows.</summary>
+    [Fact]
+    public void StartPage_QuestionsAndAnswers_MatchesTheFaqPage()
+    {
+        var link = new System.Text.RegularExpressions.Regex(@"\[\[(en:[a-z]+:[^|\]]+)\|([^\]]+)\]\]");
+        List<string> Links(string text, string skip) =>
+            link.Matches(text).Select(m => m.Groups[1].Value + "|" + m.Groups[2].Value)
+                .Where(l => !l.StartsWith(skip + "|")).ToList();
+        var faq = File.ReadAllText(Path.Combine(Root, "faq", "faq.txt"));
+        var start = File.ReadAllText(Path.Combine(Root, "doku", "start.txt"));
+        int from = start.IndexOf("==== Questions and answers ====", StringComparison.Ordinal);
+        Assert.True(from >= 0, "start page has no Questions and answers section");
+        int to = start.IndexOf("\n=====", from + 1, StringComparison.Ordinal);
+        var section = to < 0 ? start[from..] : start[from..to];
+        var expected = Links(faq, "en:doku:start");
+        Assert.True(expected.Count >= 10, $"{expected.Count} questions on faq:faq");
+        Assert.Equal(expected, Links(section, "en:faq:faq"));
+    }
+
     [Fact]
     public void Ships_TheHandbook() => Assert.True(Ids().Count >= 50, $"{Ids().Count} pages");
 
