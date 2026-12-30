@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.65 (2026-12-30)
+
+- Help: new question in **Questions and answers**: **How do I switch to portable mode after the first run?** Close the program, make an empty UserData folder next to it, start it and choose **Copy** to bring your data over; how to go back to Local, and what happens with new versions. Asked for by Charlie.
+
 ## 1.1.64 (2026-12-29)
 
 - Fixed: in a Measurements tab, the tooltips of a charge's buttons (shots and summary, collapse) open to the right of the button, so near the bottom of the window they no longer cover it and swallow the click. Reported by Charlie.
