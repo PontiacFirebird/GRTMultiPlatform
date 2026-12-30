@@ -314,6 +314,12 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>The panels shown now, from the current mode's set (the submenu's check marks).</summary>
     public Panels ShownPanels => Shell.ShownPanels;
 
+    /// <summary>Move handles are temporary and belong to this window, not the saved session.</summary>
+    [ObservableProperty] bool _moveWindows;
+
+    [RelayCommand]
+    void ToggleMoveWindows() => MoveWindows = !MoveWindows;
+
     /// <summary>The pane splits each mode keeps.</summary>
     public PaneSplits ExpertSplits { get => Shell.ExpertSplits; set => Shell.ExpertSplits = value; }
     public PaneSplits CompactSplits { get => Shell.CompactSplits; set => Shell.CompactSplits = value; }

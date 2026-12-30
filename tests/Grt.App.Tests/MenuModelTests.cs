@@ -84,7 +84,7 @@ public sealed class MenuModelTests
     public void TheDesktopOnlyEntries_AreTheWindowQuitAndPluginOnes()
     {
         var desktop = All.Where(e => e.DesktopOnly).Select(e => e.Key ?? e.Kind.ToString()).Order(StringComparer.Ordinal).ToList();
-        Assert.Equal(["Cmd_ChangeWindow", "Cmd_CloseWindow", "Cmd_Exit", "Cmd_KeyboardShortcuts", "Cmd_NewWindow", "Menu_Plugins", "PluginButtons"], desktop);
+        Assert.Equal(["Cmd_ChangeWindow", "Cmd_CloseWindow", "Cmd_Exit", "Cmd_KeyboardShortcuts", "Cmd_MoveWindows", "Cmd_NewWindow", "Menu_Plugins", "PluginButtons"], desktop);
     }
 
     [Fact]

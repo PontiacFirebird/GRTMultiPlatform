@@ -6,6 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="AppTitle" xml:space="preserve"><value>GRTMultiPlatform</value></data>
   <data name="VersionLabel" xml:space="preserve"><value>VERSION {0}</value></data>
+  <data name="Cmd_MoveWindows" xml:space="preserve"><value>Move Windows</value></data>
+  <data name="MoveWindows_Tip" xml:space="preserve"><value>Drag to an edge of another panel to move it. Uncheck View ▸ Move Windows to lock positions.</value></data>
   <data name="Field_ChangeUnit" xml:space="preserve"><value>Change unit</value></data>
   <data name="Field_NotANumber" xml:space="preserve"><value>Not a number</value></data>
   <data name="Field_Measure_Tip" xml:space="preserve"><value>Unverified: measure this with your own gun and components for an accurate simulation, then click ✓</value></data>

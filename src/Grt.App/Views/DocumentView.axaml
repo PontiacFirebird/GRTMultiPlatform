@@ -49,7 +49,8 @@
          the results off; FitPanels gives the grid the window's width, or the smallest widths when that is more. -->
     <ScrollViewer x:Name="PanelScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
                   SizeChanged="OnPanelScrollSizeChanged">
-    <Grid x:Name="PanelGrid" Margin="6,0,6,6">
+    <Grid x:Name="PanelSurface" Margin="6,0,6,6">
+    <Grid x:Name="PanelGrid">
       <v:PropertyGrid x:Name="CompactGrid" Classes="pane" NarrowValues="True" Rows="{Binding CompactShownRows}" />
       <Grid x:Name="LeftColumn" RowDefinitions="*,6,*">
         <v:PropertyGrid x:Name="LeftGrid" Classes="pane" Heading="{l:Str Panel_Caliber}" NarrowValues="True" Grid.Row="0" Rows="{Binding LeftRows}" />
@@ -82,6 +83,8 @@
       <GridSplitter x:Name="Split1" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
       <GridSplitter x:Name="Split2" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
       <GridSplitter x:Name="Split3" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
+    </Grid>
+    <Canvas x:Name="MoveOverlay" />
     </Grid>
     </ScrollViewer>
   </DockPanel>

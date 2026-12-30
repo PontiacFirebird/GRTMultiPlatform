@@ -8,10 +8,13 @@ namespace Grt.Core;
 /// <see cref="ResultsAt"/> (ours) is where the results column sits: View ▸ Results & diagram ▸ Column.
 /// <see cref="CompactValue"/>, <see cref="CaliberValue"/>, <see cref="ProjectileValue"/> and
 /// <see cref="PropellantValue"/> are the value column widths of the four property lists, dragged at the line between
-/// the names and the values as in GRT's list headers: pixels at 100 % text size, 0 for the theme's width.</summary>
+/// the names and the values as in GRT's list headers: pixels at 100 % text size, 0 for the theme's width.
+/// <see cref="Arrangement"/> optionally stores the independent positions of all six panels, including hidden panels.</summary>
 public sealed record PaneSplits(double Compact, double Left, double Middle, double Results,
     double LeftTop, double LeftBottom, double MiddleTop, double MiddleBottom, int ResultsAt = PaneSplits.ResultsRight,
-    double CompactValue = 0, double CaliberValue = 0, double ProjectileValue = 0, double PropellantValue = 0)
+    double CompactValue = 0, double CaliberValue = 0, double ProjectileValue = 0, double PropellantValue = 0,
+    string? Arrangement = null, IReadOnlyDictionary<string, double>? PanelWidths = null,
+    IReadOnlyDictionary<string, double>? PanelHeights = null)
 {
     /// <summary>Where the results column sits: first, after the caliber + drawing column, or last (GRT's place).</summary>
     public const int ResultsLeft = 0, ResultsMiddle = 1, ResultsRight = 2;
@@ -38,8 +41,14 @@ public sealed record PaneSplits(double Compact, double Left, double Middle, doub
             {
                 CompactValue = Width(s.CompactValue), CaliberValue = Width(s.CaliberValue),
                 ProjectileValue = Width(s.ProjectileValue), PropellantValue = Width(s.PropellantValue),
+                Arrangement = PaneArrangement.IsValid(s.Arrangement) ? s.Arrangement : null,
+                PanelWidths = CheckedWeights(s.PanelWidths), PanelHeights = CheckedWeights(s.PanelHeights),
             }
             : Default;
+
+    static IReadOnlyDictionary<string, double>? CheckedWeights(IReadOnlyDictionary<string, double>? weights) =>
+        weights is null ? null : weights.Where(p => p.Key.Length == 1 && "CADPFR".Contains(p.Key[0]) &&
+            double.IsFinite(p.Value) && p.Value > 0).ToDictionary(p => p.Key, p => p.Value);
 
     static double Width(double v) => double.IsFinite(v) && v > 0 ? v : 0;
 

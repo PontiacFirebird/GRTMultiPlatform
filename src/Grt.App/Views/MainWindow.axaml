@@ -152,6 +152,6 @@
         </DataTemplate>
       </TabControl.ItemTemplate>
     </TabControl>
-    <v:DocumentHost x:Name="Documents" Tabs="{Binding Tabs}" Selected="{Binding Selected}" />
+    <v:DocumentHost x:Name="Documents" Tabs="{Binding Tabs}" Selected="{Binding Selected}" MoveWindows="{Binding MoveWindows}" />
   </DockPanel>
 </Window>

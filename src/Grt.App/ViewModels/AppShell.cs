@@ -217,11 +217,11 @@ public sealed partial class AppShell : ObservableObject
     /// <summary>View ▸ Show property fields ▸ in Expert mode and in compact: each mode keeps its own panels (GRT's
     /// ViewFieldArrangement / ViewFieldArrangementCompact). For every tab and kept in the session.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShownPanels))]
+    [NotifyPropertyChangedFor(nameof(ShownPanels), nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
     Panels _expertPanels = Panels.ExpertLayout;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShownPanels))]
+    [NotifyPropertyChangedFor(nameof(ShownPanels), nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
     Panels _compactPanels = Panels.CompactLayout;
 
     partial void OnExpertPanelsChanged(Panels value) => PushPanels();
@@ -242,17 +242,40 @@ public sealed partial class AppShell : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
     PaneSplits _compactSplits = PaneSplits.Default;
 
-    /// <summary>View ▸ Results & diagram ▸ Column (ours): the radio marks for the current mode.</summary>
-    public bool IsResultsLeft => ShownSplits.ResultsAt == PaneSplits.ResultsLeft;
-    public bool IsResultsMiddle => ShownSplits.ResultsAt == PaneSplits.ResultsMiddle;
-    public bool IsResultsRight => ShownSplits.ResultsAt == PaneSplits.ResultsRight;
+    /// <summary>View ▸ Results & diagram ▸ Column: the radio marks for the current mode.</summary>
+    public bool IsResultsLeft => ResultsPosition == PaneSplits.ResultsLeft;
+    public bool IsResultsMiddle => ResultsPosition == PaneSplits.ResultsMiddle;
+    public bool IsResultsRight => ResultsPosition == PaneSplits.ResultsRight;
 
-    /// <summary>View ▸ Results & diagram ▸ Column: the current mode's results column moves; the widths stay with their columns,
-    /// View ▸ Reset Window Positions puts it back on the right.</summary>
+    int ResultsPosition
+    {
+        get
+        {
+            if (ShownSplits.Arrangement is not { } arrangement) return ShownSplits.ResultsAt;
+            var columns = arrangement.Split('|').Where(c => c.Contains(PaneArrangement.Results) || c.Any(id => ShownPanels.HasFlag(PanelFor(id)))).ToArray();
+            if (columns.Length == 1) return ShownSplits.ResultsAt;
+            var index = Array.FindIndex(columns, c => c.Contains(PaneArrangement.Results));
+            return index == 0 ? PaneSplits.ResultsLeft : index == columns.Length - 1 ? PaneSplits.ResultsRight : PaneSplits.ResultsMiddle;
+        }
+    }
+
+    static Panels PanelFor(char id) => id switch
+    {
+        PaneArrangement.Compact => Panels.Compact,
+        PaneArrangement.Caliber => Panels.Caliber,
+        PaneArrangement.Drawing => Panels.Drawing,
+        PaneArrangement.Projectile => Panels.Projectile,
+        PaneArrangement.Propellant => Panels.Propellant,
+        PaneArrangement.Results => Panels.Results,
+        _ => Panels.None,
+    };
+
+    /// <summary>View ▸ Results & diagram ▸ Column: move results without changing the other panels.</summary>
     public void PlaceResults(int at)
     {
         if (at is < PaneSplits.ResultsLeft or > PaneSplits.ResultsRight) return;
-        KeepSplits(ShownSplits with { ResultsAt = at });
+        var sizes = ShownSplits;
+        KeepSplits(sizes with { ResultsAt = at, Arrangement = sizes.Arrangement is { } a ? PaneArrangement.PlaceResults(a, at) : null });
     }
 
     partial void OnExpertSplitsChanged(PaneSplits value) => PushPanels();

@@ -28,6 +28,15 @@ public sealed class DocumentHost : Panel
     public static readonly StyledProperty<DocumentViewModel?> SelectedProperty =
         AvaloniaProperty.Register<DocumentHost, DocumentViewModel?>(nameof(Selected));
 
+    public static readonly StyledProperty<bool> MoveWindowsProperty =
+        AvaloniaProperty.Register<DocumentHost, bool>(nameof(MoveWindows));
+
+    public bool MoveWindows
+    {
+        get => GetValue(MoveWindowsProperty);
+        set => SetValue(MoveWindowsProperty, value);
+    }
+
     readonly Dictionary<DocumentViewModel, DocumentView> _views = new();
     /// <summary>The tabs with a live view, least recently shown first.</summary>
     readonly List<DocumentViewModel> _recent = new();
@@ -62,6 +71,8 @@ public sealed class DocumentHost : Panel
             Sync();
         }
         else if (change.Property == SelectedProperty) Show();
+        else if (change.Property == MoveWindowsProperty)
+            foreach (var view in _views.Values) view.MoveWindows = MoveWindows;
     }
 
     void OnTabsChanged(object? sender, NotifyCollectionChangedEventArgs e) => Sync();
@@ -91,7 +102,7 @@ public sealed class DocumentHost : Panel
             if (!_views.ContainsKey(selected))
             {
                 while (_views.Count >= LiveViews) Drop(_recent[0]);
-                var view = new DocumentView { DataContext = selected };
+                var view = new DocumentView { DataContext = selected, MoveWindows = MoveWindows };
                 _views[selected] = view;
                 Children.Add(view);
             }
