@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 1.1.68 (2026-12-30)
+## 1.1.67.1 (2026-12-30)
 
 - New: **View ▸ Move Windows** lets you drag the main window's panels, the Inspector and the toolbar sections to new places; unchecking it locks them. A docked Inspector can be widened up to the whole toolbar. **Reset Window Positions** restores the original layout.
 - New: **View ▸ Show file location** shows or hides the file path below the tabs.
