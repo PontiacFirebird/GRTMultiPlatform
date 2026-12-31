@@ -21,6 +21,9 @@ build="$(git -C "$root" rev-list --count HEAD)"
 out="$root/dist/grtmultiplatform/$ver"
 mkdir -p "$out"
 if [ $# -gt 0 ]; then rids=("$@"); else rids=(win-x64 osx-arm64 osx-x64 linux-x64); fi
+# The .NET runtime bundled into each zip: the newest 8.0 patch, not the one the SDK knows (8.0.33 had a CVE).
+# 8.0.34 is .NET 8's last patch. Its runtime packs come from NuGet like any package.
+net_runtime="${NET_RUNTIME:-8.0.34}"
 
 for rid in "${rids[@]}"; do
   case "$rid" in win-x64|osx-arm64|osx-x64|linux-x64) ;; *) echo "unknown rid $rid" >&2; exit 1 ;; esac
@@ -28,7 +31,7 @@ for rid in "${rids[@]}"; do
   stage="$out/stage-$rid"
   rm -rf "${pub:?}" "${stage:?}"
   dotnet publish "$root/src/Grt.App/Grt.App.csproj" -c Release -r "$rid" --self-contained \
-    -p:DebugType=none -o "$pub" >"$out/publish-$rid.log" || { tail -20 "$out/publish-$rid.log" >&2; exit 1; }
+    -p:RuntimeFrameworkVersion="$net_runtime" -p:DebugType=none -o "$pub" >"$out/publish-$rid.log" || { tail -20 "$out/publish-$rid.log" >&2; exit 1; }
   cp -R "$root/bundled-database" "$pub/Database"   # beside the program; inside the .app on macOS (signed with it)
   app="$stage/GRTMultiPlatform"
   mkdir -p "$app/plugins" "$app/Loads"   # Loads: where the Open/Save dialogs start (#8)
