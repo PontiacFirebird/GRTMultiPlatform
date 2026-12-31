@@ -1,0 +1,64 @@
+name: Build fork zips
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.100
+
+      - name: Read version
+        id: version
+        run: echo "version=$(dotnet msbuild src/Grt.App/Grt.App.csproj -getProperty:Version)" >> "$GITHUB_OUTPUT"
+
+      - name: Build fork zips
+        run: python3 build-fork-zips.py
+
+      - name: Upload fork zips
+        uses: actions/upload-artifact@v4
+        with:
+          name: GRTMultiPlatform-fork-zips
+          path: dist/grtmultiplatform/
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download fork zips
+        uses: actions/download-artifact@v4
+        with:
+          name: GRTMultiPlatform-fork-zips
+          path: dist/grtmultiplatform
+
+      - name: Create latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "dist/grtmultiplatform/$VERSION/"*.zip \
+            --title "GRTMultiPlatform $VERSION" \
+            --generate-notes \
+            --latest \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA"
