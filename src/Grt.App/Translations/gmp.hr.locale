@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Spremi sliku grupe kao…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="trenutni prikaz &amp; zumiranje (izrezano) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="trenutno zumiranje ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Dodaj u razvoj hitaca" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Svi baruti" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Vrijeme vođenja zrna (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT nije valjan: početni tlak veći je od 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Vrijeme u cijevi (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Odbaci rezultate u kojima je tlak" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Odbaci rezultate u kojima je brzina" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Odbaci rezultate u kojima je izgorjeli barut" edited="false" />
- <constant name="GMP_Synth.kFind" value="Pronađi" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="spremno (baruta: {0})" edited="false" />
  <constant name="GMP_Synth.kFinished" value="dovršeno: pronađeno {0}, odbačeno {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="Dod_aj u zalihu" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Ova zaliha je prazna. Dodajte barute na kartici „Zaliha baruta”." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nije pronađeno u bazama podataka: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Naziv zalihe" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Zaliha s nazivom „{0}” već postoji." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Ukloni iz zalihe" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="nevažeće" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Dijagram uživo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Vrijednost baruta iz punjenja" edited="false" />
  <constant name="GMP_Synth.kLv" value="Omjer punjenja (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Pretraženi proizvođači: {0} od {1}, prema označenima u filtru Proizvođač u Bazi podataka baruta." edited="false" />
  <constant name="GMP_Synth.kMany" value="Pozor, odabrano je više od {0} unosa. Obrada može trajati vrlo dugo." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Ručno: koristi sve barute iz moje zalihe" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Traži slične barute" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Moja zaliha baruta" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volumen ležišta metka nije valjan (izračunava se automatski); provjerite volumen i duljinu čahure, duljinu i donji dio zrna, dubinu usađivanja i ukupnu duljinu" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nema baruta za korištenje. Odaberite ih na kartici „Prema podacima o barutu”." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Postavite barem jedan cilj: tlak, brzinu, BT ili BLT, i s min i s max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Otvori konfiguraciju…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Baruti za razvoj" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Tlak (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} od {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Raspon" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="samo moji vlastiti" edited="false" />
  <constant name="GMP_Synth.kStart" value="Pokreni sintezu…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Prema podacima o barutu" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Zaliha baruta" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Rezultati sinteze" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Prema razvoju hitaca" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cilj" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametarsko pretraživanje baruta" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerancija (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Baruti koji će se koristiti" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Brzina (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Izgorjelo na ustima cijevi, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Vrijeme vođenja zrna od 10%25 Pmax (BLT)" edited="false" />

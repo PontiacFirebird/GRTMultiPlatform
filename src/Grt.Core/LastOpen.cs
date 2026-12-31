@@ -19,7 +19,7 @@ namespace Grt.Core;
 /// lists of the result values (GRT's ViewResultsTitleSummaryConfig / ViewResultsValueConfig; missing → GRT's default);
 /// Extras ▸ Parametric powder search's settings without the shot list (GRT's FindPropellantViaData* /
 /// FindPropellantViaSynthesis* prefs; missing → PowderSearchConfig.Default) and Live diagram (GRT's
-/// FindPropellantLiveDia; missing → off); File ▸ Export results-diagram as picture's output, width and height (GRT's
+/// FindPropellantLiveDia; missing → off) and whether it uses the whole inventory (ours: PowderSearchManual; missing → the search); File ▸ Export results-diagram as picture's output, width and height (GRT's
 /// ExportDiagramWinImageType / Width / Height; missing → 0, 1400, 650); File ▸ Export simulation results as..'s settings
 /// (GRT's ExportResultsWinConfig; missing → ExportResultsConfig.Default) and the drawing image export window's
 /// settings (GRT's ExportDrawingWin prefs; missing → ExportDrawingConfig's defaults); the caliber and projectile lists'
@@ -88,7 +88,7 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     IReadOnlyList<string>? BallisticHiddenColumns = null, bool? ShotGroupDistanceImperial = null,
     bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null,
     bool? ShowFileLocation = null, int? InspectorToolbarPosition = null, double? InspectorToolbarWidth = null,
-    IReadOnlyList<string>? ToolbarGroupOrder = null)
+    IReadOnlyList<string>? ToolbarGroupOrder = null, bool? PowderSearchManual = null)
 {
     public static readonly LastOpen None = new([], 0);
 

@@ -47,12 +47,11 @@ public class PowderSynthesisWindowTests
             Assert.True(done());
         }
 
-        /// <summary>Finds every powder and puts them all on the shot list, with a pressure target.</summary>
+        /// <summary>Uses every powder, with a pressure target.</summary>
         public void Ready()
         {
+            _ = Vm.Inventory.AddAsync(Vm.Inventory.Listed.Select(c => c.Item));
             Vm.ToleranceText = "1000";
-            Get<Button>("FindButton").Command!.Execute(null);
-            foreach (var f in Vm.Found.ToList()) { Vm.SelectedFound = f; Vm.AddCommand.Execute(null); }
             Vm.P.Enabled = true;
             double bar = 54244 * UnitCatalog.Psi.Factor;
             Vm.P.TargetText = bar.ToString("0.###", CultureInfo.InvariantCulture);
@@ -69,12 +68,12 @@ public class PowderSynthesisWindowTests
     }
 
     [SampleAvaloniaFact]
-    public void Opens_ThreeTabs_TitleAndHelp()
+    public void Opens_FourTabs_TitleAndHelp()
     {
         using var fx = new Fx();
         Assert.Equal("Parametric powder search", fx.W.Title);
         var tabs = fx.Get<TabControl>("Tabs").Items.Cast<TabItem>().Select(t => t.Header).ToArray();
-        Assert.Equal(["Via powder data", "Via shot development", "Synthesis results"], tabs);
+        Assert.Equal(["Powder inventory", "Via powder data", "Via shot development", "Synthesis results"], tabs);
         Assert.Equal(Strings.Get("Synth_Start"), fx.Get<Button>("StartButton").Content);
         Assert.Equal("doku:ppsearch", Help.Topic(fx.W));
     }
@@ -139,11 +138,10 @@ public class PowderSynthesisWindowTests
     }
 
     [SampleAvaloniaFact]
-    public void FindAndStart_FillTheLists()
+    public void SearchAndStart_FillTheLists()
     {
         using var fx = new Fx();
         fx.Ready();
-        Assert.Single(fx.Get<ListBox>("FoundList").Items);
         Assert.Single(fx.Get<ListBox>("PowderList").Items);
 
         fx.Get<Button>("StartButton").Command!.Execute(null);
@@ -181,7 +179,7 @@ public class PowderSynthesisWindowTests
     {
         using var fx = new Fx();
         fx.Vm.P.Enabled = true;
-        fx.Get<TabControl>("Tabs").SelectedIndex = 1;   // the shot development tab
+        fx.Get<TabControl>("Tabs").SelectedIndex = 2;   // the shot development tab
         Dispatcher.UIThread.RunJobs();
         var box = Box(fx, "Synth_Target", fx.Vm.P.Label);
         box.Focus();
@@ -195,6 +193,8 @@ public class PowderSynthesisWindowTests
     public void Tolerance_Enter_CommitsTheValue()
     {
         using var fx = new Fx();
+        fx.Get<TabControl>("Tabs").SelectedIndex = 1;   // the powder data tab
+        Dispatcher.UIThread.RunJobs();
         var box = Box(fx, "", Strings.Get("Synth_Tolerance"));
         box.Focus();
         box.Text = "777";
@@ -209,7 +209,7 @@ public class PowderSynthesisWindowTests
     {
         using var fx = new Fx();
         fx.Vm.P.Enabled = true;
-        fx.Get<TabControl>("Tabs").SelectedIndex = 1;   // the shot development tab
+        fx.Get<TabControl>("Tabs").SelectedIndex = 2;   // the shot development tab
         Dispatcher.UIThread.RunJobs();
         var box = Box(fx, "Synth_Min", fx.Vm.P.Label);
         box.Focus();

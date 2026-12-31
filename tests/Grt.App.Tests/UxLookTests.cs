@@ -64,7 +64,7 @@ public sealed class UxLookTests : IDisposable
         { nameof(BlackPowderWindow), 633 }, { nameof(ChronoVsSimWindow), 820 }, { nameof(FindReplaceWindow), 460 },
         { nameof(LadderStepsWindow), 460 }, { nameof(ObtWindow), 720 }, { nameof(PowderMassWindow), 620 },
         { nameof(PtWindow), 620 }, { nameof(TailWindow), 900 }, { nameof(UnitConverterWindow), 480 },
-        { nameof(PowderSynthesisWindow), 799 }, { nameof(UbcsWindow), 1250 },
+        { nameof(PowderSynthesisWindow), 1000 }, { nameof(UbcsWindow), 1250 },
     };
 
     [AvaloniaTheory]
@@ -85,7 +85,7 @@ public sealed class UxLookTests : IDisposable
         { nameof(PageEditWindow), 820, 720, 300 }, { nameof(NotePreviewWindow), 700, 600, 300 },
         { nameof(ShotNoteEditWindow), 620, 400, 360 }, { nameof(CartridgeDrawingWindow), 600, 800, 200 },
         { nameof(ReportWindow), 980, 760, 300 }, { nameof(CartridgeDesignerWindow), 1280, 860, 700 },
-        { nameof(PowderSynthesisWindow), 799, 726, 799 }, { nameof(AppearanceWindow), 560, 600, 420 },
+        { nameof(PowderSynthesisWindow), 1000, 800, 799 }, { nameof(AppearanceWindow), 560, 600, 420 },
         { nameof(LeakageWindow), 900, 640, 640 },
     };
 

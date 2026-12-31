@@ -10,6 +10,6 @@ A good powder model needs real data from the maker: closed-vessel measurements a
 
   * **Add a powder of your own** to the user database (**Extras ▸ Propellant database**, tab **User Database**, **New** or **Copy**). Start from a powder with a similar burn rate; the [[en:doku:burnratechart|burn rate chart]] helps you pick one.
   * **Calibrate it to your shots** with **Extras ▸ Powder Calibration…**. This is described in [[en:faq:faq-propellant-modeling|Calibrate a powder model with your own measurements]].
-  * **Search for a similar powder** with **Extras ▸ Parametric powder search** ([[en:doku:ppsearch|Parametric powder search]]).
+  * **Search for a similar powder** with **Extras ▸ Parametric powder search** ([[en:doku:ppsearch|Parametric powder search]]). It searches the powders of your powder inventory, so add those you can get there first.
 
 A model that you build yourself is only as good as your measurements. Treat the first results with great care and work up from a low charge.

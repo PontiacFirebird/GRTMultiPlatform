@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Zapisz obraz skupienia jako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="bieżący widok &amp; powiększenie (przycięte) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="bieżące powiększenie ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Dodaj do rozwoju strzału" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Wszystkie prochy" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Czas przebiegu pocisku do pól (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT jest nieprawidłowe: ciśnienie początkowe przekracza 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Czas przebiegu pocisku (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Odrzuć wyniki, gdy ciśnienie jest" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Odrzuć wyniki, gdy prędkość jest" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Odrzuć wyniki, gdy spalony proch jest" edited="false" />
- <constant name="GMP_Synth.kFind" value="Znajdź" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="gotowe (prochów: {0})" edited="false" />
  <constant name="GMP_Synth.kFinished" value="zakończono: znaleziono {0}, odrzucono {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Dodaj do zapasu" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Ten zapas jest pusty. Dodaj prochy na karcie „Zapas prochów”." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nie znaleziono w bazach danych: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Nazwa zapasu" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Zapas o nazwie „{0}” już istnieje." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Usuń z zapasu" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="nieprawidłowe" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagram na żywo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Wartość prochu elaboracji" edited="false" />
  <constant name="GMP_Synth.kLv" value="Współczynnik wypełnienia (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Przeszukiwani producenci: {0} z {1}, zgodnie z zaznaczeniem w filtrze Producent w Bazie prochów." edited="false" />
  <constant name="GMP_Synth.kMany" value="Uwaga, wybrano ponad {0} wpisów. Przetwarzanie może trwać bardzo długo." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks." edited="false" />
  <constant name="GMP_Synth.kMin" value="min." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Ręcznie: użyj wszystkich prochów z mojego zapasu" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Szukaj podobnych prochów" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mój zapas prochów" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Objętość komory jest nieprawidłowa (obliczana automatycznie); sprawdź objętość i długość łuski, długość i część denną pocisku, głębokość osadzenia oraz długość całkowitą" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nie ma prochów do użycia. Wybierz je na karcie „Wg danych prochu”." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Ustaw co najmniej jeden cel: ciśnienie, prędkość, BT lub BLT, z min i max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Otwórz konfigurację…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Prochy do opracowania" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Ciśnienie (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} z {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Zakres" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="tylko moje własne" edited="false" />
  <constant name="GMP_Synth.kStart" value="Rozpocznij syntezę…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Wg danych prochu" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Zapas prochów" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Wyniki syntezy" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Wg rozwoju strzału" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cel" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametryczne wyszukiwanie prochu" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerancja (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Prochy, które zostaną użyte" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Prędkość (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Wypalone przy wylocie, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Czas przebiegu pocisku od 10%25 Pmax (BLT)" edited="false" />

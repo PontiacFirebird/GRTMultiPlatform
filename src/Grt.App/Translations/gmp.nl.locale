@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Groepsafbeelding opslaan als…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="huidige weergave &amp; zoom (bijgesneden) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="huidige zoom ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Aan schotontwikkeling toevoegen" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Alle kruitsoorten" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Kogeldoorlooptijd (KDT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="KDT is ongeldig: de begindruk ligt boven 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Looptijd (LT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Resultaten weglaten waar de druk" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Resultaten weglaten waar de snelheid" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Resultaten weglaten waar verbrand kruit" edited="false" />
- <constant name="GMP_Synth.kFind" value="Zoeken" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="gereed ({0} kruitsoorten)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="voltooid: {0} gevonden, {1} verworpen" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Toevoegen aan voorraad" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Deze voorraad is leeg. Voeg kruitsoorten toe op het tabblad &quot;Kruitvoorraad&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Niet gevonden in de databases: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Naam van de voorraad" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Er is al een voorraad met de naam &quot;{0}&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="Ve_rwijderen uit voorraad" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="ongeldig" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Live diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Waarde van het kruit van de lading" edited="false" />
  <constant name="GMP_Synth.kLv" value="Laadratio (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Doorzochte fabrikanten: {0} van {1}, zoals aangevinkt in het Fabrikant-filter van de Kruitdatabase." edited="false" />
  <constant name="GMP_Synth.kMany" value="Opgelet, er zijn meer dan {0} items geselecteerd. De verwerking kan zeer lang duren." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Handmatig: alle kruitsoorten uit mijn voorraad gebruiken" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Vergelijkbare kruitsoorten zoeken" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mijn kruitvoorraad" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volume van de verbrandingskamer is ongeldig (automatisch berekend); controleer hulsvolume en -lengte, kogellengte en -staart, zetdiepte en totale lengte" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Er zijn geen kruitsoorten om te gebruiken. Kies ze op het tabblad &quot;Via kruitgegevens&quot;." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Stel ten minste één doel in: druk, snelheid, LT of KDT, met zowel een min als een max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Configuratie openen…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Te ontwikkelen kruitsoorten" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Druk (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} van {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Bereik" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="alleen eigen" edited="false" />
  <constant name="GMP_Synth.kStart" value="Synthese starten…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Via kruitgegevens" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Kruitvoorraad" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Syntheseresultaten" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Via schotontwikkeling" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Doel" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrisch kruit zoeken" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerantie (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Kruitsoorten die worden gebruikt" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Snelheid (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Verbrand bij monding, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Kogeldoorlooptijd vanaf 10%25 Pmax (BLT)" edited="false" />

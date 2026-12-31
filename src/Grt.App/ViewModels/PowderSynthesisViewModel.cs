@@ -16,6 +16,9 @@ namespace Grt.App.ViewModels;
 /// <summary>A powder on one of the window's lists.</summary>
 public sealed record PowderItem(PowderRow Row)
 {
+    public string Maker => Row.Info.Maker;
+    public string Name => Row.Info.Name;
+    public string LotId => Row.Info.LotId;
     public string Text => string.Join(" ", new[] { Row.Info.Maker, Row.Info.Name, Row.Info.LotId }.Where(s => s.Length > 0));
 }
 
@@ -124,15 +127,18 @@ public sealed partial class SynthFilterRow(string label, bool hasMax) : Observab
 }
 
 /// <summary>Powder search's settings, shared by its windows and kept in the session file (GRT keeps them as prefs):
-/// the window's values without the shot list (null → GRT's defaults) and Live diagram.</summary>
+/// the window's values without the powder list (null → GRT's defaults), Live diagram, and ours: whether the whole
+/// inventory is used, and the inventories (kept in a file of their own).</summary>
 public sealed class PowderSynthesisPrefs
 {
     public PowderSearchConfig? Config { get; set; }
     public bool LiveDiagram { get; set; }
+    public bool Manual { get; set; }
+    public PowderInventoryStore Inventories { get; init; } = new(Strings.Get("Synth_MyInventory"));
 }
 
-/// <summary>GRT's PropellantSynthesisWin: find powders near the load's by a Vieille
-/// factor, then search each one's charge to the targets. Works on a copy of the load taken when it opens; the load
+/// <summary>GRT's PropellantSynthesisWin: take the powders of an inventory, all or those near the
+/// load's by a Vieille factor, then search each one's charge to the targets. Works on a copy of the load taken when it opens; the load
 /// itself is never changed.</summary>
 public sealed partial class PowderSynthesisViewModel : ObservableObject
 {
@@ -150,7 +156,6 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     /// <summary>The app's units when the window opened or <see cref="RefreshUnits"/> last ran.</summary>
     UnitSet _units;
     readonly LoadDocument _copy;
-    readonly IReadOnlyList<PowderRow> _rows;
     readonly IDialogs _dialogs;
     readonly BurnRatePropellant _own;
     readonly bool _shotshell;
@@ -165,7 +170,7 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     public PowderSynthesisViewModel(LoadDocument doc, Func<UnitSet> units, Settings settings, IReadOnlyList<PowderRow> rows,
         IDialogs dialogs, PowderSynthesisPrefs? prefs = null)
     {
-        (_unitsSource, _settings, _rows, _dialogs, _prefs) = (units, settings, rows, dialogs, prefs ?? new());
+        (_unitsSource, _settings, _dialogs, _prefs) = (units, settings, dialogs, prefs ?? new());
         _units = units();
         ModelLabel = ResultView.ModelText(settings);
         _load = doc.Snapshot();
@@ -183,20 +188,22 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
         Bt = new(Strings.Get("Synth_Bt"), null);
         Blt = new(Strings.Get("Synth_Blt"), null);
 
-        FindCommand = new RelayCommand(Find, () => Number(ToleranceText) is >= 0);
-        AddCommand = new RelayCommand(Add, () => SelectedFound != null);
-        DeleteCommand = new RelayCommand(() => Powders.Remove(SelectedPowder!), () => SelectedPowder != null && !Busy);
+        Inventory = new(rows, _prefs.Inventories, dialogs);
+        Inventory.ItemsChanged += RefreshPowders;
         StartCommand = new AsyncRelayCommand(StartAsync, AsyncRelayCommandOptions.AllowConcurrentExecutions);
 
         Filters = [Filter("Synth_FilterP", P), Filter("Synth_FilterV", V), Filter("Synth_FilterBT", Bt), Filter("Synth_FilterBLT", Blt),
             Filter("Synth_FilterLV", null), Filter("Synth_FilterZ", null, hasMax: false)];
         if (_prefs.Config is { } kept) Apply(kept);
+        _manual = _prefs.Manual;
+        _ready = true;
+        RefreshPowders();
         PropertyChanged += (_, _) => Remember();
         foreach (var row in new[] { P, V, Bt, Blt }) row.PropertyChanged += (_, _) => Remember();
         foreach (var row in Filters) row.PropertyChanged += (_, _) => Remember();
     }
 
-    /// <summary>Keeps the values for the next window and the next start, as GRT's prefs do (no shot list).</summary>
+    /// <summary>Keeps the values for the next window and the next start, as GRT's prefs do (no powder list).</summary>
     void Remember() => _prefs.Config = ToConfig() with { Powders = [] };
 
     SynthReportHeader Header(UnitSet units)
@@ -254,8 +261,13 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     [ObservableProperty, NotifyPropertyChangedFor(nameof(RangeIndex))] PowderRange _range = PowderRange.Both;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(SourceIndex))] PowderSource _source = PowderSource.All;
     [ObservableProperty] string _toleranceText = "50";
-    [ObservableProperty] string _findStatus = "";
-    [ObservableProperty] PowderItem? _selectedFound;
+
+    /// <summary>Every powder of the inventory is used, without a search.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsSearch))] bool _manual;
+    public bool IsSearch { get => !Manual; set => Manual = !value; }
+
+    /// <summary>The powders the user has.</summary>
+    public PowderInventoryViewModel Inventory { get; }
 
     /// <summary>The combo boxes' indexes: factor Brp/Bp/Br, range both/above/below, source all/DB/user.</summary>
     public int FactorIndex { get => (int)Factor; set => Factor = (PowderFactor)value; }
@@ -265,68 +277,51 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     /// <summary>The load powder's value of the chosen factor.</summary>
     public string LoadFactorText => Value(_own, Factor).ToString("0.0000", Inv);
 
-    public ObservableCollection<PowderItem> Found { get; } = new();
-    public IRelayCommand FindCommand { get; }
-    public IRelayCommand AddCommand { get; }
-
-    partial void OnToleranceTextChanged(string value) => FindCommand.NotifyCanExecuteChanged();
-    partial void OnSelectedFoundChanged(PowderItem? value) => AddCommand.NotifyCanExecuteChanged();
+    partial void OnFactorChanged(PowderFactor value) => RefreshPowders();
+    partial void OnRangeChanged(PowderRange value) => RefreshPowders();
+    partial void OnSourceChanged(PowderSource value) => RefreshPowders();
+    partial void OnToleranceTextChanged(string value) => RefreshPowders();
+    partial void OnManualChanged(bool value)
+    {
+        _prefs.Manual = value;
+        RefreshPowders();
+    }
 
     static double Value(BurnRatePropellant p, PowderFactor f) => new PowderRow(p, false, _ => "").Factor(f);
 
-    void Find()
+    /// <summary>The powders the synthesis will use, by manufacturer: the whole inventory, or those of it the search finds.
+    /// They follow every setting at once.</summary>
+    public ObservableCollection<PowderItem> Powders { get; } = new();
+
+    /// <summary>"Powders that will be used: 12", for the shot development tab.</summary>
+    public string PowdersText => Strings.Get("Synth_Used") + ": " + Powders.Count;
+
+    /// <summary>Why the list is empty when the inventory is the reason; else empty.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasEmptyText))] string _emptyText = "";
+    public bool HasEmptyText => EmptyText.Length > 0;
+
+    // false while the window is made or a configuration fills it: the list is then made once, at the end
+    bool _ready;
+
+    /// <summary>Works out <see cref="Powders"/> again.</summary>
+    void RefreshPowders()
     {
-        if (Number(ToleranceText) is not { } t) return;
-        Found.Clear();
-        foreach (var r in PowderSearch.Find(Searched(), Factor, Value(_own, Factor), t, Range, Source)) Found.Add(new(r));
-        FindStatus = Strings.Format("Synth_FindStatus", Found.Count);
+        if (!_ready) return;
+        IReadOnlyList<PowderRow> rows = Inventory.Items.Select(i => i.Row).ToList();   // by manufacturer already
+        if (!Manual)
+            rows = Number(ToleranceText) is >= 0 and var t ? PowderSearch.Find(rows, Factor, Value(_own, Factor), t, Range, Source) : [];
+        EmptyText = Inventory.IsEmpty ? Strings.Get("Synth_InvEmpty") : "";
+        if (rows.SequenceEqual(Powders.Select(p => p.Row), ReferenceEqualityComparer.Instance)) return;
+        Powders.Clear();
+        foreach (var r in rows) Powders.Add(new(r));
+        OnPropertyChanged(nameof(PowdersText));
     }
 
-    // The search goes over the manufacturers the user has; which those are is set in one place,
-    // the Propellant Database's Manufacturer filter.
-
-    /// <summary>The database filters as left in this run (and the last one, with the database windows' "Remember my
-    /// settings"); the Propellant Database's Manufacturer filter limits the powders <see cref="FindCommand"/> searches.
-    /// Null: every manufacturer.</summary>
-    public DbFilterPrefs? DbFilters
+    /// <summary>The window closed: a running search stops and the shared inventories let go of it.</summary>
+    public void Closed()
     {
-        get => _dbFilters;
-        init { _dbFilters = value; ShowMakers(); }
-    }
-    readonly DbFilterPrefs? _dbFilters;
-
-    /// <summary>Where the Propellant Database keeps its Manufacturer filter (its table and the filter's header).</summary>
-    public const string MakerFilterKey = "propellant.Db_Col_Maker";
-
-    /// <summary>A manufacturer as the database filter groups it: whatever its case.</summary>
-    static string MakerKey(PowderRow r) => r.Info.Maker.Trim().ToUpperInvariant();
-
-    IReadOnlyCollection<string> MakersOff() => _dbFilters?.Get(MakerFilterKey) is { Count: > 0 } off
-        ? off.ToHashSet(StringComparer.Ordinal) : [];
-
-    /// <summary>The powders to search: those of the manufacturers ticked in the Propellant Database.</summary>
-    IReadOnlyList<PowderRow> Searched()
-    {
-        ShowMakers();
-        var off = MakersOff();
-        return off.Count == 0 ? _rows : _rows.Where(r => !off.Contains(MakerKey(r))).ToList();
-    }
-
-    /// <summary>"Manufacturers searched: 5 of 17 …" while the Propellant Database's filter leaves some out; else empty.</summary>
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasMakersText))] string _makersText = "";
-    public bool HasMakersText => MakersText.Length > 0;
-
-    void ShowMakers()
-    {
-        var off = MakersOff();
-        var all = _rows.Select(MakerKey).Distinct().ToList();
-        var left = all.Count(m => !off.Contains(m));
-        MakersText = left < all.Count ? Strings.Format("Synth_MakersFiltered", left, all.Count) : "";
-    }
-
-    void Add()
-    {
-        if (SelectedFound is { } f && Powders.All(p => !ReferenceEquals(p.Row, f.Row))) Powders.Add(f);
+        Cancel();
+        Inventory.Detach();
     }
 
     // ---- via shot development ----
@@ -341,9 +336,6 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     [ObservableProperty] bool _zEnabled;
     [ObservableProperty] string _zMinText = "";
 
-    public ObservableCollection<PowderItem> Powders { get; } = new();
-    [ObservableProperty] PowderItem? _selectedPowder;
-    public IRelayCommand DeleteCommand { get; }
     public IAsyncRelayCommand StartCommand { get; }
 
     [ObservableProperty, NotifyPropertyChangedFor(nameof(StartCaption))] bool _busy;
@@ -355,9 +347,6 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
 
     /// <summary>Stops a running search (the window is closing).</summary>
     public void Cancel() => _cts?.Cancel();
-
-    partial void OnSelectedPowderChanged(PowderItem? value) => DeleteCommand.NotifyCanExecuteChanged();
-    partial void OnBusyChanged(bool value) => DeleteCommand.NotifyCanExecuteChanged();
 
     /// <summary>The rows as the engine takes them (engine units, Lv as a fraction); disabled rows are not set.</summary>
     public SynthTargets Targets() => new(P.Band(), V.Band(), Bt.Band(), Blt.Band(),
@@ -372,7 +361,7 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
         var targets = Targets().Normalized();
         if (!targets.Any) { await _dialogs.ShowErrorAsync(Strings.Get("Synth_NoTarget")); return; }
         var list = Powders.ToList();
-        if (list.Count == 0) return;
+        if (list.Count == 0) { await _dialogs.ShowErrorAsync(Strings.Get("Synth_NoPowders")); return; }
         if (list.Count > 20 && !await _dialogs.ConfirmAsync(Strings.Format("Synth_Many", list.Count / 20 * 20),
                 Strings.Get("Synth_Continue")))
             return;
@@ -399,7 +388,7 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
                 {
                     var load = PowderSynthesis.WithPropellant(_load, list[i].Row.Get);
                     var trial = LiveTrial(list[i].Text);
-                    r = await Task.Run(() => PowderSynthesis.Compute(load, settings, targets, cts.Token, trial), cts.Token);
+                    r = await Task.Run(() => PowderSynthesis.Compute(load, settings, targets, cts.Token, trial, filters), cts.Token);
                 }
                 catch (Exception e) when (e is not OperationCanceledException)
                 {
@@ -500,7 +489,11 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     // ---- results ----
 
     public ObservableCollection<SynthResultItem> Results { get; } = new();
-    [ObservableProperty] SynthSort _sortBy;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(SortText))] SynthSort _sortBy;
+
+    /// <summary>The sort button's text: the sort in use ("pressure ▲"), or "Sort by" while there is none.</summary>
+    public string SortText => Strings.Get(SortBy == SynthSort.None ? "Synth_SortBy" : "Synth_Sort" + SortBy);
+
     [ObservableProperty] SynthResultItem? _selectedResult;
 
     partial void OnSortByChanged(SynthSort value)
@@ -582,17 +575,18 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     /// <summary>GRT's result_sortby keys, in <see cref="SynthSort"/> order.</summary>
     static readonly string[] SortKeys = ["", "p_up", "p_down", "v_up", "v_down", "bt_up", "bt_down", "blt_up", "blt_down"];
 
-    /// <summary>The window's settings and shot list as the configuration file keeps them.</summary>
+    /// <summary>The window's settings and the powders used, as the configuration file keeps them.</summary>
     public PowderSearchConfig ToConfig() => new(Source, Range, Factor, Number(ToleranceText) ?? 0,
         P.Config(), V.Config(), Bt.Config(), Blt.Config(),
         LvEnabled, Number(LvMinText) ?? 0, Number(LvMaxText) ?? 0, ZEnabled, Number(ZMinText) ?? 0,
         CurrentFilters(), SortKeys[(int)SortBy],
-        Powders.Select(p => new PowderKey(p.Row.Info.Maker, p.Row.Info.Name, p.Row.Info.LotId)).ToList());
+        Powders.Select(Key).ToList());
 
-    /// <summary>Fills the window from a configuration. A shot-list powder found in neither database is left out (GRT
-    /// skips it silently); a DB powder wins over a user powder of the same name.</summary>
+    /// <summary>Sets the window's settings from a configuration; its powder list is <see cref="UsePowdersAsync"/>'s.</summary>
     public void Apply(PowderSearchConfig c)
     {
+        bool ready = _ready;
+        _ready = false;
         (Source, Range, Factor, ToleranceText) = (c.Source, c.Range, c.Factor, c.Tolerance.ToString("0.###", Inv));
         P.Apply(c.P); V.Apply(c.V); Bt.Apply(c.Bt); Blt.Apply(c.Blt);
         (LvEnabled, LvMinText, LvMaxText) = (c.LvEnabled, Text(c.LvMin), Text(c.LvMax));
@@ -601,18 +595,33 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
         bool[] boxes = [f.PMin, f.PMax, f.VMin, f.VMax, f.BtMin, f.BtMax, f.BltMin, f.BltMax, f.LvMin, f.LvMax, f.ZMin, false];
         for (int i = 0; i < Filters.Count; i++) (Filters[i].Min, Filters[i].Max) = (boxes[2 * i], boxes[2 * i + 1]);
         SortBy = Array.IndexOf(SortKeys, c.SortBy) is var s and > 0 ? (SynthSort)s : SynthSort.None;
-        Powders.Clear();
-        foreach (var key in c.Powders)
-            if (_rows.Where(r => r.Info.Maker == key.Maker && r.Info.Name == key.Name && r.Info.LotId == key.LotId)
-                    .OrderBy(r => r.User).FirstOrDefault() is { } row)
-                Powders.Add(new(row));
+        _ready = ready;
+        RefreshPowders();
+    }
+
+    static PowderKey Key(PowderItem p) => new(p.Maker, p.Name, p.LotId);
+
+    /// <summary>Uses a configuration's powder list: as the search when it finds just these (or the list is empty), else as
+    /// an inventory with them, named <paramref name="name"/>. The user's other inventories stay as they are.</summary>
+    async Task UsePowdersAsync(IReadOnlyList<PowderKey> powders, string name)
+    {
+        Manual = false;
+        if (powders.Count == 0 || powders.ToHashSet().SetEquals(Powders.Select(Key))) return;
+        if (await Inventory.UseAsync(name, powders)) Manual = true;
     }
 
     [RelayCommand]
     async Task OpenConfigAsync()
     {
         if (await _dialogs.OpenSearchConfigAsync() is not { } path) return;
-        try { Apply(PowderSearchConfig.Parse(await Task.Run(() => BoundedFile.ReadAllText(path)), ToConfig())); }
+        try
+        {
+            var current = ToConfig();
+            var c = PowderSearchConfig.Parse(await Task.Run(() => BoundedFile.ReadAllText(path)), current);
+            Apply(c);
+            if (!ReferenceEquals(c.Powders, current.Powders))   // a file without a list leaves the powders to the settings
+                await UsePowdersAsync(c.Powders, Path.GetFileNameWithoutExtension(path));
+        }
         catch (Exception e) when (e is FormatException or IOException or UnauthorizedAccessException)
         {
             await _dialogs.ShowErrorAsync(Strings.Format("Synth_ConfigError", path, e.Message));

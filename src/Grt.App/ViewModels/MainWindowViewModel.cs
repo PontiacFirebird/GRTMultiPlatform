@@ -660,6 +660,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             BallisticHiddenColumns: Ballistic.HiddenColumns.Count > 0 ? [.. Ballistic.HiddenColumns.Order(StringComparer.Ordinal)] : null,
             CalibrationFiles: Calibration.Files.Count > 0 ? Calibration.Files.ToList() : null, DbCaseVolume: DbApply.CaseVolume, DbProjectileLength: DbApply.ProjectileLength,
             PowderSearch: SynthPrefs.Config, PowderSearchLive: SynthPrefs.LiveDiagram ? true : null,
+            PowderSearchManual: SynthPrefs.Manual ? true : null,
             ExportDiagramType: ExportDiagram.Output, ExportDiagramWidth: ExportDiagram.Width, ExportDiagramHeight: ExportDiagram.Height,
             ExportResults: ExportResults, ExportDrawing: ExportDrawingPrefs.Shared.Config, DbColumns: DbColumnPrefs.All,
             ViewGuiTextSize: ViewLook.Current.Sizes.Gui, ViewDiagramTextSize: ViewLook.Current.Sizes.Diagram,
@@ -838,6 +839,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         DbEdit.On = session.DbEditOn == true;   // a database window turns it off on an encrypted .db
         SynthPrefs.Config = session.PowderSearch;
         SynthPrefs.LiveDiagram = session.PowderSearchLive ?? false;
+        SynthPrefs.Manual = session.PowderSearchManual ?? false;
         ExportDiagram.Load(session.ExportDiagramType, session.ExportDiagramWidth, session.ExportDiagramHeight);
         ExportResults = ExportResultsConfig.Valid(session.ExportResults);
         ExportDrawingPrefs.Shared.Config = session.ExportDrawing ?? new();

@@ -6,9 +6,29 @@
         xmlns:v="using:Grt.App.Views"
         x:Class="Grt.App.Views.PowderSynthesisWindow"
         x:DataType="vm:PowderSynthesisViewModel"
-        Title="{l:Str Synth_Title}" Width="{l:Scaled 799}" Height="{l:Scaled 726}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 600}"
+        Title="{l:Str Synth_Title}" Width="{l:Scaled 1000}" Height="{l:Scaled 800}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 600}"
         WindowStartupLocation="CenterOwner">
+  <Window.Resources>
+    <!-- a powder as GRT's window lists it: manufacturer, product, lot (its date) -->
+    <DataTemplate x:Key="PowderTemplate" x:DataType="vm:PowderItem">
+      <Grid ColumnDefinitions="2*,3*,2*">
+        <TextBlock Text="{Binding Maker}" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
+        <TextBlock Grid.Column="2" Text="{Binding LotId}" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
+      </Grid>
+    </DataTemplate>
+  </Window.Resources>
   <Window.Styles>
+    <Style Selector="ListBox.powders ListBoxItem">
+      <Setter Property="Padding" Value="8,3" />
+    </Style>
+    <Style Selector="Grid.columns">
+      <Setter Property="Margin" Value="8,6,8,3" />
+    </Style>
+    <Style Selector="Grid.columns > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
     <Style Selector="Grid.inputs > :is(Control)">
       <Setter Property="Margin" Value="4,3" />
       <Setter Property="VerticalAlignment" Value="Center" />
@@ -62,14 +82,82 @@
                 Click="OnClose" />
         <TextBlock Text="{Binding ProgressText}" VerticalAlignment="Center" Classes="derived" TextWrapping="Wrap" />
       </DockPanel>
-      <TabControl x:Name="Tabs">
-        <!-- Via powder data: powders whose Vieille factor lies near the load's -->
+      <TabControl x:Name="Tabs" SelectedIndex="1">
+        <!-- Powder inventory: every powder on the left, the user's own list on the right -->
+        <TabItem x:Name="InventoryTab" Header="{l:Str Synth_TabInventory}">
+          <Grid ColumnDefinitions="*,Auto,*" Margin="0,8,0,0" DataContext="{Binding Inventory}">
+            <DockPanel x:DataType="vm:PowderInventoryViewModel">
+              <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Height="{l:Scaled 32}">
+                <TextBlock Text="{l:Str Synth_AllPowders}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Listed.Count, StringFormat=({0})}" Classes="derived" VerticalAlignment="Center" />
+              </StackPanel>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,8,3*" Margin="0,4,0,0">
+                <ComboBox x:Name="MakerBox" AutomationProperties.Name="{l:Str Bnp1List_Maker}" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Makers}" SelectedIndex="{Binding MakerIndex}" />
+                <TextBox x:Name="PowderSearchBox" Grid.Column="2" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                         PlaceholderText="{l:Str BurnRate_Search}" AutomationProperties.Name="{l:Str BurnRate_Search}" />
+              </Grid>
+              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="20,2*,3*,2*">
+                <TextBlock Grid.Column="1" Text="{l:Str Bnp1List_Maker}" />
+                <TextBlock Grid.Column="2" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
+                <TextBlock Grid.Column="3" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+              </Grid>
+              <ListBox x:Name="AllList" Classes="powders" AutomationProperties.Name="{l:Str Synth_AllPowders}"
+                       ItemsSource="{Binding Listed}" SelectionMode="Multiple" DoubleTapped="OnAllDoubleTapped">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PowderChoice">
+                    <DockPanel>
+                      <Panel DockPanel.Dock="Left" Width="20">
+                        <Path Data="M0,5 L4,9 L11,0" Stroke="{DynamicResource GrtDerived}" StrokeThickness="2" IsVisible="{Binding InInventory}"
+                              HorizontalAlignment="Left" VerticalAlignment="Center" />
+                      </Panel>
+                      <ContentControl Content="{Binding Item}" ContentTemplate="{StaticResource PowderTemplate}"
+                                      HorizontalContentAlignment="Stretch" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+            <StackPanel Grid.Column="1" Margin="10,0" Spacing="8" VerticalAlignment="Center">
+              <Button x:Name="InvAddButton" Classes="dialog" Content="{l:Str Synth_InvAdd}" HorizontalAlignment="Stretch" Click="OnAddToInventory" />
+              <Button x:Name="InvRemoveButton" Classes="dialog" Content="{l:Str Synth_InvRemove}" HorizontalAlignment="Stretch" Click="OnRemoveFromInventory" />
+            </StackPanel>
+            <DockPanel Grid.Column="2" x:DataType="vm:PowderInventoryViewModel">
+              <DockPanel DockPanel.Dock="Top" Height="{l:Scaled 32}">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Items.Count, StringFormat=({0})}" Classes="derived"
+                           VerticalAlignment="Center" Margin="6,0,0,0" />
+                <ComboBox x:Name="InventoryBox" AutomationProperties.Name="{l:Str Synth_InvName}" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName, Mode=TwoWay}" />
+              </DockPanel>
+              <UniformGrid DockPanel.Dock="Top" Rows="1" ColumnSpacing="6" Height="{l:Scaled 32}" Margin="0,4,0,0">
+                <Button Content="{l:Str Look_New}" Command="{Binding NewCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Content="{l:Str Portable_Copy}" Command="{Binding CopyCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Content="{l:Str Look_Rename}" Command="{Binding RenameCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Content="{l:Str Look_Delete}" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              </UniformGrid>
+              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+                <TextBlock Text="{l:Str Bnp1List_Maker}" />
+                <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
+                <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+              </Grid>
+              <TextBlock DockPanel.Dock="Bottom" Text="{Binding MissingText}" IsVisible="{Binding HasMissing}" Classes="derived"
+                         TextWrapping="Wrap" Margin="0,6,0,0" />
+              <ListBox x:Name="InventoryList" Classes="powders" AutomationProperties.Name="{Binding SelectedName}"
+                       ItemsSource="{Binding Items}" ItemTemplate="{StaticResource PowderTemplate}" SelectionMode="Multiple"
+                       KeyDown="OnInventoryKey" />
+            </DockPanel>
+          </Grid>
+        </TabItem>
+
+        <!-- Via powder data: the inventory's powders to use, all or those whose Vieille factor lies near the load's -->
         <TabItem Header="{l:Str Synth_TabData}">
           <DockPanel Margin="0,8,0,0">
-            <Grid DockPanel.Dock="Top" Classes="inputs" ColumnDefinitions="Auto,220,Auto"
-                  RowDefinitions="Auto,Auto,Auto,Auto,Auto">
-              <TextBlock Grid.Row="0" Text="{l:Str Synth_Factor}" />
-              <ComboBox AutomationProperties.Name="{l:Str Synth_Factor}" x:Name="FactorBox" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
+            <RadioButton x:Name="SearchMode" DockPanel.Dock="Top" GroupName="PowderMode" Content="{l:Str Synth_ModeSearch}"
+                         IsChecked="{Binding IsSearch}" />
+            <Grid DockPanel.Dock="Top" Classes="inputs" ColumnDefinitions="Auto,220,24,Auto,*"
+                  RowDefinitions="Auto,Auto,Auto" IsEnabled="{Binding IsSearch}" Margin="24,0,0,0">
+              <TextBlock Text="{l:Str Synth_Factor}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Factor}" x:Name="FactorBox" Grid.Column="1" HorizontalAlignment="Stretch"
                         SelectedIndex="{Binding FactorIndex}">
                 <ComboBoxItem Content="{l:Str Synth_FactorBrp}" />
                 <ComboBoxItem Content="{l:Str Synth_FactorBp}" />
@@ -78,40 +166,68 @@
               <TextBlock Grid.Row="1" Text="{l:Str Synth_LoadFactor}" />
               <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LoadFactorText}" Classes="derived" />
               <TextBlock Grid.Row="2" Text="{l:Str Synth_Tolerance}" />
-              <TextBox AutomationProperties.Name="{l:Str Synth_Tolerance}" Grid.Row="2" Grid.Column="1" Text="{Binding ToleranceText}" />
-              <TextBlock Grid.Row="3" Text="{l:Str Synth_Range}" />
-              <ComboBox AutomationProperties.Name="{l:Str Synth_Range}" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding RangeIndex}">
+              <TextBox AutomationProperties.Name="{l:Str Synth_Tolerance}" Grid.Row="2" Grid.Column="1"
+                       Text="{Binding ToleranceText, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Grid.Column="3" Text="{l:Str Synth_Range}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Range}" Grid.Column="4" HorizontalAlignment="Stretch" SelectedIndex="{Binding RangeIndex}">
                 <ComboBoxItem Content="{l:Str Synth_RangeBoth}" />
                 <ComboBoxItem Content="{l:Str Synth_RangeAbove}" />
                 <ComboBoxItem Content="{l:Str Synth_RangeBelow}" />
               </ComboBox>
-              <TextBlock Grid.Row="4" Text="{l:Str Synth_Source}" />
-              <ComboBox AutomationProperties.Name="{l:Str Synth_Source}" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding SourceIndex}">
+              <TextBlock Grid.Row="1" Grid.Column="3" Text="{l:Str Synth_Source}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Source}" x:Name="SourceBox" Grid.Row="1" Grid.Column="4" HorizontalAlignment="Stretch" SelectedIndex="{Binding SourceIndex}">
                 <ComboBoxItem Content="{l:Str Synth_SourceAll}" />
                 <ComboBoxItem Content="{l:Str Synth_SourceDb}" />
                 <ComboBoxItem Content="{l:Str Synth_SourceUser}" />
               </ComboBox>
-              <Button x:Name="FindButton" Grid.Row="4" Grid.Column="2" Classes="dialog" Content="{l:Str Synth_Find}"
-                      Command="{Binding FindCommand}" IsDefault="True" />
             </Grid>
-            <TextBlock DockPanel.Dock="Top" Margin="0,8,0,0" Text="{Binding MakersText}" IsVisible="{Binding HasMakersText}"
-                       Classes="derived" TextWrapping="Wrap" />
-            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
-              <Button DockPanel.Dock="Right" Classes="dialog" Content="{l:Str Synth_Add}" Command="{Binding AddCommand}" />
-              <TextBlock Text="{Binding FindStatus}" VerticalAlignment="Center" Classes="derived" />
-            </DockPanel>
-            <ListBox x:Name="FoundList" Margin="0,8,0,0" ItemsSource="{Binding Found}" SelectedItem="{Binding SelectedFound}"
-                     DoubleTapped="OnAddFound">
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="vm:PowderItem">
-                  <TextBlock Text="{Binding Text}" />
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
+            <RadioButton x:Name="ManualMode" DockPanel.Dock="Top" GroupName="PowderMode" Content="{l:Str Synth_ModeManual}"
+                         IsChecked="{Binding Manual}" />
+            <Grid ColumnDefinitions="*,16,*" Margin="0,8,0,0">
+              <DockPanel DataContext="{Binding Inventory}" x:DataType="vm:PowderInventoryViewModel">
+                <DockPanel DockPanel.Dock="Top" Height="{l:Scaled 32}">
+                  <TextBlock DockPanel.Dock="Left" Text="{l:Str Synth_MyInventory}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <TextBlock DockPanel.Dock="Left" Text="{Binding Items.Count, StringFormat=({0})}" Classes="derived"
+                             VerticalAlignment="Center" Margin="6,0,10,0" />
+                  <ComboBox x:Name="DataInventoryBox" AutomationProperties.Name="{l:Str Synth_InvName}" HorizontalAlignment="Stretch"
+                            ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName, Mode=TwoWay}" />
+                </DockPanel>
+                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+                  <TextBlock Text="{l:Str Bnp1List_Maker}" />
+                  <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
+                  <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                </Grid>
+                <ListBox x:Name="MyList" Classes="powders" AutomationProperties.Name="{l:Str Synth_MyInventory}" ItemsSource="{Binding Items}"
+                         ItemTemplate="{StaticResource PowderTemplate}" SelectionMode="Multiple" KeyDown="OnInventoryKey">
+                  <ListBox.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="{l:Str Synth_InvRemove}" Click="OnRemoveMine" />
+                    </ContextMenu>
+                  </ListBox.ContextMenu>
+                </ListBox>
+              </DockPanel>
+              <DockPanel Grid.Column="2">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Height="{l:Scaled 32}">
+                  <TextBlock Text="{l:Str Synth_Used}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding Powders.Count, StringFormat=({0})}" Classes="derived" VerticalAlignment="Center" />
+                </StackPanel>
+                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+                  <TextBlock Text="{l:Str Bnp1List_Maker}" />
+                  <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
+                  <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                </Grid>
+                <Panel>
+                  <ListBox x:Name="PowderList" Classes="powders" AutomationProperties.Name="{l:Str Synth_Used}" ItemsSource="{Binding Powders}"
+                           ItemTemplate="{StaticResource PowderTemplate}" />
+                  <TextBlock Text="{Binding EmptyText}" IsVisible="{Binding HasEmptyText}" Classes="derived" TextWrapping="Wrap"
+                             Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+                </Panel>
+              </DockPanel>
+            </Grid>
           </DockPanel>
         </TabItem>
 
-        <!-- Via shot development: the targets and the powders to search a charge for -->
+        <!-- Via shot development: the targets to search each powder's charge for -->
         <TabItem Header="{l:Str Synth_TabShot}">
           <DockPanel Margin="0,8,0,0">
             <Grid DockPanel.Dock="Top" Classes="inputs" ColumnDefinitions="Auto,*,110,110,110,Auto"
@@ -181,51 +297,22 @@
                       Command="{Binding StartCommand}" />
               <CheckBox x:Name="LiveDiagramBox" DockPanel.Dock="Right" Margin="0,0,12,0" Content="{l:Str Synth_LiveDiagram}"
                         IsChecked="{Binding LiveDiagram}" />
-              <Button Classes="dialog" Content="{l:Str Synth_Delete}" Command="{Binding DeleteCommand}"
-                      HorizontalAlignment="Left" />
+              <TextBlock x:Name="PowdersLabel" Text="{Binding PowdersText}" VerticalAlignment="Center" />
             </DockPanel>
-            <TextBlock DockPanel.Dock="Top" Text="{l:Str Synth_Powders}" FontWeight="SemiBold" Margin="0,10,0,4" />
-            <ListBox x:Name="PowderList" ItemsSource="{Binding Powders}" SelectedItem="{Binding SelectedPowder}">
-              <ListBox.ContextMenu>
-                <ContextMenu>
-                  <MenuItem Header="{l:Str Synth_Delete}" Command="{Binding DeleteCommand}" />
-                </ContextMenu>
-              </ListBox.ContextMenu>
-              <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="vm:PowderItem">
-                  <TextBlock Text="{Binding Text}" />
-                </DataTemplate>
-              </ListBox.ItemTemplate>
-            </ListBox>
+            <Panel />
           </DockPanel>
         </TabItem>
 
         <!-- Synthesis results: one powder per row with its charge and values -->
-        <TabItem Header="{l:Str Synth_TabResults}">
+        <TabItem x:Name="ResultsTab" Header="{l:Str Synth_TabResults}">
           <DockPanel Margin="0,8,0,0">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
-              <Button Classes="dialog" Content="{l:Str Synth_SortBy}">
-                <Button.Flyout>
-                  <MenuFlyout>
-                    <MenuItem Header="{l:Str Synth_SortPUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PUp}" />
-                    <MenuItem Header="{l:Str Synth_SortPDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PDown}" />
-                    <MenuItem Header="{l:Str Synth_SortVUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VUp}" />
-                    <MenuItem Header="{l:Str Synth_SortVDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VDown}" />
-                    <MenuItem Header="{l:Str Synth_SortBtUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtUp}" />
-                    <MenuItem Header="{l:Str Synth_SortBtDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtDown}" />
-                    <MenuItem Header="{l:Str Synth_SortBltUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltUp}" />
-                    <MenuItem Header="{l:Str Synth_SortBltDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltDown}" />
-                  </MenuFlyout>
-                </Button.Flyout>
-              </Button>
-              <Button x:Name="ResultsTextButton" Classes="dialog" Content="{l:Str Synth_ResultsText}"
-                      Command="{Binding ShowResultsTextCommand}" />
-              <Button x:Name="ResultsHtmlButton" Classes="dialog" Content="{l:Str Synth_ResultsHtml}"
-                      Command="{Binding ShowResultsHtmlCommand}" />
-            </StackPanel>
-            <Grid ColumnDefinitions="2*,8,3*">
-            <!-- The selected result's diagram with its values (GRT's synth_ResultsDiagram; values beside, not over it) -->
-            <DockPanel Grid.Column="2" DataContext="{Binding Chart}">
+            <!-- as GRT's window: the diagram over the list, a splitter between them -->
+            <Grid x:Name="ResultsGrid" RowDefinitions="3*,6,2*">
+              <Grid.Styles>
+                <Style Selector="ListBox > ListBoxItem"><Setter Property="Padding" Value="12,6" /></Style>
+              </Grid.Styles>
+            <!-- The selected result's diagram with its values (GRT's synth_ResultsDiagram; values under, not over it) -->
+            <DockPanel DataContext="{Binding Chart}">
               <TextBlock x:Name="SynthTitle" DockPanel.Dock="Top" x:DataType="vm:SynthChart" Text="{Binding Title}"
                          FontSize="{l:FontSize 15}" FontWeight="SemiBold" Margin="0,0,0,4" />
               <ItemsControl x:Name="SynthValues" DockPanel.Dock="Bottom" x:DataType="vm:SynthChart"
@@ -242,9 +329,37 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <v:ChartView x:Name="SynthChart" MinHeight="260" />
+              <v:ChartView x:Name="SynthChart" MinHeight="160" />
             </DockPanel>
-            <ListBox x:Name="ResultList" Grid.Column="0" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}">
+            <GridSplitter Grid.Row="1" Height="6" ResizeDirection="Rows" Background="Transparent" />
+            <DockPanel Grid.Row="2" MinHeight="120">
+            <DockPanel DockPanel.Dock="Top" Margin="0,4,0,8">
+              <Button x:Name="CancelRunButton" DockPanel.Dock="Right" Classes="dialog" Content="{Binding StartCaption}"
+                      Command="{Binding StartCommand}" IsVisible="{Binding Busy}" />
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button x:Name="SortButton" Classes="dialog" Content="{Binding SortText}" ToolTip.Tip="{l:Str Synth_SortBy}"
+                        AutomationProperties.Name="{l:Str Synth_SortBy}" AutomationProperties.HelpText="{Binding SortText}">
+                  <Button.Flyout>
+                    <MenuFlyout>
+                      <MenuItem Header="{l:Str Synth_SortPUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PUp}" />
+                      <MenuItem Header="{l:Str Synth_SortPDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PDown}" />
+                      <MenuItem Header="{l:Str Synth_SortVUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VUp}" />
+                      <MenuItem Header="{l:Str Synth_SortVDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VDown}" />
+                      <MenuItem Header="{l:Str Synth_SortBtUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtUp}" />
+                      <MenuItem Header="{l:Str Synth_SortBtDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtDown}" />
+                      <MenuItem Header="{l:Str Synth_SortBltUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltUp}" />
+                      <MenuItem Header="{l:Str Synth_SortBltDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltDown}" />
+                    </MenuFlyout>
+                  </Button.Flyout>
+                </Button>
+                <Button x:Name="ResultsTextButton" Classes="dialog" Content="{l:Str Synth_ResultsText}"
+                        Command="{Binding ShowResultsTextCommand}" />
+                <Button x:Name="ResultsHtmlButton" Classes="dialog" Content="{l:Str Synth_ResultsHtml}"
+                        Command="{Binding ShowResultsHtmlCommand}" />
+                <CheckBox Content="{l:Str Synth_LiveDiagram}" IsChecked="{Binding LiveDiagram}" />
+              </StackPanel>
+            </DockPanel>
+            <ListBox x:Name="ResultList" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}">
               <ListBox.ContextMenu>
                 <ContextMenu>
                   <MenuItem Header="{l:Str Synth_Delete}" Command="{Binding DeleteResultCommand}" />
@@ -277,6 +392,7 @@
                 </DataTemplate>
               </ListBox.ItemTemplate>
             </ListBox>
+            </DockPanel>
             </Grid>
           </DockPanel>
         </TabItem>

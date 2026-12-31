@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Αποθήκευση εικόνας ομάδας ως…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="τρέχουσα προβολή &amp; ζουμ (περικομμένη) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="τρέχον ζουμ ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Προσθήκη στην ανάπτυξη βολής" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Όλα τα προωθητικά" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Χρόνος προπορείας βλήματος (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="Το BLT δεν είναι έγκυρο: η αρχική πίεση είναι πάνω από 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Χρόνος κάννης (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Απόρριψη αποτελεσμάτων όπου η πίεση είναι" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Απόρριψη αποτελεσμάτων όπου η ταχύτητα είναι" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Απόρριψη αποτελεσμάτων όπου η καμένη πυρίτιδα είναι" edited="false" />
- <constant name="GMP_Synth.kFind" value="Εύρεση" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="έτοιμο ({0} προωθητικά)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="ολοκληρώθηκε: {0} βρέθηκαν, {1} απορρίφθηκαν" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Προσθήκη στο απόθεμα" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Αυτό το απόθεμα είναι κενό. Προσθέστε προωθητικά στην καρτέλα «Απόθεμα προωθητικών»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Δεν βρέθηκαν στις βάσεις δεδομένων: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Όνομα του αποθέματος" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Υπάρχει ήδη απόθεμα με το όνομα «{0}»." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="Α_φαίρεση από το απόθεμα" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="μη έγκυρο" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Ζωντανό διάγραμμα" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Τιμή του προωθητικού της γόμωσης" edited="false" />
  <constant name="GMP_Synth.kLv" value="Λόγος πλήρωσης (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Κατασκευαστές στην αναζήτηση: {0} από {1}, όπως είναι επιλεγμένοι στο φίλτρο Κατασκευαστής της Βάσης δεδομένων προωθητικών." edited="false" />
  <constant name="GMP_Synth.kMany" value="Προσοχή, έχουν επιλεγεί πάνω από {0} εγγραφές. Η επεξεργασία μπορεί να διαρκέσει πολύ." edited="false" />
  <constant name="GMP_Synth.kMax" value="μέγ." edited="false" />
  <constant name="GMP_Synth.kMin" value="ελάχ." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Χειροκίνητα: χρήση όλων των προωθητικών του αποθέματός μου" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Αναζήτηση παρόμοιων προωθητικών" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Το απόθεμα προωθητικών μου" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Ο όγκος θαλάμου δεν είναι έγκυρος (υπολογίζεται αυτόματα); ελέγξτε τον όγκο και το μήκος του κάλυκα, το μήκος και την ουρά του βλήματος, το βάθος τοποθέτησης και το συνολικό μήκος" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Δεν υπάρχουν προωθητικά προς χρήση. Επιλέξτε τα στην καρτέλα «Μέσω δεδομένων προωθητικού»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Ορίστε τουλάχιστον έναν στόχο: πίεση, ταχύτητα, BT ή BLT, με min και max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Άνοιγμα διαμόρφωσης…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Προωθητικά προς ανάπτυξη" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Πίεση (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} από {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Εύρος" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="μόνο δικά μου" edited="false" />
  <constant name="GMP_Synth.kStart" value="Έναρξη σύνθεσης…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Μέσω δεδομένων προωθητικού" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Απόθεμα προωθητικών" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Αποτελέσματα σύνθεσης" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Μέσω ανάπτυξης βολής" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Στόχος" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Παραμετρική αναζήτηση πυρίτιδας" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Ανοχή (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Προωθητικά που θα χρησιμοποιηθούν" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Ταχύτητα (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Καμένο στο στόμιο, ελάχ. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Χρόνος προπορείας βλήματος από 10%25 Pmax (BLT)" edited="false" />

@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Csoportkép mentése másként…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuális nézet &amp; nagyítás (kivágva) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuális nagyítás ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Hozzáadás a lövésfejlesztéshez" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Összes lőpor" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Lövedék-vezetési idő (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="A BLT érvénytelen: a kezdeti nyomás 10%25 Pmax fölött van" edited="false" />
  <constant name="GMP_Synth.kBt" value="Csőidő (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Eredmények elvetése, ha a nyomás" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Eredmények elvetése, ha a sebesség" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Eredmények elvetése, ha az elégett lőpor" edited="false" />
- <constant name="GMP_Synth.kFind" value="Keresés" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="kész ({0} lőpor)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="befejezve: {0} találat, {1} elvetve" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Hozzáadás a készlethez" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Ez a készlet üres. Adjon hozzá lőport a(z) „Lőporkészlet” lapon." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nem található az adatbázisokban: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="A készlet neve" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Már van „{0}” nevű készlet." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Eltávolítás a készletből" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="érvénytelen" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Élő diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="A töltet lőporának értéke" edited="false" />
  <constant name="GMP_Synth.kLv" value="Töltési arány (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Keresett gyártók: {0} / {1}, a Lőpor-adatbázis Gyártó szűrőjében bejelöltek szerint." edited="false" />
  <constant name="GMP_Synth.kMany" value="Figyelem, több mint {0} elem van kijelölve. A feldolgozás nagyon sokáig tarthat." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Kézi: a készletem összes lőporának használata" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Hasonló lőporok keresése" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Saját lőporkészletem" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="A kamratérfogat érvénytelen (automatikusan számított); ellenőrizze a hüvelytérfogatot és -hosszt, a lövedékhosszt és a farrészt, a beültetési mélységet és a teljes hosszt" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nincs használható lőpor. Válassza ki őket a(z) „Lőpor-adatok alapján” lapon." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Adjon meg legalább egy célt: nyomás, sebesség, BT vagy BLT, min és max értékkel is." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Konfiguráció megnyitása…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Fejlesztendő lőporok" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Nyomás (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} / {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Tartomány" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="csak a sajátjaim" edited="false" />
  <constant name="GMP_Synth.kStart" value="Szintézis indítása…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Lőpor-adatok alapján" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Lőporkészlet" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Szintézis eredményei" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Lövésfejlesztés alapján" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cél" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Paraméteres lőpor-keresés" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tűrés (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Felhasználandó lőporok" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Sebesség (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Elégett a torkolatnál, min. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Lövedék-vezetési idő a Pmax 10%25-ától (BLT)" edited="false" />

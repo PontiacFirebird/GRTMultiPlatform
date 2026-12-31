@@ -130,6 +130,7 @@ public partial class App : Application
             LoadsFolder = Path.Combine(AppArgs.DataDir(AppContext.BaseDirectory), "Loads"),
             Languages = languages,
             Bnp1Store = bnp1Store,
+            SynthPrefs = new() { Inventories = PowderInventoryStore.Load(PowderInventoryStore.DefaultFile(), Strings.Get("Synth_MyInventory")) },
             NoDatabase = noDatabase,
         };
         // every main window: one per view model of the group

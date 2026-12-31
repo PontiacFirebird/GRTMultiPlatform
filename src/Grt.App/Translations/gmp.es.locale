@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Guardar la imagen de la agrupación como…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vista &amp; zoom actuales (recortada) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="zoom actual ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Añadir al desarrollo de disparos" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Todas las pólvoras" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Tiempo de recorrido del proyectil (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="El BLT no es válido: la presión inicial supera el 10%25 de Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Tiempo en el cañón (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Descartar resultados cuya presión sea" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Descartar resultados cuya velocidad sea" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Descartar resultados cuya pólvora quemada sea" edited="false" />
- <constant name="GMP_Synth.kFind" value="Buscar" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="listo ({0} pólvoras)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="terminado: {0} encontradas, {1} descartadas" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="Aña_dir al inventario" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Este inventario está vacío. Añada pólvoras en la pestaña «Inventario de pólvoras»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="No encontradas en las bases de datos: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Nombre del inventario" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Ya existe un inventario llamado «{0}»." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Quitar del inventario" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="no válido" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagrama en vivo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valor de la pólvora de la carga" edited="false" />
  <constant name="GMP_Synth.kLv" value="Relación de llenado (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Fabricantes buscados: {0} de {1}, según lo marcado en el filtro Fabricante de la Base de datos de pólvoras." edited="false" />
  <constant name="GMP_Synth.kMany" value="Atención, se han seleccionado más de {0} entradas. El procesamiento puede tardar mucho tiempo." edited="false" />
  <constant name="GMP_Synth.kMax" value="Máx" edited="false" />
  <constant name="GMP_Synth.kMin" value="Mín" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manual: usar todas las pólvoras de mi inventario" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Buscar pólvoras similares" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mi inventario de pólvoras" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="El volumen de la recámara no es válido (se calcula automáticamente); compruebe el volumen y la longitud de la vaina, la longitud y la cola del proyectil, la profundidad de asentamiento y la longitud total" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="No hay pólvoras que usar. Elíjalas en la pestaña «Mediante datos de la pólvora»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Defina al menos un objetivo: presión, velocidad, BT o BLT, con min y max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Abrir configuración…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Pólvoras a desarrollar" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Presión (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} de {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Rango" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="solo las propias" edited="false" />
  <constant name="GMP_Synth.kStart" value="Iniciar síntesis…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Mediante datos de la pólvora" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Inventario de pólvoras" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Resultados de la síntesis" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Mediante desarrollo de disparos" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Objetivo" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Búsqueda paramétrica de pólvoras" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerancia (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Pólvoras que se usarán" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Velocidad (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Quemada en la boca, mín. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Tiempo de avance del proyectil desde el 10%25 de Pmax (BLT)" edited="false" />

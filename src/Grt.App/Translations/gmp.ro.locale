@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Salvare imagine grupaj ca…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vizualizarea curentă &amp; mărirea (decupată) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="mărirea curentă ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Adăugare la dezvoltarea focurilor" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Toate pulberile" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Timp de ghidare a proiectilului (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT nu este valid: presiunea inițială este peste 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Timpul țevii (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Eliminare rezultate în care presiunea este" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Eliminare rezultate în care viteza este" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Eliminare rezultate în care pulberea arsă este" edited="false" />
- <constant name="GMP_Synth.kFind" value="Căutare" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="gata ({0} pulberi)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="terminat: {0} găsite, {1} respinse" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Adaugă în inventar" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Acest inventar este gol. Adăugați pulberi în fila „Inventar de pulberi”." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Negăsite în bazele de date: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Numele inventarului" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Există deja un inventar cu numele „{0}”." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Elimină din inventar" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="nevalid" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagramă live" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valoarea pulberii încărcăturii" edited="false" />
  <constant name="GMP_Synth.kLv" value="Raport de încărcare (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Producători căutați: {0} din {1}, după cum sunt bifați în filtrul Producător din Baza de date de pulberi." edited="false" />
  <constant name="GMP_Synth.kMany" value="Atenție, au fost selectate peste {0} intrări. Procesarea poate dura foarte mult." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manual: folosește toate pulberile din inventarul meu" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Caută pulberi similare" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Inventarul meu de pulberi" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volumul camerei nu este valid (calculat automat); verificați volumul și lungimea tubului, lungimea și partea posterioară a proiectilului, adâncimea de așezare și lungimea totală" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nu există pulberi de folosit. Alegeți-le în fila „Prin datele pulberii”." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Setați cel puțin o țintă: presiune, viteză, BT sau BLT, cu min și max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Deschidere configurație…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Pulberi de dezvoltat" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Presiune (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} din {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Interval" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="doar ale mele" edited="false" />
  <constant name="GMP_Synth.kStart" value="Pornire sinteză…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Prin datele pulberii" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Inventar de pulberi" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Rezultatele sintezei" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Prin dezvoltarea focurilor" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Țintă" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Căutare parametrică de pulbere" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Toleranță (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Pulberi care vor fi folosite" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Viteză (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Arsă la gura țevii, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Timp de ghidare a proiectilului de la 10%25 Pmax (BLT)" edited="false" />

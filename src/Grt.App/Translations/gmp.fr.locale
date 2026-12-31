@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Enregistrer l'image du groupement sous…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vue actuelle &amp; zoom (recadré) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="zoom actuel ({0} %25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Ajouter au développement du tir" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Toutes les poudres" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Délai d'exécution de la balle (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT non valide : la pression initiale dépasse 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Temps de canon (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Écarter les résultats dont la pression est" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Écarter les résultats dont la vitesse est" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Écarter les résultats dont la poudre brûlée est" edited="false" />
- <constant name="GMP_Synth.kFind" value="Rechercher" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="prêt ({0} poudres)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="terminé : {0} trouvé(s), {1} écarté(s)" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Ajouter à l'inventaire" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Cet inventaire est vide. Ajoutez des poudres dans l'onglet « Inventaire des poudres »." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Introuvables dans les bases de données : {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Nom de l'inventaire" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Il existe déjà un inventaire nommé « {0} »." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Retirer de l'inventaire" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="non valide" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagramme en direct" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valeur de la poudre de la charge" edited="false" />
  <constant name="GMP_Synth.kLv" value="Rapport de chargement (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Fabricants recherchés : {0} sur {1}, selon les cases cochées dans le filtre Fabricant de la Base de données des poudres." edited="false" />
  <constant name="GMP_Synth.kMany" value="Attention, plus de {0} entrées ont été sélectionnées. Le traitement peut prendre très longtemps." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manuel : utiliser toutes les poudres de mon inventaire" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Rechercher des poudres similaires" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mon inventaire de poudres" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volume de la chambre de combustion non valide (calculé automatiquement) ; vérifiez le volume et la longueur de l'étui, la longueur et la queue de la balle, la profondeur de sertissage et la longueur totale" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Il n'y a aucune poudre à utiliser. Choisissez-les dans l'onglet « Via les données de la poudre »." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Définissez au moins une cible : pression, vitesse, BT ou BLT, avec un min et un max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Ouvrir la configuration…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Poudres à développer" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Pression (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} sur {1} : {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Plage" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="les miennes seulement" edited="false" />
  <constant name="GMP_Synth.kStart" value="Lancer la synthèse…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Via les données de la poudre" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Inventaire des poudres" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Résultats de la synthèse" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Via le développement du tir" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cible" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Recherche paramétrique de poudre" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolérance (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Poudres qui seront utilisées" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Vitesse (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Brûlé à la bouche, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Temps de parcours de la balle dès 10%25 Pmax (BLT)" edited="false" />

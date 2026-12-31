@@ -176,6 +176,41 @@ public class PowderSynthesisTests
             PowderSynthesis.Search(Linear, new(P: new(3000)), true, 100 * Units.Grain, cts.Token));
     }
 
+    // ---- the charge inside the ticked limits (Within) -------------------------------------------------------
+
+    static readonly SynthFilters AllBoxes = new(true, true, true, true, true, true, true, true, true, true, true);
+
+    /// <summary>p = 61.3 bar a grain, load ratio 1 % a grain.</summary>
+    static (SynthSample, int) Straight(double kg) => (At(p: 61.3 * (kg / Units.Grain)) with { Lv = kg / Units.Grain / 100 }, 0);
+
+    static double? WithinGr(SynthTargets t, SynthFilters f, int near, int max = 10000) =>
+        PowderSynthesis.Within(Straight, t.Normalized(), f, max, near, TestContext.Current.CancellationToken) is { } kg ? Gr(kg) : null;
+
+    [Theory]
+    [InlineData(4500, 45.0)]     // inside already: kept
+    [InlineData(6000, 50.57)]    // past the maximum: 3100 / 61.3 = 50.571
+    [InlineData(3000, 40.79)]    // short of the minimum: 2500 / 61.3 = 40.783
+    public void Within_NearestChargeInsideTheWindow(int near, double expected) =>
+        Assert.Equal(expected, WithinGr(new(P: new(3000, 2500, 3100)), AllBoxes, near));
+
+    [Fact]
+    public void Within_LoadRatioMinimum_NarrowsTheWindow()
+    {
+        Assert.Equal(48.0, WithinGr(new(P: new(2600, 2500, 3100), LvMin: 0.48, LvMax: 1), AllBoxes, 4250));
+        Assert.Null(WithinGr(new(P: new(2600, 2500, 3100), LvMin: 0.52, LvMax: 1), AllBoxes, 5200));
+    }
+
+    [Fact]
+    public void Within_UntickedMinimumIsNoLimit_ThePressureMaximumAlwaysIs()
+    {
+        Assert.Equal(20.0, WithinGr(new(P: new(3000, 2500, 3100)), default, 2000));
+        Assert.Equal(50.57, WithinGr(new(P: new(3000, 2500, 3100)), default, 9000));
+    }
+
+    [Fact]
+    public void Within_WindowPastTheLargestCharge_IsNone() =>
+        Assert.Null(WithinGr(new(P: new(3000, 2500, 3100)), AllBoxes, 3000, max: 3000));
+
     // ---- targets as the window passes them ----------------------------------------------------------------------
 
     [Fact]

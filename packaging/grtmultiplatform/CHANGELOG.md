@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 1.1.67.2 (2026-12-30)
+
+- New: **Extras ▸ Parametric powder search** has a **Powder inventory** tab for the powders you have, sorted by manufacturer. You can keep several named inventories; every change is saved at once. The powders used always come from the inventory: **Manual** takes all of them, **Search for similar powders** only those close to the load's powder. The list follows each setting at once, so there is no Find button.
+- Changed: in the same window, **Start synthesis** switches to the results, the diagram is above the list of loads, and the sort button shows the sort in use.
+- Fixed: the synthesis dropped powders that have a charge inside all your limits, for example when the minimum load ratio was raised. A powder is now only dropped if none of its charges is inside every ticked limit.
+- Fixed: with Kolbe's model, one powder the model can't work out (such as a fast pistol powder in a rifle load) stopped the whole synthesis with "Chamber volume is invalid". Now only that powder is dropped and the others are still searched.
+
 ## 1.1.67.1 (2026-12-30)
 
 - New: **View ▸ Move Windows** lets you drag the main window's panels, the Inspector and the toolbar sections to new places; unchecking it locks them. A docked Inspector can be widened up to the whole toolbar. **Reset Window Positions** restores the original layout.

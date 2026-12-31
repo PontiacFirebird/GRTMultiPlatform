@@ -55,7 +55,6 @@ public class PowderSynthesisViewModelTests
         Assert.Equal(PowderSearch.OfLoad(fx.Doc).Brp.ToString("0.0000", Inv), vm.LoadFactorText);
         vm.Factor = PowderFactor.Brisance;
         Assert.Equal(PowderSearch.OfLoad(fx.Doc).Br.ToString("0.0000", Inv), vm.LoadFactorText);
-        Assert.Empty(vm.Powders);
         Assert.Empty(vm.Results);
     }
 
@@ -77,86 +76,24 @@ public class PowderSynthesisViewModelTests
     // ---- via powder data -----------------------------------------------------------------------------------
 
     [SampleFact]
-    public void Find_ListsPowdersNearTheLoads_ThenAddPutsOneOnTheShotList()
+    public void Search_UsesThePowdersNearTheLoads()
     {
         using var fx = new Fx();
         var own = fx.Own();
         var far = fx.Own(("pname", "Far"), ("Ba", "9.9"));
         var vm = fx.Vm(own, far);
+        AddAll(vm);
         vm.ToleranceText = "10";
-        vm.FindCommand.Execute(null);
-        var hit = Assert.Single(vm.Found);
-        Assert.Same(own, hit.Row);
-        Assert.Equal(Strings.Format("Synth_FindStatus", 1), vm.FindStatus);
-
-        vm.SelectedFound = hit;
-        vm.AddCommand.Execute(null);
-        vm.AddCommand.Execute(null);   // no duplicates
         Assert.Same(own, Assert.Single(vm.Powders).Row);
     }
 
-    /// <summary>Find searches only the manufacturers ticked in the Propellant Database's
-    /// Manufacturer filter (whatever their case), and says so; with nothing unticked it searches them all.</summary>
     [SampleFact]
-    public void Find_LeavesOutTheMakersUntickedInThePropellantDatabase()
-    {
-        using var fx = new Fx();
-        var own = fx.Own();
-        var other = fx.Own(("mname", "Other Maker"), ("pname", "Twin"));   // the same powder data: found too
-        var filters = new DbFilterPrefs();
-        var vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [own, other], fx.Dialogs, fx.Prefs) { DbFilters = filters };
-        vm.ToleranceText = "10";
-        Assert.Equal("", vm.MakersText);
-        Assert.False(vm.HasMakersText);
-        vm.FindCommand.Execute(null);
-        Assert.Equal(2, vm.Found.Count);
-
-        filters.Set(PowderSynthesisViewModel.MakerFilterKey, ["OTHER MAKER"]);
-        vm.FindCommand.Execute(null);
-        Assert.Same(own, Assert.Single(vm.Found).Row);
-        Assert.Equal(Strings.Format("Synth_MakersFiltered", 1, 2), vm.MakersText);
-        Assert.True(vm.HasMakersText);
-
-        filters.Set(PowderSynthesisViewModel.MakerFilterKey, []);
-        vm.FindCommand.Execute(null);
-        Assert.Equal(2, vm.Found.Count);
-        Assert.False(vm.HasMakersText);
-    }
-
-    [SampleFact]
-    public void Opens_SayingWhichMakersTheDatabaseFilterLeavesOut()
-    {
-        using var fx = new Fx();
-        var filters = new DbFilterPrefs();
-        filters.Set(PowderSynthesisViewModel.MakerFilterKey, ["NOT HERE"]);   // a maker this list doesn't have
-        var vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [fx.Own()], fx.Dialogs, fx.Prefs) { DbFilters = filters };
-        Assert.False(vm.HasMakersText);
-
-        var off = new DbFilterPrefs();
-        off.Set(PowderSynthesisViewModel.MakerFilterKey, [fx.Own().Info.Maker.Trim().ToUpperInvariant()]);
-        vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [fx.Own()], fx.Dialogs, fx.Prefs) { DbFilters = off };
-        Assert.Equal(Strings.Format("Synth_MakersFiltered", 0, 1), vm.MakersText);
-    }
-
-    [SampleFact]
-    public void Find_BadTolerance_FindsNothing()
+    public void Search_BadTolerance_UsesNothing()
     {
         using var fx = new Fx();
         var vm = fx.Vm(fx.Own());
+        AddAll(vm);
         vm.ToleranceText = "x";
-        Assert.False(vm.FindCommand.CanExecute(null));
-    }
-
-    [SampleFact]
-    public void Delete_TakesThePowderOffTheList()
-    {
-        using var fx = new Fx();
-        var vm = fx.Vm(fx.Own());
-        vm.FindCommand.Execute(null);
-        vm.SelectedFound = vm.Found[0];
-        vm.AddCommand.Execute(null);
-        vm.SelectedPowder = vm.Powders[0];
-        vm.DeleteCommand.Execute(null);
         Assert.Empty(vm.Powders);
     }
 
@@ -226,10 +163,9 @@ public class PowderSynthesisViewModelTests
 
     static void AddAll(PowderSynthesisViewModel vm)
     {
+        _ = vm.Inventory.AddAsync(vm.Inventory.Listed.Select(c => c.Item));   // done at once: no file
         vm.ToleranceText = "1000";
         vm.Source = PowderSource.All;
-        vm.FindCommand.Execute(null);
-        foreach (var f in vm.Found.ToList()) { vm.SelectedFound = f; vm.AddCommand.Execute(null); }
     }
 
     /// <summary>A pressure target; GRT drops a target without both a min and a max, so the window defaults to ±500 bar.</summary>
@@ -382,10 +318,10 @@ public class PowderSynthesisViewModelTests
         Assert.True(again.Filters[3].Max);
     }
 
-    /// <summary>GRT keeps the window's values as prefs: the next window opens with them, but not with the shot list
-    /// (GRT's prefs have none).</summary>
+    /// <summary>GRT keeps the window's values as prefs: the next window opens with them. The powder list is no part of
+    /// them (GRT's prefs have none): it is worked out again.</summary>
     [SampleFact]
-    public void Settings_KeptForTheNextWindow_ButNotTheShotList()
+    public void Settings_KeptForTheNextWindow_WithoutThePowderList()
     {
         using var fx = new Fx();
         var vm = fx.Vm(fx.Own());
@@ -399,10 +335,9 @@ public class PowderSynthesisViewModelTests
         AddAll(vm);
 
         var again = fx.Vm(fx.Own());
-        Assert.Equal((vm.ToConfig() with { Powders = [] }).ToXml(), again.ToConfig().ToXml());
+        Assert.Equal(vm.ToConfig().ToXml(), again.ToConfig().ToXml());
         Assert.Equal("3800", again.P.TargetText);
         Assert.Equal(SynthSort.VDown, again.SortBy);
-        Assert.Empty(again.Powders);
         Assert.Empty(fx.Prefs.Config!.Powders);
     }
 
@@ -411,7 +346,7 @@ public class PowderSynthesisViewModelTests
     {
         using var fx = new Fx();
         var vm = fx.Vm(fx.Own());
-        Assert.Equal(PowderSearchConfig.Default.ToXml(), vm.ToConfig().ToXml());
+        Assert.Equal(PowderSearchConfig.Default.ToXml(), (vm.ToConfig() with { Powders = [] }).ToXml());
         Assert.Equal("50", vm.ToleranceText);
     }
 
@@ -635,13 +570,14 @@ public class PowderSynthesisViewModelTests
         using var fx = new Fx(UnitSet.Imperial);
         var own = fx.Own();
         var vm = fx.Vm(own);
+        AddAll(vm);
         vm.Source = PowderSource.Db; vm.ToleranceText = "75";
         vm.P.Enabled = true; vm.P.TargetText = "54000"; vm.P.MinText = "53500"; vm.P.MaxText = "54500";
         vm.Bt.Enabled = true; vm.Bt.TargetText = "1.25";
         vm.LvEnabled = true; vm.LvMinText = "95"; vm.LvMaxText = "105";
         vm.Filters[0].Min = true;
         vm.SortBy = SynthSort.BltDown;
-        vm.Powders.Add(new(own));
+        Assert.Same(own, Assert.Single(vm.Powders).Row);
 
         var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".xml");
         fx.Dialogs.SearchConfigSaves.Enqueue(path);
@@ -669,7 +605,6 @@ public class PowderSynthesisViewModelTests
         using var fx = new Fx(UnitSet.Imperial);
         var own = fx.Own();
         var vm = fx.Vm(own);
-        vm.Powders.Add(new(fx.Own(("pname", "Gone"))));
         var config = PowderSearchConfig.Default with
         {
             Factor = PowderFactor.Progressivity, Range = PowderRange.Below, Tolerance = 20,

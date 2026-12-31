@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Uložit obrázek skupiny jako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuální pohled &amp; zoom (ořezaný) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuální zoom ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Přidat do vývoje střelby" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Všechny prachy" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Čas vedení střely (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT není platný: počáteční tlak je vyšší než 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Čas v hlavni (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Vyřadit výsledky, kde je tlak" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Vyřadit výsledky, kde je rychlost" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Vyřadit výsledky, kde je shořelý prach" edited="false" />
- <constant name="GMP_Synth.kFind" value="Najít" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="hotovo ({0} prachů)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="dokončeno: {0} nalezeno, {1} vyřazeno" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Přidat do zásoby" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Tato zásoba je prázdná. Přidejte prachy na kartě „Zásoba prachů“." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nenalezeno v databázích: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Název zásoby" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Zásoba s názvem „{0}“ už existuje." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Odebrat ze zásoby" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="neplatné" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Živý diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Hodnota prachu náboje" edited="false" />
  <constant name="GMP_Synth.kLv" value="Poměr náplně (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Prohledaní výrobci: {0} z {1}, podle zaškrtnutí ve filtru Výrobce v Databázi prachů." edited="false" />
  <constant name="GMP_Synth.kMany" value="Pozor, bylo vybráno přes {0} položek. Zpracování může trvat velmi dlouho." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Ručně: použít všechny prachy z mé zásoby" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Hledat podobné prachy" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Moje zásoba prachů" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Objem spalovacího prostoru je neplatný (počítá se automaticky); zkontrolujte objem a délku nábojnice, délku a dno střely, hloubku zapuštění a celkovou délku" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nejsou žádné prachy k použití. Vyberte je na kartě „Pomocí dat prachu“." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Nastavte alespoň jeden cíl: tlak, rychlost, BT nebo BLT, vždy s min i max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Otevřít konfiguraci…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Prachy k vývoji" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Tlak (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} z {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Rozsah" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="Pouze moje vlastní" edited="false" />
  <constant name="GMP_Synth.kStart" value="Spustit syntézu…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Pomocí dat prachu" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Zásoba prachů" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Výsledky syntézy" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Pomocí vývoje střelby" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cíl" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrické hledání prachu" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerance (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Prachy, které se použijí" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Rychlost (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Shořelo v ústí, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Čas vedení střely od 10%25 Pmax (BLT)" edited="false" />

@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Сохранить изображение группы как…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="текущий вид &amp; масштаб (кадрировано) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="текущий масштаб ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Добавить в развитие выстрела" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Все пороха" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Время пули (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT недействительно: начальное давление выше 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Время в стволе (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Отбросить результаты, где давление" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Отбросить результаты, где скорость" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Отбросить результаты, где сгоревший порох" edited="false" />
- <constant name="GMP_Synth.kFind" value="Найти" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="готово (порохов: {0})" edited="false" />
  <constant name="GMP_Synth.kFinished" value="завершено: найдено {0}, отброшено {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Добавить в запас" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Этот запас пуст. Добавьте пороха на вкладке «Запас порохов»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Не найдено в базах данных: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Название запаса" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Запас с названием «{0}» уже есть." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Удалить из запаса" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="недопустимо" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Живая диаграмма" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Значение пороха снаряжения" edited="false" />
  <constant name="GMP_Synth.kLv" value="Коэфф. заполнения (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Производители в поиске: {0} из {1}, как отмечено в фильтре «Производитель» Базы порохов." edited="false" />
  <constant name="GMP_Synth.kMany" value="Внимание, выбрано более {0} записей. Обработка может занять очень много времени." edited="false" />
  <constant name="GMP_Synth.kMax" value="макс." edited="false" />
  <constant name="GMP_Synth.kMin" value="мин." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Вручную: использовать все пороха из моего запаса" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Искать похожие пороха" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Мой запас порохов" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Объём камеры сгорания недействителен (вычисляется автоматически); проверьте объём и длину гильзы, длину и хвостовую часть пули, глубину посадки и длину патрона" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Нет порохов для использования. Выберите их на вкладке «По данным пороха»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Задайте хотя бы одну цель: давление, скорость, BT или BLT, указав и min, и max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Открыть конфигурацию…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Порохи для развития" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Давление (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} из {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Диапазон" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="только мои" edited="false" />
  <constant name="GMP_Synth.kStart" value="Начать синтез…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="По данным пороха" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Запас порохов" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Результаты моделирования" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="По развитию выстрела" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Цель" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Параметрический поиск пороха" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Допуск (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Пороха, которые будут использованы" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Скорость (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Сгорело на дульном срезе, мин. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Время движения пули от 10%25 Pmax (BLT)" edited="false" />

@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Lagre gruppebildet som…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="gjeldende visning &amp; zoom (beskåret) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="gjeldende zoom ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Legg til i skuddutviklingen" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Alt krutt" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Kuleledetid (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT er ikke gyldig: starttrykket er over 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Løpstid (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="Forkast resultater der trykket er" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Forkast resultater der hastigheten er" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Forkast resultater der andelen brent krutt er" edited="false" />
- <constant name="GMP_Synth.kFind" value="Finn" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="klar ({0} krutt)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="ferdig: {0} funnet, {1} forkastet" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="Le_gg til i beholdning" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Denne beholdningen er tom. Legg til krutt på fanen «Kruttbeholdning»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Ikke funnet i databasene: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Navn på beholdningen" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Det finnes allerede en beholdning med navnet «{0}»." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="Fje_rn fra beholdning" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="ugyldig" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Live-diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Verdi for ladingens krutt" edited="false" />
  <constant name="GMP_Synth.kLv" value="Ladeforhold (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Produsenter i søket: {0} av {1}, slik de er krysset av i Kruttdatabasens Produsent-filter." edited="false" />
  <constant name="GMP_Synth.kMany" value="Obs, over {0} oppføringer er valgt. Behandlingen kan ta svært lang tid." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manuelt: bruk alt krutt i min beholdning" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Søk etter lignende krutt" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Min kruttbeholdning" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Kammervolumet er ugyldig (beregnes automatisk); kontroller hylsevolum og hylselengde, kulelengde og bakre del, seatedybde og patronlengde" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Det er ikke noe krutt å bruke. Velg det på fanen «Via kruttdata»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Angi minst ett mål: trykk, hastighet, BT eller BLT, med både min og max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="Åpne _konfigurasjon…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Krutt som skal utvikles" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Trykk (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} av {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Område" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="bare mine egne" edited="false" />
  <constant name="GMP_Synth.kStart" value="Start syntese…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Via kruttdata" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Kruttbeholdning" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Syntaseresultater" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Via skuddutvikling" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Mål" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrisk kruttsøk" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Toleranse (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Krutt som blir brukt" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Hastighet (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Brent ved munningen, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Kuleledetid fra 10%25 Pmax (BLT)" edited="false" />

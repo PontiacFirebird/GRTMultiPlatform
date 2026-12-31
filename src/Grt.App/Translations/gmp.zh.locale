@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="将弹着群图像另存为…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="当前视图 &amp; 缩放（裁剪）({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="当前缩放 ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="添加到射击进展" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="所有火药" edited="false" />
  <constant name="GMP_Synth.kBlt" value="弹头在膛时间 (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT 无效: 初始压力高于 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="枪管时间 (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="舍弃压力为以下值的结果" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="舍弃速度为以下值的结果" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="舍弃已燃火药为以下值的结果" edited="false" />
- <constant name="GMP_Synth.kFind" value="查找" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="就绪（{0} 种火药）" edited="false" />
  <constant name="GMP_Synth.kFinished" value="已完成: 找到 {0} 个，放弃 {1} 个" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="添加到库存(_A)" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="此库存为空。请在“火药库存”选项卡中添加火药。" edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="在数据库中未找到：{0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="库存名称" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="已有名为“{0}”的库存。" edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="从库存中移除(_R)" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="无效" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="实时图表" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="装药所用火药的值" edited="false" />
  <constant name="GMP_Synth.kLv" value="装填密度 (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="搜索的制造商：{1} 家中的 {0} 家（按发射药数据库“制造商”筛选器中的勾选）。" edited="false" />
  <constant name="GMP_Synth.kMany" value="注意，已选择超过 {0} 个条目。处理可能需要很长时间。" edited="false" />
  <constant name="GMP_Synth.kMax" value="最大" edited="false" />
  <constant name="GMP_Synth.kMin" value="最小" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="手动：使用我的库存中的所有火药" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="搜索相似火药" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="我的火药库存" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="药室容积无效（自动计算）; 请检查弹壳容积和长度、弹头长度和尾部、压入深度以及全长" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="没有可用的火药。请在“通过火药数据”选项卡中选择。" edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="请至少设置一个目标: 压力、速度、BT 或 BLT，并同时填写 min 和 max。" edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="打开配置(_O)…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="待开发的火药" edited="false" />
  <constant name="GMP_Synth.kPressure" value="压力 (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} / {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="范围" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="仅我自己的" edited="false" />
  <constant name="GMP_Synth.kStart" value="开始合成…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="通过火药数据" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="火药库存" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="合成结果" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="通过射击进展" edited="false" />
  <constant name="GMP_Synth.kTarget" value="目标" edited="false" />
  <constant name="GMP_Synth.kTitle" value="参数化火药搜索" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="公差 (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="将使用的火药" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="速度 (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="枪口处燃尽，最小值 (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="自 10%25 Pmax 起的弹头在膛时间 (BLT)" edited="false" />

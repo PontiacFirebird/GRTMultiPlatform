@@ -1812,7 +1812,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="탄착군 이미지를 다른 이름으로 저장…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="현재 보기 &amp; 확대/축소(잘라냄) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="현재 확대/축소 ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="발사 개발에 추가" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="모든 화약" edited="false" />
  <constant name="GMP_Synth.kBlt" value="탄두 선도 시간 (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT가 유효하지 않습니다: 초기 압력이 10%25 Pmax를 넘습니다" edited="false" />
  <constant name="GMP_Synth.kBt" value="총열 시간 (BT)" edited="false" />
@@ -1842,21 +1842,27 @@
  <constant name="GMP_Synth.kFilterP" value="압력이 다음 값인 결과 제외" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="속도가 다음 값인 결과 제외" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="연소된 화약이 다음 값인 결과 제외" edited="false" />
- <constant name="GMP_Synth.kFind" value="찾기" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="준비됨 (화약 {0}종)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="완료: {0}개 찾음, {1}개 버림" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="재고에 추가(_A)" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="이 재고는 비어 있습니다. &quot;화약 재고&quot; 탭에서 화약을 추가하세요." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="데이터베이스에서 찾을 수 없음: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="재고 이름" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="이름이 &quot;{0}&quot;인 재고가 이미 있습니다." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="재고에서 제거(_R)" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="유효하지 않음" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="실시간 다이어그램" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="로드 화약의 값" edited="false" />
  <constant name="GMP_Synth.kLv" value="충전율 (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="검색하는 제조사: {1}곳 중 {0}곳 (화약 데이터베이스의 제조사 필터에서 선택한 대로)." edited="false" />
  <constant name="GMP_Synth.kMany" value="주의: {0}개가 넘는 항목이 선택되었습니다. 처리에 매우 오랜 시간이 걸릴 수 있습니다." edited="false" />
  <constant name="GMP_Synth.kMax" value="최대" edited="false" />
  <constant name="GMP_Synth.kMin" value="최소" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="수동: 내 재고의 모든 화약 사용" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="비슷한 화약 검색" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="내 화약 재고" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="약실 용적이 유효하지 않습니다(자동 계산); 탄피 용적과 길이, 탄두 길이와 후미, 장전 깊이, 전체 길이를 확인하십시오" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="사용할 화약이 없습니다. &quot;화약 데이터 기준&quot; 탭에서 선택하세요." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="압력, 속도, BT 또는 BLT 중 하나 이상의 목표를 min과 max 모두 넣어 설정하십시오." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="구성 열기(_O)…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="개발할 화약" edited="false" />
  <constant name="GMP_Synth.kPressure" value="압력 (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{1} 중 {0}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="범위" edited="false" />
@@ -1887,11 +1893,13 @@
  <constant name="GMP_Synth.kSourceUser" value="내 화약만" edited="false" />
  <constant name="GMP_Synth.kStart" value="합성 시작…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="화약 데이터 기준" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="화약 재고" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="합성 결과" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="발사 개발 기준" edited="false" />
  <constant name="GMP_Synth.kTarget" value="목표" edited="false" />
  <constant name="GMP_Synth.kTitle" value="매개변수 화약 검색" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="공차 (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="사용될 화약" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="속도 (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="총구에서 연소됨, 최소 (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Pmax 10%25부터의 탄두 선도 시간 (BLT)" edited="false" />

@@ -1157,11 +1157,6 @@ IMPORTANT: This area is fixed by standards bodies (for example CIP). The value i
   <data name="Synth_SourceAll" xml:space="preserve"><value>all</value></data>
   <data name="Synth_SourceDb" xml:space="preserve"><value>Gordon's Reloading Tool database only</value></data>
   <data name="Synth_SourceUser" xml:space="preserve"><value>my own only</value></data>
-  <data name="Synth_Find" xml:space="preserve"><value>Find</value></data>
-  <data name="Synth_FindStatus" xml:space="preserve"><value>ready ({0} powders)</value></data>
-  <data name="Synth_MakersFiltered" xml:space="preserve"><value>Manufacturers searched: {0} of {1}, as ticked in the Propellant Database's Manufacturer filter.</value></data>
-  <data name="Synth_Add" xml:space="preserve"><value>Add to shot development</value></data>
-  <data name="Synth_Powders" xml:space="preserve"><value>Powders to develop</value></data>
   <data name="Synth_Delete" xml:space="preserve"><value>_Delete entry</value></data>
   <data name="Synth_OpenConfig" xml:space="preserve"><value>_Open configuration…</value></data>
   <data name="Synth_SaveConfig" xml:space="preserve"><value>Save configuration _as…</value></data>
@@ -1953,6 +1948,19 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="ExpRes_ObtTime" xml:space="preserve"><value>{0} (Time)</value></data>
   <data name="ExpRes_ObtNode" xml:space="preserve"><value>{0} (Node)</value></data>
   <data name="Synth_NoCaseVolume" xml:space="preserve"><value>Chamber volume is invalid (calculated automatically); check case volume and length, bullet length and tail, seating depth, and overall length</value></data>
+  <data name="Synth_TabInventory" xml:space="preserve"><value>Powder inventory</value></data>
+  <data name="Synth_ModeSearch" xml:space="preserve"><value>Search for similar powders</value></data>
+  <data name="Synth_ModeManual" xml:space="preserve"><value>Manual: use every powder of my inventory</value></data>
+  <data name="Synth_MyInventory" xml:space="preserve"><value>My powder inventory</value></data>
+  <data name="Synth_Used" xml:space="preserve"><value>Powders that will be used</value></data>
+  <data name="Synth_AllPowders" xml:space="preserve"><value>All powders</value></data>
+  <data name="Synth_InvAdd" xml:space="preserve"><value>_Add to inventory</value></data>
+  <data name="Synth_InvRemove" xml:space="preserve"><value>_Remove from inventory</value></data>
+  <data name="Synth_InvName" xml:space="preserve"><value>Name of the inventory</value></data>
+  <data name="Synth_InvNameTaken" xml:space="preserve"><value>There is already an inventory named "{0}".</value></data>
+  <data name="Synth_InvMissing" xml:space="preserve"><value>Not found in the databases: {0}</value></data>
+  <data name="Synth_InvEmpty" xml:space="preserve"><value>This inventory is empty. Add powders on the Powder inventory tab.</value></data>
+  <data name="Synth_NoPowders" xml:space="preserve"><value>There are no powders to use. Choose them on the Via powder data tab.</value></data>
   <data name="Calibration_SwitchUnsaved" xml:space="preserve"><value>The model is not saved or applied to the load files yet. Show the other powder and lose it?</value></data>
   <data name="Calibration_SwitchAnyway" xml:space="preserve"><value>Show other powder</value></data>
   <data name="Calibration_PtTip" xml:space="preserve"><value>The offsets run each file at its own powder temperature. Apply to load files writes this value into every file.</value></data>

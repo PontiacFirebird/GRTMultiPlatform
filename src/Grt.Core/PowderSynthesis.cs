@@ -144,9 +144,13 @@ public static class PowderSynthesis
 
     /// <summary>One powder on a load: the capacity and the direction from a run at the load's own charge, then the
     /// search. Targets are normalized here. <paramref name="trial"/> sees each charge tried and its result (GRT's
-    /// live diagram); it runs on the calling thread.</summary>
+    /// live diagram); it runs on the calling thread.
+    /// <para>With <paramref name="keep"/>, the "Discard results with …" boxes, a powder is only given up when none of
+    /// its charges is inside the ticked limits. GRT's search looks at the targets alone: it fails when its first charge
+    /// is already past them, and can stop outside a limit, though other charges meet every one. Then the charge
+    /// nearest GRT's that does is the answer (<see cref="Within"/>).</para></summary>
     public static SynthResult Compute(XDocument load, Settings settings, SynthTargets targets, CancellationToken ct = default,
-        Action<double, Result>? trial = null)
+        Action<double, Result>? trial = null, SynthFilters? keep = null)
     {
         targets = targets.Normalized();
         if (!targets.Any) return Fail("Set at least one target.");
@@ -155,20 +159,90 @@ public static class PowderSynthesis
         var r0 = ChargeSearch.Trial(load, settings, p.mc);
         // the capacity is pcd·Vb whatever the charge (GRT's InitSteps): a load with no charge yet is probed at 1 gr
         var (probeKg, probe) = p.mc > 0 ? (p.mc, r0) : (Units.Grain, ChargeSearch.Trial(load, settings, Units.Grain));
-        if (!(probe.LoadRatio > 0) || !double.IsFinite(probe.LoadRatio)) return Fail(NoCaseVolume);
+        static bool Fills(Result r) => r.LoadRatio > 0 && double.IsFinite(r.LoadRatio);
+        // Kolbe's model gives no load ratio for a powder it can't work out (a fast pistol powder at a rifle charge):
+        // that is this powder's fault, not the case's, and must not stop the search of the others
+        if (!Fills(probe))
+            return Fail(probe.invalidPropellant && settings.Model != InteriorModel.Grt
+                && Fills(ChargeSearch.Trial(load, settings with { Model = InteriorModel.Grt }, probeKg)) ? PowderUnusable : NoCaseVolume);
         double capacity = probeKg / probe.LoadRatio;
         bool bottomUp = targets.LvMin > 0 || r0.MaxPressure > 1.3 * w.pMaxZul;
 
-        SynthSample Run(double kg)
+        Result Try(double kg)
         {
             var r = ChargeSearch.Trial(load, settings, kg);
             trial?.Invoke(kg, r);
+            return r;
+        }
+        SynthSample Run(double kg)
+        {
+            var r = Try(kg);
             return new(r.MaxPressure, r.MuzzleVelocity, r.MuzzleTime, r.BulletLeadTime10Pmax,
                 w.ps < 0.1 * r.MaxPressure, r.LoadRatio);   // BLT is invalid when the shot starts above 10 % Pmax
         }
-        if (Search(Run, targets, bottomUp, capacity, ct) is not { } charge)
-            return new(0, null, bottomUp, "No charge meets the targets.");
-        return new(charge, ChargeSearch.Trial(load, settings, charge), bottomUp, null);
+        var found = Search(Run, targets, bottomUp, capacity, ct);
+        var result = found is { } kg0 ? ChargeSearch.Trial(load, settings, kg0) : null;
+        if (keep is { } f && (result == null || Side(result) != 0 || !IsValid(Rounded(result, w.ps), targets, f)))
+        {
+            var steps = InitSteps(capacity, targets.LvMin, targets.LvMax, bottomUp);
+            int near = found is { } g ? (int)Math.Round(g / Units.Grain * 100) : steps.Start;
+            found = Within(kg => { var r = Try(kg); return (Rounded(r, w.ps), Side(r)); }, targets, f, steps.Max, near, ct);
+            result = found is { } kg1 ? ChargeSearch.Trial(load, settings, kg1) : null;
+        }
+        return found is { } charge ? new(charge, result, bottomUp, null)
+            : new(0, null, bottomUp, "No charge meets the targets.");
+    }
+
+    /// <summary>Where a run without usable numbers lies: -1 too little powder, 1 too much (or unusable), 0 = usable.</summary>
+    static int Side(Result r) =>
+        !(r.invalidData || r.invalidPressure || r.invalidPropellant) ? 0
+        : !r.PropellantChargeTooHigh && !r.invalidPropellant && (r.PropellantChargeTooSmall || r.invalidPressure) ? -1 : 1;
+
+    /// <summary>The charge nearest <paramref name="near"/> (0.01 gr, as <paramref name="max"/>) that is inside every
+    /// ticked limit, or null when there is none. More powder means more p, v, load ratio and burnt share and less BT
+    /// and BLT, so the charges inside are one range, and its two ends are found by halving. The pressure maximum counts
+    /// even when its box is not ticked: a charge over it is never put in the place of GRT's.
+    /// <paramref name="run"/> gives the rounded sample and <see cref="Side"/>.</summary>
+    internal static double? Within(Func<double, (SynthSample S, int Side)> run, SynthTargets t, SynthFilters f, int max,
+        int near, CancellationToken ct = default)
+    {
+        f = f with { PMax = true };
+        var seen = new Dictionary<int, (SynthSample S, int Side)>();
+        (SynthSample S, int Side) At(int mc)
+        {
+            if (seen.TryGetValue(mc, out var x)) return x;
+            ct.ThrowIfCancellationRequested();
+            return seen[mc] = run(mc / 100.0 * Units.Grain);
+        }
+        bool Under(int mc)
+        {
+            var (s, side) = At(mc);
+            if (side != 0) return side < 0;
+            return (t.P.Target > 0 && f.PMin && s.P < t.P.Min) || (t.V.Target > 0 && f.VMin && s.V < t.V.Min)
+                || (t.Bt.Target > 0 && f.BtMax && s.Bt > t.Bt.Max)
+                || (t.Blt.Target > 0 && ((f.BltMin || f.BltMax) && !s.BltValid || f.BltMax && s.Blt > t.Blt.Max))
+                || (t.LvMin > 0 && f.LvMin && s.Lv < t.LvMin)
+                || (t.ZMin > 0 && f.ZMin && Math.Round(s.Z, 2) < Math.Round(t.ZMin, 2));
+        }
+        bool Over(int mc)
+        {
+            var (s, side) = At(mc);
+            if (side != 0) return side > 0;
+            return (t.P.Target > 0 && s.P > t.P.Max) || (t.V.Target > 0 && f.VMax && s.V > t.V.Max)
+                || (t.Bt.Target > 0 && f.BtMin && s.Bt < t.Bt.Min)
+                || (t.Blt.Target > 0 && f.BltMin && s.BltValid && s.Blt < t.Blt.Min)
+                || (t.LvMin > 0 && f.LvMax && t.LvMax > 0 && s.Lv > t.LvMax);
+        }
+
+        if (max < 1) return null;
+        int low = 0, lo = max + 1;   // low is under (or no charge), lo is not (or past the last)
+        while (lo - low > 1) { int m = (low + lo) / 2; if (Under(m)) low = m; else lo = m; }
+        int hi = 0, high = max + 1;
+        while (high - hi > 1) { int m = (hi + high) / 2; if (Over(m)) high = m; else hi = m; }
+        if (lo > hi) return null;
+        int best = Math.Clamp(near, lo, hi);
+        var (b, usable) = At(best);
+        return usable == 0 && IsValid(b, t, f) ? best / 100.0 * Units.Grain : null;
     }
 
     /// <summary>synth.ReadResultsRounded: p 0 decimals, v 1, BT and BLT 4 (ms), load ratio 5; z as is.</summary>
@@ -224,6 +298,9 @@ public static class PowderSynthesis
     /// <summary>The error of a case with no room for powder (no case volume, or the bullet fills it): no powder can
     /// be searched on that load.</summary>
     public const string NoCaseVolume = "The case has no volume for powder.";
+
+    /// <summary>The error of a powder the model in use can't work out; the others can still be searched.</summary>
+    public const string PowderUnusable = "The model can't work out this powder.";
 
     static SynthResult Fail(string error) => new(0, null, false, error);
 }

@@ -290,9 +290,8 @@ public sealed class Bnp1SwitchTests : IDisposable
         var vm = dvm.NewPowderSynthesis(PowderSearch.Rows([row], []));
         Assert.Equal("", vm.ModelLabel);
         vm.ToleranceText = "1000";
-        vm.FindCommand.Execute(null);
-        vm.SelectedFound = vm.Found.First();
-        vm.AddCommand.Execute(null);
+        await vm.Inventory.AddAsync(vm.Inventory.Listed.Select(c => c.Item));
+        Assert.Single(vm.Powders);
         vm.P.Enabled = true;
         vm.P.TargetText = "3740"; vm.P.MinText = "3700"; vm.P.MaxText = "3780";
         ws.UseSettings(Bnp1);
