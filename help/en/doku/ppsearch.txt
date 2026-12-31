@@ -8,14 +8,14 @@ This window helps you answer the question "which other powders could I try for t
 ===== Opening it =====
 Choose **Extras ▸ Parametric powder search** or use the toolbar button of the same name. A load file must be open. The window starts from that load: its caliber, projectile, case, seating and its current powder are used. Shotshells are not supported by the synthesis.
 
-The window has four tabs: **Powder inventory**, **Via powder data**, **Via shot development** and **Synthesis results**.
+The window has four tabs: **Powder inventory**, **Via powder data**, **Via shot development** and **Synthesis results**. The window can be resized and maximized, and opens at the size you last gave it.
 
 ===== Tab 1: Powder inventory =====
-Keep a list of the powders you have. On the left is every powder of the database and your own, sorted by manufacturer; a tick marks those already in the inventory. On the right is the inventory.
+Keep a list of the powders you have. On the left is every powder of the database and your own, sorted by manufacturer; a tick marks those already in the inventory. On the right is the inventory. The **Database** column says whether a powder is from GMP's database or your own (User).
 
-  - Pick a manufacturer in the box, or type part of a name, manufacturer or lot in the search box, to shorten the left list.
-  - Select one or more powders (Ctrl or Shift for several) and press **Add to inventory**, or double-click one.
-  - **Remove from inventory** or the Del key takes the selected powders off the right list.
+  - Choose **All**, **GMP** (the program's database) or **User** (your own powders) in the first box, pick a manufacturer in the second, or type part of a name, manufacturer or lot in the search box, to shorten the left list.
+  - Select one or more powders (Ctrl or Shift for several) and press the right arrow (**Add to inventory**), or double-click one.
+  - The left arrow (**Remove from inventory**) or the Del key takes the selected powders off the right list.
   - You can keep several inventories, for example one for rifle and one for pistol powders. Choose one in the box above the right list; **New**, **Copy**, **Rename** and **Delete** are below it.
 
 Every change is saved at once, in the file powder-inventories.json in your user folder.
@@ -33,7 +33,7 @@ Here you choose which powders are used. The left list is your inventory. The rig
   - **Range**: above and below, above only, or below only.
   - **Powders**: all, database powders only, or only your own.
 
-To search every powder there is, make an inventory of them all: on the first tab press **New**, click in the left list, press Ctrl+A and then **Add to inventory**.
+To search every powder there is, make an inventory of them all: on the first tab press **New**, click in the left list, press Ctrl+A and then the right arrow.
 
 Right-click a powder in the left list to take it off the inventory.
 
@@ -66,7 +66,7 @@ Results can be filtered automatically. The "Discard results with..." boxes drop 
 The diagram is at the top and the list of loads below it; drag the line between them to resize. Each finished powder is added to a list with charge, fill, pressure, velocity, energy, burnt share, efficiency, BT, BLT and recoil. Warnings such as over-pressure, a charge that is pressed, or a result outside the tolerance, are shown with the entry.
 
   * Click an entry to see its diagram and values above the list. With **Live diagram** ticked, the diagram also shows each charge as it is tried.
-  * **Sort by** pressure, velocity, BT or BLT, up or down. The button shows the sort in use.
+  * **Sort by** pressure, velocity, BT, BLT, burnt share or efficiency, up or down. The button shows the sort in use.
   * Delete removes an entry.
   * BLT is marked invalid when the initial pressure is higher than 10 % of Pmax.
 

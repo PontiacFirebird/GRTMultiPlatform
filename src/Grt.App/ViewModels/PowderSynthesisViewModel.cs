@@ -19,11 +19,15 @@ public sealed record PowderItem(PowderRow Row)
     public string Maker => Row.Info.Maker;
     public string Name => Row.Info.Name;
     public string LotId => Row.Info.LotId;
+    /// <summary>The database it is from: "GMP" (the program's) or "User" (the user's own powders).</summary>
+    public string Database => DatabaseName(Row.User);
+    public static string DatabaseName(bool user) => user ? Strings.Get("Bnp1_LineUnnamed") : "GMP";
     public string Text => string.Join(" ", new[] { Row.Info.Maker, Row.Info.Name, Row.Info.LotId }.Where(s => s.Length > 0));
 }
 
-/// <summary>The results list's sort (GRT's p_up … blt_down); None keeps the order the powders were run in.</summary>
-public enum SynthSort { None, PUp, PDown, VUp, VDown, BtUp, BtDown, BltUp, BltDown }
+/// <summary>The results list's sort (GRT's p_up … blt_down, then ours: burnt share and efficiency); None keeps the
+/// order the powders were run in.</summary>
+public enum SynthSort { None, PUp, PDown, VUp, VDown, BtUp, BtDown, BltUp, BltDown, BurntUp, BurntDown, EffUp, EffDown }
 
 /// <summary>One target row of "Via shot development": check box, target, min and max in the display unit. Each box
 /// keeps its engine value and the text it was typed in, with that text's unit: a unit change formats the box
@@ -112,6 +116,8 @@ public sealed record SynthResultItem(string Name, double ChargeKg, Result Result
     public double Velocity => Result.MuzzleVelocity;
     public double Bt => Result.MuzzleTime;
     public double Blt => Result.BulletLeadTime10Pmax;
+    public double Burnt => Result.z;
+    public double Efficiency => Result.Efficiency;
     public bool WarnOnly => Warn && !Hazard;
 }
 
@@ -531,6 +537,10 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
         SynthSort.BtDown => b.Bt.CompareTo(a.Bt),
         SynthSort.BltUp => a.Blt.CompareTo(b.Blt),
         SynthSort.BltDown => b.Blt.CompareTo(a.Blt),
+        SynthSort.BurntUp => a.Burnt.CompareTo(b.Burnt),
+        SynthSort.BurntDown => b.Burnt.CompareTo(a.Burnt),
+        SynthSort.EffUp => a.Efficiency.CompareTo(b.Efficiency),
+        SynthSort.EffDown => b.Efficiency.CompareTo(a.Efficiency),
         _ => 0,
     };
 
@@ -572,8 +582,9 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
 
     // ---- configuration file ----
 
-    /// <summary>GRT's result_sortby keys, in <see cref="SynthSort"/> order.</summary>
-    static readonly string[] SortKeys = ["", "p_up", "p_down", "v_up", "v_down", "bt_up", "bt_down", "blt_up", "blt_down"];
+    /// <summary>GRT's result_sortby keys (the last four are ours), in <see cref="SynthSort"/> order.</summary>
+    static readonly string[] SortKeys = ["", "p_up", "p_down", "v_up", "v_down", "bt_up", "bt_down", "blt_up", "blt_down",
+        "z_up", "z_down", "eff_up", "eff_down"];
 
     /// <summary>The window's settings and the powders used, as the configuration file keeps them.</summary>
     public PowderSearchConfig ToConfig() => new(Source, Range, Factor, Number(ToleranceText) ?? 0,

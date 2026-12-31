@@ -9,12 +9,13 @@
         Title="{l:Str Synth_Title}" Width="{l:Scaled 1000}" Height="{l:Scaled 800}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 600}"
         WindowStartupLocation="CenterOwner">
   <Window.Resources>
-    <!-- a powder as GRT's window lists it: manufacturer, product, lot (its date) -->
+    <!-- a powder as GRT's window lists it: manufacturer, product, lot (its date); and the database it is from -->
     <DataTemplate x:Key="PowderTemplate" x:DataType="vm:PowderItem">
-      <Grid ColumnDefinitions="2*,3*,2*">
+      <Grid ColumnDefinitions="5*,8*,5*,4*">
         <TextBlock Text="{Binding Maker}" TextTrimming="CharacterEllipsis" />
         <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
         <TextBlock Grid.Column="2" Text="{Binding LotId}" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
+        <TextBlock Grid.Column="3" Text="{Binding Database}" TextTrimming="CharacterEllipsis" Margin="8,0,0,0" />
       </Grid>
     </DataTemplate>
   </Window.Resources>
@@ -50,6 +51,18 @@
       <Setter Property="Height" Value="{l:Scaled 30}" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <!-- the slim buttons between the two inventory lists -->
+    <Style Selector="Button.arrow">
+      <Setter Property="Width" Value="{l:Scaled 34}" />
+      <Setter Property="Height" Value="{l:Scaled 34}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.arrow">
+      <Setter Property="Stroke" Value="{DynamicResource GrtText}" />
+      <Setter Property="StrokeThickness" Value="2" />
     </Style>
   </Window.Styles>
   <DockPanel>
@@ -91,16 +104,19 @@
                 <TextBlock Text="{l:Str Synth_AllPowders}" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <TextBlock Text="{Binding Listed.Count, StringFormat=({0})}" Classes="derived" VerticalAlignment="Center" />
               </StackPanel>
-              <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,8,3*" Margin="0,4,0,0">
-                <ComboBox x:Name="MakerBox" AutomationProperties.Name="{l:Str Bnp1List_Maker}" HorizontalAlignment="Stretch"
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="3*,6,4*,6,5*" Margin="0,4,0,0">
+                <ComboBox x:Name="DatabaseBox" AutomationProperties.Name="{l:Str Synth_Database}" ToolTip.Tip="{l:Str Synth_Database}"
+                          HorizontalAlignment="Stretch" ItemsSource="{Binding Databases}" SelectedIndex="{Binding DatabaseIndex}" />
+                <ComboBox x:Name="MakerBox" Grid.Column="2" ToolTip.Tip="{l:Str Bnp1List_Maker}" AutomationProperties.Name="{l:Str Bnp1List_Maker}" HorizontalAlignment="Stretch"
                           ItemsSource="{Binding Makers}" SelectedIndex="{Binding MakerIndex}" />
-                <TextBox x:Name="PowderSearchBox" Grid.Column="2" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                <TextBox x:Name="PowderSearchBox" Grid.Column="4" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                          PlaceholderText="{l:Str BurnRate_Search}" AutomationProperties.Name="{l:Str BurnRate_Search}" />
               </Grid>
-              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="20,2*,3*,2*">
+              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="20,5*,8*,5*,4*">
                 <TextBlock Grid.Column="1" Text="{l:Str Bnp1List_Maker}" />
                 <TextBlock Grid.Column="2" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
                 <TextBlock Grid.Column="3" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                <TextBlock Grid.Column="4" Text="{l:Str Synth_Database}" Margin="8,0,0,0" />
               </Grid>
               <ListBox x:Name="AllList" Classes="powders" AutomationProperties.Name="{l:Str Synth_AllPowders}"
                        ItemsSource="{Binding Listed}" SelectionMode="Multiple" DoubleTapped="OnAllDoubleTapped">
@@ -118,9 +134,15 @@
                 </ListBox.ItemTemplate>
               </ListBox>
             </DockPanel>
-            <StackPanel Grid.Column="1" Margin="10,0" Spacing="8" VerticalAlignment="Center">
-              <Button x:Name="InvAddButton" Classes="dialog" Content="{l:Str Synth_InvAdd}" HorizontalAlignment="Stretch" Click="OnAddToInventory" />
-              <Button x:Name="InvRemoveButton" Classes="dialog" Content="{l:Str Synth_InvRemove}" HorizontalAlignment="Stretch" Click="OnRemoveFromInventory" />
+            <StackPanel Grid.Column="1" Margin="6,0" Spacing="8" VerticalAlignment="Center">
+              <Button x:Name="InvAddButton" Classes="arrow" ToolTip.Tip="{l:Str Synth_InvAdd}"
+                      AutomationProperties.Name="{l:Str Synth_InvAdd}" Click="OnAddToInventory">
+                <Path Classes="arrow" Data="M0,6 L15,6 M9,0 L15,6 L9,12" />
+              </Button>
+              <Button x:Name="InvRemoveButton" Classes="arrow" ToolTip.Tip="{l:Str Synth_InvRemove}"
+                      AutomationProperties.Name="{l:Str Synth_InvRemove}" Click="OnRemoveFromInventory">
+                <Path Classes="arrow" Data="M15,6 L0,6 M6,0 L0,6 L6,12" />
+              </Button>
             </StackPanel>
             <DockPanel Grid.Column="2" x:DataType="vm:PowderInventoryViewModel">
               <DockPanel DockPanel.Dock="Top" Height="{l:Scaled 32}">
@@ -135,10 +157,11 @@
                 <Button Content="{l:Str Look_Rename}" Command="{Binding RenameCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
                 <Button Content="{l:Str Look_Delete}" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
               </UniformGrid>
-              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+              <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="5*,8*,5*,4*">
                 <TextBlock Text="{l:Str Bnp1List_Maker}" />
                 <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
                 <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                <TextBlock Grid.Column="3" Text="{l:Str Synth_Database}" Margin="8,0,0,0" />
               </Grid>
               <TextBlock DockPanel.Dock="Bottom" Text="{Binding MissingText}" IsVisible="{Binding HasMissing}" Classes="derived"
                          TextWrapping="Wrap" Margin="0,6,0,0" />
@@ -192,10 +215,11 @@
                   <ComboBox x:Name="DataInventoryBox" AutomationProperties.Name="{l:Str Synth_InvName}" HorizontalAlignment="Stretch"
                             ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName, Mode=TwoWay}" />
                 </DockPanel>
-                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="5*,8*,5*,4*">
                   <TextBlock Text="{l:Str Bnp1List_Maker}" />
                   <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
                   <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                  <TextBlock Grid.Column="3" Text="{l:Str Synth_Database}" Margin="8,0,0,0" />
                 </Grid>
                 <ListBox x:Name="MyList" Classes="powders" AutomationProperties.Name="{l:Str Synth_MyInventory}" ItemsSource="{Binding Items}"
                          ItemTemplate="{StaticResource PowderTemplate}" SelectionMode="Multiple" KeyDown="OnInventoryKey">
@@ -211,10 +235,11 @@
                   <TextBlock Text="{l:Str Synth_Used}" FontWeight="SemiBold" VerticalAlignment="Center" />
                   <TextBlock Text="{Binding Powders.Count, StringFormat=({0})}" Classes="derived" VerticalAlignment="Center" />
                 </StackPanel>
-                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="2*,3*,2*">
+                <Grid DockPanel.Dock="Top" Classes="columns" ColumnDefinitions="5*,8*,5*,4*">
                   <TextBlock Text="{l:Str Bnp1List_Maker}" />
                   <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" Margin="8,0,0,0" />
                   <TextBlock Grid.Column="2" Text="{l:Str BurnRate_Lot}" Margin="8,0,0,0" />
+                  <TextBlock Grid.Column="3" Text="{l:Str Synth_Database}" Margin="8,0,0,0" />
                 </Grid>
                 <Panel>
                   <ListBox x:Name="PowderList" Classes="powders" AutomationProperties.Name="{l:Str Synth_Used}" ItemsSource="{Binding Powders}"
@@ -349,6 +374,10 @@
                       <MenuItem Header="{l:Str Synth_SortBtDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtDown}" />
                       <MenuItem Header="{l:Str Synth_SortBltUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltUp}" />
                       <MenuItem Header="{l:Str Synth_SortBltDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltDown}" />
+                      <MenuItem Header="{l:Str Synth_SortBurntUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BurntUp}" />
+                      <MenuItem Header="{l:Str Synth_SortBurntDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BurntDown}" />
+                      <MenuItem Header="{l:Str Synth_SortEffUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.EffUp}" />
+                      <MenuItem Header="{l:Str Synth_SortEffDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.EffDown}" />
                     </MenuFlyout>
                   </Button.Flyout>
                 </Button>

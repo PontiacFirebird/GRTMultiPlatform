@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="装药量" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="加载文件时出现 XML 错误:&#10;&quot;{0}&quot;。&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="继续" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="数据库" edited="false" />
  <constant name="GMP_Synth.kDelete" value="删除条目(_D)" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="结果图表" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="将结果列表保存为 HTML(_H)…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="已燃 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="已燃 ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="排序依据" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="效率 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="效率 ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="压力 ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="压力 ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="速度 ▼" edited="false" />

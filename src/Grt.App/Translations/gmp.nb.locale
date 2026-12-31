@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Ladning" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Det oppstod XML-feil under innlasting av filen:&#10;«{0}».&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Fortsett" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Database" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Slett oppføring" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Resultatdiagram" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Lagre resultatlisten som _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="brent ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="brent ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Sorter etter" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="virkningsgrad ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="virkningsgrad ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="trykk ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="trykk ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="hastighet ▼" edited="false" />

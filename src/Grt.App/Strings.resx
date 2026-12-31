@@ -1192,6 +1192,10 @@ IMPORTANT: This area is fixed by standards bodies (for example CIP). The value i
   <data name="Synth_SortBtDown" xml:space="preserve"><value>BT ▼</value></data>
   <data name="Synth_SortBltUp" xml:space="preserve"><value>BLT ▲</value></data>
   <data name="Synth_SortBltDown" xml:space="preserve"><value>BLT ▼</value></data>
+  <data name="Synth_SortBurntUp" xml:space="preserve"><value>burnt ▲</value></data>
+  <data name="Synth_SortBurntDown" xml:space="preserve"><value>burnt ▼</value></data>
+  <data name="Synth_SortEffUp" xml:space="preserve"><value>efficiency ▲</value></data>
+  <data name="Synth_SortEffDown" xml:space="preserve"><value>efficiency ▼</value></data>
   <data name="Synth_Charge" xml:space="preserve"><value>Charge</value></data>
   <data name="Synth_Invalid" xml:space="preserve"><value>invalid</value></data>
   <data name="Synth_ShowDiagramMenu" xml:space="preserve"><value>Show results _diagram…</value></data>
@@ -1954,6 +1958,7 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="Synth_MyInventory" xml:space="preserve"><value>My powder inventory</value></data>
   <data name="Synth_Used" xml:space="preserve"><value>Powders that will be used</value></data>
   <data name="Synth_AllPowders" xml:space="preserve"><value>All powders</value></data>
+  <data name="Synth_Database" xml:space="preserve"><value>Database</value></data>
   <data name="Synth_InvAdd" xml:space="preserve"><value>_Add to inventory</value></data>
   <data name="Synth_InvRemove" xml:space="preserve"><value>_Remove from inventory</value></data>
   <data name="Synth_InvName" xml:space="preserve"><value>Name of the inventory</value></data>

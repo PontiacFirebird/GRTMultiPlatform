@@ -115,7 +115,7 @@ public class PowderInventoryTests
     {
         using var fx = new Fx();
         var inv = fx.Vm().Inventory;
-        Assert.Equal(["all", "Alliant", "Hodgdon", "IMR", "Winchester"], inv.Makers);
+        Assert.Equal(["All", "Alliant", "Hodgdon", "IMR", "Winchester"], inv.Makers);
         Assert.Equal(["Alliant", "Hodgdon", "Hodgdon", "Hodgdon", "IMR", "Winchester"], inv.Listed.Select(c => c.Item.Maker));
         inv.MakerIndex = 2;
         Assert.Equal(3, inv.Listed.Count);
@@ -372,6 +372,16 @@ public class PowderInventoryTests
             Dispatcher.UIThread.RunJobs();
             var all = Get<ListBox>("AllList");
             Assert.Equal(3, all.ItemCount);
+            var db = Get<ComboBox>("DatabaseBox");
+            Assert.Equal(["All", "GMP", "User"], db.Items.Cast<string>());
+            db.SelectedIndex = 1;
+            Assert.Equal(["GMP", "GMP"], all.Items.Cast<PowderChoice>().Select(c => c.Item.Database));
+            db.SelectedIndex = 2;
+            Assert.Equal("User", Assert.Single(all.Items.Cast<PowderChoice>()).Item.Database);
+            db.SelectedIndex = 0;
+            Assert.Equal(3, all.ItemCount);
+            Assert.True(w.CanResize);
+            Assert.True(all.Bounds.Width > 430, $"{all.Bounds.Width}");   // the arrows leave the lists the width
             all.SelectAll();
             Click("InvAddButton");
             Get<TextBox>("PowderSearchBox").Text = "";
@@ -409,6 +419,26 @@ public class PowderInventoryTests
             Assert.Equal("Powders that will be used: 2", Get<TextBlock>("PowdersLabel").Text);
         }
         finally { w.Close(); }
+    }
+
+    /// <summary>The burnt share and efficiency sorts, up and down, and that the configuration keeps them.</summary>
+    [AvaloniaFact]
+    public void Results_SortByBurntAndEfficiency()
+    {
+        using var fx = new Fx();
+        var (vm, _) = Rifle(fx);
+        foreach (var (name, z, eff) in new[] { ("a", 0.9, 0.31), ("b", 0.8, 0.33), ("c", 1.0, 0.29) })
+            vm.Results.Add(new(name, 0, new Result { z = z, Efficiency = eff }, default, [], false, false));
+        foreach (var (by, order) in new[] { (SynthSort.BurntUp, "bac"), (SynthSort.BurntDown, "cab"), (SynthSort.EffUp, "cab"), (SynthSort.EffDown, "bac") })
+        {
+            vm.SortCommand.Execute(by);
+            Assert.Equal(order, string.Concat(vm.Results.Select(r => r.Name)));
+            Assert.Equal(by switch { SynthSort.BurntUp => "z_up", SynthSort.BurntDown => "z_down", SynthSort.EffUp => "eff_up", _ => "eff_down" },
+                vm.ToConfig().SortBy);
+        }
+        Assert.Equal("efficiency ▼", vm.SortText);
+        var again = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, new Settings(), fx.Rows, fx.Dialogs, new() { Config = vm.ToConfig() });
+        Assert.Equal(SynthSort.EffDown, again.SortBy);
     }
 
     /// <summary>Start synthesis shows the results tab, with the diagram over the list; a refused start stays.</summary>

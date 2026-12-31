@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Γόμωση" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Παρουσιάστηκαν σφάλματα XML κατά τη φόρτωση του αρχείου:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Συνέχεια" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Βάση δεδομένων" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Διαγραφή εγγραφής" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Διάγραμμα αποτελεσμάτων" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Αποθήκευση λίστας αποτελεσμάτων ως _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="καμένο ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="καμένο ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Ταξινόμηση κατά" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="απόδοση ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="απόδοση ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="πίεση ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="πίεση ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="ταχύτητα ▼" edited="false" />

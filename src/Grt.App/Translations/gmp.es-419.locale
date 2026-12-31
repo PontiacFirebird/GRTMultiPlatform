@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Carga" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Se produjeron errores XML al cargar el archivo:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Continuar" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Base de datos" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Eliminar entrada" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagrama de resultados" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Guardar la lista de resultados como _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="quemada ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="quemada ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Ordenar por" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="rendimiento ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="rendimiento ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="presión ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="presión ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="velocidad ▼" edited="false" />

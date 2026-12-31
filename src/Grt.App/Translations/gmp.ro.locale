@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Încărcătură" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Au apărut erori XML la încărcarea fișierului:&#10;„{0}”.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Continuare" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Bază de date" edited="false" />
  <constant name="GMP_Synth.kDelete" value="Ștergere _intrare" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagrama rezultatelor" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Salvare listă de rezultate ca _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="arsă ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="arsă ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Sortare după" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="randament ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="randament ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="presiune ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="presiune ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="viteză ▼" edited="false" />

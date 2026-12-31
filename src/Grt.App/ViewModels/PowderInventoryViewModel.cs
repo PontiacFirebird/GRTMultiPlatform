@@ -31,7 +31,7 @@ public sealed partial class PowderInventoryViewModel : ObservableObject
         (_rows, _store, _dialogs, _name) = (rows, store, dialogs, store.Selected);
         _choices = ByMaker(rows).Select(r => new PowderChoice(new(r))).ToList();
         _makers = _choices.Select(c => c.Item.Row.Info.Maker).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        Makers = [Strings.Get("Synth_SourceAll"), .. _makers];
+        Makers = [Strings.Get("Db_FilterAll"), .. _makers];
         _listed = _choices;
         Names = new(store.All.Select(i => i.Name));
         store.Changed += Reload;
@@ -52,16 +52,21 @@ public sealed partial class PowderInventoryViewModel : ObservableObject
     /// <summary>"all" and each manufacturer.</summary>
     public IReadOnlyList<string> Makers { get; }
     [ObservableProperty] int _makerIndex;
+    /// <summary>All, GMP (the program's database) and User (the user's own powders).</summary>
+    public IReadOnlyList<string> Databases { get; } = [Strings.Get("Db_FilterAll"), PowderItem.DatabaseName(false), PowderItem.DatabaseName(true)];
+    [ObservableProperty] int _databaseIndex;
     [ObservableProperty] string _search = "";
     [ObservableProperty] IReadOnlyList<PowderChoice> _listed;
 
     partial void OnMakerIndexChanged(int value) => List();
+    partial void OnDatabaseIndexChanged(int value) => List();
     partial void OnSearchChanged(string value) => List();
 
     void List()
     {
         var maker = MakerIndex > 0 ? _makers[MakerIndex - 1] : null;
         Listed = _choices.Where(c => (maker == null || string.Equals(c.Item.Row.Info.Maker, maker, StringComparison.OrdinalIgnoreCase))
+            && (DatabaseIndex <= 0 || c.Item.Row.User == (DatabaseIndex == 2))
             && BurnRateRanking.Matches(c.Item.Row.Info, Search ?? "")).ToList();
     }
 

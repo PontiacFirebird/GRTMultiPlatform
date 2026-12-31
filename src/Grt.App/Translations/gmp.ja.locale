@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="装薬量" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="ファイルの読み込み中に XML エラーが発生しました:&#10;「{0}」。&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="続行" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="データベース" edited="false" />
  <constant name="GMP_Synth.kDelete" value="エントリを削除(_D)" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="結果の図" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="結果リストを HTML として保存(_H)…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="燃焼 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="燃焼 ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="並べ替え" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="効率 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="効率 ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="圧力 ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="圧力 ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="速度 ▼" edited="false" />

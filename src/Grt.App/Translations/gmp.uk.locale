@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Заряд" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Під час завантаження файлу виникли помилки XML:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Продовжити" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="База даних" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Видалити запис" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Діаграма результатів" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Зберегти список результатів як _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="згоріло ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="згоріло ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Сортувати за" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="ККД ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="ККД ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="тиск ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="тиск ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="швидкість ▼" edited="false" />

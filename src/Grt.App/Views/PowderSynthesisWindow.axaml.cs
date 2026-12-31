@@ -10,13 +10,13 @@ using Grt.App.ViewModels;
 namespace Grt.App.Views;
 
 /// <summary>GRT's PropellantSynthesisWin: modeless, one per call (GRT opens a new one each time), on the load tab
-/// chosen when it opened. Closing cancels a running search.</summary>
+/// chosen when it opened. It can be resized and maximized (GRT's has a fixed size). Closing cancels a running
+/// search.</summary>
 public partial class PowderSynthesisWindow : Window
 {
     public PowderSynthesisWindow()
     {
         InitializeComponent();
-        DialogFrame.CloseOnly(this);
         Closing += (_, _) => Vm?.Cancel();
         Closed += (_, _) => Vm?.Closed();
         // nothing can be used without an inventory: start where it is filled

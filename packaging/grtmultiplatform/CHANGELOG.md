@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 1.1.67.3 (2026-12-30)
+
+- New: the results of **Extras ▸ Parametric powder search** can also be sorted by **burnt** share and **efficiency**, up or down.
+- New: its **Powder inventory** tab can list only the powders of GMP's database or only your own (**All**, **GMP**, **User**), and the powder lists have a **Database** column that says which one a powder is from.
+- Changed: the buttons between the two inventory lists are now small arrows, which leaves the lists more width.
+- Changed: the window can be resized and maximized, and opens at the size you last gave it.
+
 ## 1.1.67.2 (2026-12-30)
 
 - New: **Extras ▸ Parametric powder search** has a **Powder inventory** tab for the powders you have, sorted by manufacturer. You can keep several named inventories; every change is saved at once. The powders used always come from the inventory: **Manual** takes all of them, **Search for similar powders** only those close to the load's powder. The list follows each setting at once, so there is no Find button.

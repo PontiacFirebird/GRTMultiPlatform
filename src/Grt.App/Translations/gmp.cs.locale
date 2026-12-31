@@ -1826,6 +1826,7 @@
  <constant name="GMP_Synth.kCharge" value="Navážka" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Při načítání souboru došlo k chybám XML:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Pokračovat" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Databáze" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Smazat záznam" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagram výsledků" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Uložit seznam výsledků jako _HTML…" edited="false" />
@@ -1882,7 +1883,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="spáleno ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="spáleno ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Seřadit podle" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="účinnost ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="účinnost ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="tlak ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="tlak ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="rychlost ▼" edited="false" />
