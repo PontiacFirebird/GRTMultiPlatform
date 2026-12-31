@@ -290,4 +290,67 @@ public sealed class LabradarImportTests : IDisposable
         Assert.Equal(("Series 9", "V0"), (Attr(charge, "name"), Attr(charge, "menu")));
         Near([2825.28 * 0.3048, 2832.04 * 0.3048], Velocities(charge));
     }
+
+    // a LabRadar LX set to French writes its headings in French; made-up values
+    const string LxFrench = """
+        Identifiant d'appareil,LLXA0000000
+
+        Numéro de la série,4
+        Nombre de coups,2
+
+        Mode,Carabine
+
+        Stats - Moyenne,900.50,m/s
+
+        Numéro du coup,V0.00m,V25.00m,EC25.00m,FP25.00m,BC G1,BC G7,Date,Heure
+        ,m/s,m/s,J,,,,
+        1,901.00,884.00,3550.00,406.00,0.450,0.220,2026-12-15,14:55:51
+        2,900.00,883.00,3540.00,405.00,0.500,0.250,2026-12-15,14:56:18
+        """;
+
+    const string LxFrenchShot1 = """
+        Identifiant d'appareil,LLXA0000000
+        Numéro de la série,4
+        Numéro du coup,1
+        Date,2026-12-15
+        Heure,14:55:51.574
+
+        Temps (s),Vélocité (m/s),Distance (m),RSB (dB)
+        0.000000,901.00,0.00,0.00
+        0.001928,900.10,1.74,25.62
+        """;
+
+    [Fact]
+    public void Lx_FrenchHeadings_AreRead()
+    {
+        File.WriteAllText(Path.Combine(_dir, "Series4.csv"), LxFrench);
+        File.WriteAllText(Path.Combine(_dir, "Shot1.csv"), LxFrenchShot1);
+        File.WriteAllText(Path.Combine(_dir, "Shot2.csv"), LxFrenchShot1.Replace("Numéro de la série,4", "Numéro de la série,3").Replace("Numéro du coup,1", "Numéro du coup,2"));   // another series
+        var charge = Assert.Single(MeasurementImport.ReadFile(ImportDevice.LabradarFile, Path.Combine(_dir, "Series4.csv")).Charges);
+        Assert.Equal(("Series 4", "V0;V25", "m"), (Attr(charge, "name"), Attr(charge, "menu"), Attr(charge, "menuunit")));
+        Assert.Equal(["Shot1", "Shot2"], Shots(charge).Select(s => Attr(s, "name")));
+        Near([901.00, 900.00], Velocities(charge));
+        Assert.Equal(["2026-12-15 14:55:51", "2026-12-15 14:56:18"], Shots(charge).Select(s => Attr(s, "note")));
+        var points = Points(Shots(charge)[0]);
+        Assert.Equal(2, points.Length);
+        Near([0, 901.00, 0, 1.928, 900.10, 1.74],
+            [points[0].Item1, points[0].Item2, points[0].Item3, points[1].Item1, points[1].Item2, points[1].Item3]);
+        Assert.Empty(Points(Shots(charge)[1]));
+    }
+
+    [Fact]
+    public void Lx_FrenchSemicolonFile_TakesCommaDecimals()
+    {
+        var text = LxFrench.Replace(",", ";").Replace(".", ",");
+        var charge = Assert.Single(LabradarImport.Read(text, "Series4.csv", []).Charges);
+        Assert.Equal(("Series 4", "V0;V25"), (Attr(charge, "name"), Attr(charge, "menu")));
+        Near([901.00, 900.00], Velocities(charge));
+    }
+
+    [Fact]
+    public void OriginalReport_IsNotTakenForAnLxFile()
+    {
+        var charge = Assert.Single(Read(ImportFixtures.LabradarReport, ImportFixtures.LabradarTrack));
+        Assert.Equal(("V0;V10", "yard"), (Attr(charge, "menu"), Attr(charge, "menuunit")));
+    }
 }

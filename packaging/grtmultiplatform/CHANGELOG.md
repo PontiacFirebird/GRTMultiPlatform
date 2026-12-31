@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.68.3 (2026-12-31)
+
+- Fixed: **Import ▸ LabRadar** reads a LabRadar LX series file written in another language, such as French ("Numéro du coup", "Vélocité (m/s)", "Heure"). The LX writes its headings in the language the device is set to, and GMP only knew the English ones, so the file was refused. The table is now found by its distance columns (V0, V25, …) and units, the series number by the file name (Series4.csv) when there is no English heading, and the shot tracks are read too. Reported by Salx (#48).
+- Security: the zips now bundle .NET runtime 8.0.34 (was 8.0.33), and the bundled ShotMarker import plugin (0.2.3) uses Tmds.DBus.Protocol 0.21.3 (was 0.20.0), both for published security fixes. Nothing else changes. Reported by Heppie (#47).
+
 ## 1.1.67.3 (2026-12-30)
 
 - New: the results of **Extras ▸ Parametric powder search** can also be sorted by **burnt** share and **efficiency**, up or down.

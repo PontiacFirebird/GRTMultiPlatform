@@ -107,22 +107,31 @@ public static class LabradarImport
     static readonly Regex LxColumn = new(@"^V\s*(\d+(?:[.,]\d+)?)\s*(m|yd|ft)?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>The separator of a LabRadar LX file, or null for the original LabRadar report. An LX shot table starts
-    /// with a "Shot Number" column, or (its "sep=;" form) with "Shot ID" and V-columns named by distance and unit
-    /// (V9.15m), where the report's are bare (V10).</summary>
+    /// with a "Shot Number" column, or has V-columns named by distance and unit (V9.15m), where the report's are bare
+    /// (V10). The LX writes its headings in the device's language ("Numéro du coup"), so the V-columns, not the
+    /// words, mark the table.</summary>
     static char? LxSeparator(string text)
     {
         foreach (var line in ImportText.Lines(text))
         {
             if (line.StartsWith("Shot Number", StringComparison.OrdinalIgnoreCase) && line.Length > 11 && line[11] is ',' or ';' or '\t')
                 return line[11];
-            if (line.StartsWith("Shot ID", StringComparison.OrdinalIgnoreCase) && line.Length > 7 && line[7] is ',' or ';' or '\t'
-                && line[7] is var sep && ImportText.Fields(line, sep).Any(c => LxColumn.Match(c) is { Success: true } m && m.Groups[2].Success))
-                return sep;
+            foreach (var sep in new[] { ',', ';', '\t' })
+                if (line.Contains(sep) && IsLxTable(ImportText.Fields(line, sep))) return sep;
         }
         return null;
     }
 
-    static bool IsLxHeader(string cell) => ImportText.Is(cell, "Shot Number") || ImportText.Is(cell, "Shot ID");
+    /// <summary>The LX shot table's header: "Shot Number" or "Shot ID" first, or <see cref="IsLxTable"/>.</summary>
+    static bool IsLxHeader(List<string> f) => ImportText.Is(f[0], "Shot Number") || ImportText.Is(f[0], "Shot ID") || IsLxTable(f);
+
+    /// <summary>A header in any language: a label, then a V-column named by distance and unit (V0.00m).</summary>
+    static bool IsLxTable(List<string> f) => f.Count > 2 && !ImportText.TryNumber(f[0], ',', out _) && f.Skip(1).Any(IsLxVColumn);
+
+    static bool IsLxVColumn(string cell) => LxColumn.Match(cell) is { Success: true } m && m.Groups[2].Success;
+
+    static readonly Regex DateValue = new(@"^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})$", RegexOptions.CultureInvariant);
+    static readonly Regex TimeValue = new(@"^\d{1,2}:\d{2}(:\d{2}([.,]\d+)?)?$", RegexOptions.CultureInvariant);
 
     /// <summary>A LabRadar LX series file (the report reader above finds nothing in it): "Series Number,9",
     /// then a "Shot Number,V0.00m,V9.14m,KE9.14m,…,Date,Time" header, a units row (",ft/s,ft/s,J,…") and one row per
@@ -131,7 +140,9 @@ public static class LabradarImport
     /// metres (9.14 m even when set to 10 yd), so the menu unit is m and the columns keep their metre names (V9.14).</summary>
     static ImportResult ReadLx(string text, string fileName, char sep, IReadOnlyList<Track> tracks)
     {
-        var number = 0;
+        // "Series Number,9" names the series; in another language the file name does (Series4.csv)
+        var number = LxName.Match(Path.GetFileNameWithoutExtension(fileName)) is { Success: true } byName
+            && ImportText.TryInt(Regex.Replace(byName.Value, @"\D", ""), out var fromName) ? fromName : 0;
         List<string>? cols = null;
         var seriesCol = -1;
         List<(int Index, string Name)> vcols = [];
@@ -153,7 +164,7 @@ public static class LabradarImport
             }
             if (SepLine(line) is not null) continue;
             if (ImportText.Is(f[0], "Series Number") || ImportText.Is(f[0], "Series No")) number = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
-            else if (IsLxHeader(f[0]))
+            else if (IsLxHeader(f))
             {
                 cols = f;
                 seriesCol = f.FindIndex(c => ImportText.Is(c, "Series Number"));   // Series9Shots.csv names it per row
@@ -174,8 +185,10 @@ public static class LabradarImport
                     series.SetAttributeValue("sourceoptions", MeasurementEdit.Text("{}"));
                     charges.Add(series);
                 }
-                string Col(string name) => cols.FindIndex(c => ImportText.Is(c, name)) is var i and >= 0 ? f[i] : "";
-                var shot = MeasurementEdit.NewShot($"Shot{shotNo}", ImportText.Ms(v, velocityUnit), $"{Col("Date")} {Col("Time")}".Trim());
+                // Date and Time by name, or (headings in another language: Date, Heure) the first cell that reads as one
+                string Col(string name, Regex value) => cols.FindIndex(c => ImportText.Is(c, name)) is var i and >= 0 ? f[i]
+                    : f.Skip(1).FirstOrDefault(value.IsMatch) ?? "";
+                var shot = MeasurementEdit.NewShot($"Shot{shotNo}", ImportText.Ms(v, velocityUnit), $"{Col("Date", DateValue)} {Col("Time", TimeValue)}".Trim());
                 foreach (var (i, name) in vcols)
                     if (ImportText.TryNumber(f[i], sep, out var cv))
                         shot.SetAttributeValue(name, MeasurementEdit.Number(ImportText.Ms(cv, velocityUnit)));
@@ -215,6 +228,8 @@ public static class LabradarImport
         int shotNo = 0, seriesNo = 0;
         double time = 0, velocity = 0, distance = 0;   // unit factors; 0 = no header yet, or a unit not known
         var points = new List<Point>();
+        bool labelled = false, header = false;
+        var numbers = new List<int>();   // "label,whole number" lines before the table, in order
         foreach (var line in ImportText.Lines(text))
         {
             if (SepLine(line) is { } s)
@@ -223,26 +238,42 @@ public static class LabradarImport
                 continue;
             }
             var f = ImportText.Fields(line, sep);
-            if (ImportText.Is(f[0], "Shot No") || ImportText.Is(f[0], "Shot Number")) shotNo = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
-            else if (ImportText.Is(f[0], "Series Number")) seriesNo = f.Count > 1 && ImportText.TryInt(f[1], out var sn) ? sn : 0;
-            else if (f[0].StartsWith("Time (", StringComparison.OrdinalIgnoreCase) && f.Count >= 3)
+            if (ImportText.Is(f[0], "Shot No") || ImportText.Is(f[0], "Shot Number")) { shotNo = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0; labelled = true; }
+            else if (ImportText.Is(f[0], "Series Number")) { seriesNo = f.Count > 1 && ImportText.TryInt(f[1], out var sn) ? sn : 0; labelled = true; }
+            else if (TrackUnits(f) is { } units)
             {
-                time = Unit(f[0]) switch { "s" => 1000, "ms" => 1, _ => 0 };
-                velocity = Unit(f[1]) switch { "fps" or "ft/sec" or "ft/s" => ImportText.FtToM, "m/s" => 1, _ => 0 };
-                distance = Unit(f[2]) switch { "yd" or "yds" or "yards" or "yard" => Grt.Engine.Units.Yard, "ft" => ImportText.FtToM, "m" => 1, _ => 0 };
+                (time, velocity, distance) = units;
+                header = true;
             }
+            else if (!header && f.Count == 2 && ImportText.TryInt(f[1], out var number)) numbers.Add(number);
             else if (time > 0 && velocity > 0 && distance > 0 && f.Count >= 3
                      && ImportText.TryNumber(f[0], sep, out var t) && ImportText.TryNumber(f[1], sep, out var v)
                      && ImportText.TryNumber(f[2], sep, out var d) && v > 0)
                 points.Add(new(t * time, v * velocity, d * distance));
         }
+        // headings in another language (Numéro de la série, Numéro du coup): the LX writes the series number, then the shot number
+        if (!labelled && numbers.Count >= 2) (seriesNo, shotNo) = (numbers[0], numbers[1]);
+        else if (!labelled && numbers.Count == 1) shotNo = numbers[0];
         return new(shotNo, seriesNo, points);
+    }
+
+    /// <summary>The track table's header by its units, whatever the language: "Time (s),Velocity (m/s),Distance (m)"
+    /// or "Temps (s),Vélocité (m/s),Distance (m)" give (ms, m/s, m) factors; null if it isn't one.</summary>
+    static (double, double, double)? TrackUnits(List<string> f)
+    {
+        if (f.Count < 3) return null;
+        double time = Unit(f[0]) switch { "s" => 1000, "ms" => 1, _ => 0 },
+            velocity = Unit(f[1]) switch { "fps" or "ft/sec" or "ft/s" => ImportText.FtToM, "m/s" => 1, _ => 0 },
+            distance = Unit(f[2]) switch { "yd" or "yds" or "yards" or "yard" => Grt.Engine.Units.Yard, "ft" => ImportText.FtToM, "m" => 1, _ => 0 };
+        // an English header with a unit we don't know still starts the table (no points are read from it, as before)
+        return time > 0 && velocity > 0 && distance > 0 || f[0].StartsWith("Time (", StringComparison.OrdinalIgnoreCase) ? (time, velocity, distance) : null;
     }
 
     static char TrackSeparator(string text)
     {
         foreach (var line in ImportText.Lines(text))
-            if (line.StartsWith("Time (", StringComparison.OrdinalIgnoreCase) && line.IndexOf(')') is var b and > 0 && b + 1 < line.Length && line[b + 1] is ',' or ';' or '\t')
+            if (line.IndexOf(')') is var b and > 0 && b + 1 < line.Length && line[b + 1] is ',' or ';' or '\t'
+                && (line.StartsWith("Time (", StringComparison.OrdinalIgnoreCase) || TrackUnits(ImportText.Fields(line, line[b + 1])) is not null))
                 return line[b + 1];
         return ';';
     }
