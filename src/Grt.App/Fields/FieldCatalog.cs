@@ -116,7 +116,7 @@ public static class FieldCatalog
         new("propellant", "Group_propellant", "propellant",
         [
             T("propellant", "mname"), T("propellant", "pname"), T("propellant", "lotid"),
-            N("propellant", "Ba", decimals: ConstantDecimals) with { Min = 0.1, Max = 15 }, N("propellant", "Qex", "kJ/kg"), N("propellant", "k", decimals: ConstantDecimals) with { Min = 1.0001, Max = 1.5 },
+            N("propellant", "Ba", decimals: ConstantDecimals) with { Min = 0.1, Max = 15 }, Q("propellant", "Qex", Quantity.SpecificEnergy, "kJ/kg"), N("propellant", "k", decimals: ConstantDecimals) with { Min = 1.0001, Max = 1.5 },
             N("propellant", "a0", decimals: ConstantDecimals), N("propellant", "a1"),
             N("propellant", "z1", decimals: ConstantDecimals), N("propellant", "z2", decimals: ConstantDecimals),
             N("propellant", "pn") with { Standard = 1 },   // GMP's own: pressure exponent

@@ -136,7 +136,7 @@ public sealed partial class CaliberRowViewModel : ObservableObject
         if (f.Kind is CaliberValueKind.Text or CaliberValueKind.Date or CaliberValueKind.Number || raw.Trim().Length == 0
             || !FieldViewModel.TryParse(raw, out var v))
             return (unit, raw);
-        if (u is var (shown, stored)) return (unit, shown.FromBase(stored.ToBase(v)).ToString("F" + Decimals(shown), Inv));
+        if (u is var (shown, stored)) return (unit, UnitCatalog.Convert(v, stored, shown).ToString("F" + Decimals(shown), Inv));
         return ($"° ({UnitConverter.ToDms(v, 2)})", v.ToString("F2", Inv));   // an angle: GRT adds d°m's" in brackets
     }
 }
@@ -394,7 +394,7 @@ public sealed partial class CartridgeDesignerViewModel : ObservableObject
         if (t.Length == 0 || f.Kind is CaliberValueKind.Text or CaliberValueKind.Date || !FieldViewModel.TryParse(t, out var v))
             Design.Set(f.Column, f.Kind is CaliberValueKind.Text or CaliberValueKind.Date ? text : t);
         else if (CaliberRowViewModel.Units(f, Units) is var (shown, stored))
-            Design.SetNumber(f.Column, stored.FromBase(shown.ToBase(v)));
+            Design.SetNumber(f.Column, UnitCatalog.Convert(v, shown, stored));
         else Design.SetNumber(f.Column, v);
     }
 

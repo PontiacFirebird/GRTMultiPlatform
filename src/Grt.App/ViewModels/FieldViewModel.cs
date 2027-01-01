@@ -199,9 +199,14 @@ public sealed partial class FieldViewModel : ObservableObject
 
     /// <summary>Writes a base-unit value at full precision through the typing path (dirty state, recompute);
     /// an assistant's result, which the shown text would round.</summary>
-    public void SetBase(double value)
+    public void SetBase(double value) => SetStored(StoredUnit is { } s ? s.FromBase(value) : value);
+
+    /// <summary><see cref="SetBase"/> for a value in the display unit (an assistant's result box): converted as a typed
+    /// value is, so 0.40123 cm² stores 40.123 mm² exactly.</summary>
+    public void SetShown(double shown) => SetStored(FromDisplay(shown));
+
+    void SetStored(double stored)
     {
-        double stored = StoredUnit is { } s ? s.FromBase(value) : value;
         // A linked input rewritten (OAL from CBTO) that still shows the same value keeps its mark.
         var state = MeasureState;
         bool keep = CanMeasure && state != Grt.Core.MeasureState.Unverified
@@ -468,11 +473,13 @@ public sealed partial class FieldViewModel : ObservableObject
         }
     }
 
+    // UnitCatalog.Convert: units a power of ten apart (g/cm³ → kg/m³, cm² → mm²) shift the decimal point, so a value
+    // typed in another unit stores the very number typing it in the file's unit does.
     double ToDisplay(double stored) =>
-        DisplayUnit is { } d && StoredUnit is { } s ? d.FromBase(s.ToBase(stored)) : stored;
+        DisplayUnit is { } d && StoredUnit is { } s ? UnitCatalog.Convert(stored, s, d) : stored;
 
     double FromDisplay(double shown) =>
-        DisplayUnit is { } d && StoredUnit is { } s ? s.FromBase(d.ToBase(shown)) : shown;
+        DisplayUnit is { } d && StoredUnit is { } s ? UnitCatalog.Convert(shown, d, s) : shown;
 
     /// <summary>Rounded to the display unit's (or the field's) decimals, trailing zeros dropped (kept for powder
     /// mass in grain); otherwise 10 significant digits, which hides binary noise (57.149999999999999 → 57.15).</summary>

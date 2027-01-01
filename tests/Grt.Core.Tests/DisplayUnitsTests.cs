@@ -272,6 +272,13 @@ public class DisplayUnitsTests
     [InlineData("kg/m³", "kg/m3")]
     [InlineData("in²", "in2")]
     [InlineData("lb/ft³", "lb/ft3")]
+    [InlineData("cm²", "cm2")]
+    [InlineData("g/cm³", "g/cm3")]
+    [InlineData("gr/in³", "gr/in3")]
+    [InlineData("grain/in3", "gr/in3")]
+    [InlineData("grain/in³", "gr/in3")]
+    [InlineData("kJ/kg", "kJ/kg")]
+    [InlineData("J/g", "J/g")]
     public void Find_TakesGrtSpellings(string grt, string ours) => Assert.Equal(ours, Find(grt)!.Symbol);
 
     /// <summary>Grains show as "gr" (and "gr H2O"); the stored symbol, the cfg and the file unit
@@ -372,5 +379,77 @@ public class DisplayUnitsTests
         Assert.True(UnitSet.Imperial.Is(UnitSet.Imperial));
         Assert.Equal("system=mixed", u.ToCfg());
         Assert.True(UnitSet.Parse(u.ToCfg()).Is(UnitSet.Metric));   // the cfg has no per-quantity system
+    }
+
+    // The display-only units: the factors against hand values.
+    [Fact]
+    public void NewUnits_FactorsAgainstHandValues()
+    {
+        Assert.Equal(1000.0, KilogramPerCubicMetre.FromBase(GramPerCubicCentimetre.ToBase(1)));            // 1 g/cm³ = 1000 kg/m³
+        Near(3.9542721014575886, KilogramPerCubicMetre.FromBase(GrainPerCubicInch.ToBase(1)));            // 0.06479891 g / 16.387064 cm³
+        Near(0.06479891 / 16.387064 * 1000, GrainPerCubicInch.Factor);
+        Near(7000.0 / 1728, GrainPerCubicInch.FromBase(PoundPerCubicFoot.ToBase(1)));                     // 1 lb/ft³ = 7000 gr / 1728 in³
+        Near(100, SquareMillimetre.FromBase(SquareCentimetre.ToBase(1)));                                 // 1 cm² = 100 mm²
+        Near(1 / 6.4516, SquareInch.FromBase(SquareCentimetre.ToBase(1)));                                // 1 in² = 6.4516 cm²
+        Assert.Equal(1.0, KilojoulePerKilogram.FromBase(JoulePerGram.ToBase(1)));                         // 1 J/g = 1 kJ/kg
+        Assert.Equal(("cm2", "g/cm3", "gr/in3", "kJ/kg", "J/g"),
+            (SquareCentimetre.Label, GramPerCubicCentimetre.Label, GrainPerCubicInch.Label, KilojoulePerKilogram.Label, JoulePerGram.Label));
+    }
+
+    /// <summary>The ruler cycles in catalog order: metric units together, then the imperial ones.</summary>
+    [Fact]
+    public void NewUnits_CycleOrder()
+    {
+        Assert.Equal(["mm2", "cm2", "in2"], For(Quantity.Area).Select(u => u.Symbol));
+        Assert.Equal(["kg/m3", "g/cm3", "lb/ft3", "gr/in3"], For(Quantity.Density).Select(u => u.Symbol));
+        Assert.Equal(["kJ/kg", "J/g"], For(Quantity.SpecificEnergy).Select(u => u.Symbol));
+        Assert.Same(SquareCentimetre, Next(SquareMillimetre));
+        Assert.Same(SquareMillimetre, Next(SquareInch));
+        Assert.Same(GramPerCubicCentimetre, Next(KilogramPerCubicMetre));
+        Assert.Same(KilogramPerCubicMetre, Next(GrainPerCubicInch));
+        Assert.Same(KilojoulePerKilogram, Next(JoulePerGram));
+    }
+
+    /// <summary>GRT's defaults stay: Qex kJ/kg, pc/pcd kg/m³, Aeff mm², in both systems (no imperial Qex unit: J/gr
+    /// would mix metric and imperial units).</summary>
+    [Fact]
+    public void NewUnits_DefaultsUnchanged()
+    {
+        foreach (var u in new[] { UnitSet.Metric, UnitSet.Imperial, UnitSet.Default, UnitSet.PerQuantity(_ => true), UnitSet.PerQuantity(_ => false) })
+        {
+            Assert.Same(KilojoulePerKilogram, u["Qex", Quantity.SpecificEnergy]);
+            Assert.Same(KilojoulePerKilogram, u[Quantity.SpecificEnergy]);
+        }
+        Assert.Same(KilogramPerCubicMetre, UnitSet.Default["pc", Quantity.Density]);
+        Assert.Same(SquareMillimetre, UnitSet.Default["Aeff", Quantity.Area]);
+        var c = UnitSet.Default.With("Qex", JoulePerGram).With("pc", GrainPerCubicInch).With("Aeff", SquareCentimetre);
+        var back = UnitSet.Parse(c.ToCfg());
+        Assert.Same(JoulePerGram, back["Qex", Quantity.SpecificEnergy]);
+        Assert.Same(GrainPerCubicInch, back["pc", Quantity.Density]);
+        Assert.Same(SquareCentimetre, back["Aeff", Quantity.Area]);
+    }
+
+    /// <summary>Units a power of ten apart move the decimal point: no binary rounding from the unit change.</summary>
+    [Theory]
+    [InlineData(1.005, "g/cm3", "kg/m3", 1005)]
+    [InlineData(1.6035, "g/cm3", "kg/m3", 1603.5)]
+    [InlineData(1603.5, "kg/m3", "g/cm3", 1.6035)]
+    [InlineData(0.40123, "cm2", "mm2", 40.123)]
+    [InlineData(40.123, "mm2", "cm2", 0.40123)]
+    [InlineData(1e-300, "cm2", "mm2", 1e-298)]
+    [InlineData(-2.5, "g/cm3", "kg/m3", -2500)]
+    [InlineData(3730, "J/g", "kJ/kg", 3730)]
+    [InlineData(0.1, "mm", "mm", 0.1)]
+    public void Convert_PowerOfTen_IsExact(double value, string from, string to, double want) =>
+        Assert.Equal(want, UnitCatalog.Convert(value, Find(from)!, Find(to)!));
+
+    [Fact]
+    public void Convert_OtherUnits_GoThroughTheBase()
+    {
+        Assert.Equal(GrainPerCubicInch.FromBase(1600), UnitCatalog.Convert(1600, KilogramPerCubicMetre, GrainPerCubicInch));
+        Assert.Equal(Fahrenheit.FromBase(21.1), UnitCatalog.Convert(21.1, Celsius, Fahrenheit));
+        Assert.Equal(double.PositiveInfinity, UnitCatalog.Convert(double.PositiveInfinity, SquareCentimetre, SquareMillimetre));
+        Assert.True(double.IsNaN(UnitCatalog.Convert(double.NaN, GramPerCubicCentimetre, KilogramPerCubicMetre)));
+        Assert.Equal(0.0, UnitCatalog.Convert(0, GramPerCubicCentimetre, KilogramPerCubicMetre));
     }
 }

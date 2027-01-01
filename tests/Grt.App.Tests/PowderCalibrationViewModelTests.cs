@@ -248,11 +248,12 @@ public sealed class PowderCalibrationViewModelTests : IDisposable
         Assert.Equal(start.Get("Qex") + 100, vm.Model!.Get("Qex"), 6);
 
         // pc in lb/ft³: picked in the window, the app is told, the text, slider and range follow
+        int lbAt = UnitCatalog.For(Quantity.Density).ToList().IndexOf(UnitCatalog.PoundPerCubicFoot);
         Assert.Equal(0, P("pc").UnitIndex);
-        P("pc").UnitIndex = 1;
+        P("pc").UnitIndex = lbAt;
         Assert.Equal(UnitCatalog.PoundPerCubicFoot, told!["pc", Quantity.Density]);
         Assert.Equal(UnitCatalog.KilogramPerCubicMetre, told["pcd", Quantity.Density]);
-        Assert.Equal(1, P("pc").UnitIndex);
+        Assert.Equal(lbAt, P("pc").UnitIndex);
         Assert.Equal(0, P("pcd").UnitIndex);
         var lb = UnitCatalog.PoundPerCubicFoot;
         var pc = vm.Model!.Get("pc");

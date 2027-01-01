@@ -637,10 +637,45 @@ public sealed class PowderCalibrationWindowTests : IDisposable
             .ToDictionary(c => ((CalibrationParam)c.DataContext!).Name);
         Assert.All(new[] { "Qex", "pc", "pcd" }, n => Assert.True(locks[n].IsChecked, n));
         var pc = pickers.Single(c => ((CalibrationParam)c.DataContext!).Name == "pc");
-        pc.SelectedIndex = 1;
+        pc.SelectedIndex = UnitCatalog.For(Quantity.Density).ToList().IndexOf(UnitCatalog.PoundPerCubicFoot);
         Assert.Equal(UnitCatalog.PoundPerCubicFoot, vm.Units["pc", Quantity.Density]);
         var row = (CalibrationParam)pc.DataContext!;
         Assert.Equal(UnitCatalog.PoundPerCubicFoot.FromBase(vm.Model!.Get("pc")).ToString("G6", System.Globalization.CultureInfo.CurrentCulture), row.Text);
+        w.Close();
+    }
+
+    /// <summary>The density list offers g/cm³ and gr/in³ too; in each unit pc and pcd show, slide and take a typed
+    /// value in that unit, and the model keeps kg/m³.</summary>
+    [SampleAvaloniaFact]
+    public void Param_PcPcd_EveryDensityUnit_ShowsSlidesAndTypes()
+    {
+        var (w, vm) = OpenReady();
+        var units = UnitCatalog.For(Quantity.Density).ToList();
+        Assert.Equal(["kg/m3", "g/cm3", "lb/ft3", "gr/in3"], units.Select(u => u.Symbol));
+        foreach (var row in vm.Parameters.Where(p => p.HasUnitChoice))
+        {
+            Assert.Equal(units.Select(u => u.Label), row.UnitChoices);
+            var start = vm.Model!.Get(row.Name);
+            foreach (var u in units)
+            {
+                row.UnitIndex = units.IndexOf(u);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Same(u, vm.Units[row.Name, Quantity.Density]);
+                Assert.Equal(u.FromBase(vm.Model!.Get(row.Name)).ToString("G6", System.Globalization.CultureInfo.CurrentCulture), row.Text);
+                Assert.Equal(PowderCalibrationFit.Step(row.Name)!.Value / u.Factor, row.SmallStep, 12);
+                if (row.HasRange)
+                {
+                    Assert.InRange(u.FromBase(start), row.Minimum - 1e-9, row.Maximum + 1e-9);
+                    var mid = (row.Minimum + row.Maximum) / 2;
+                    row.SliderValue = mid;
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.Equal(u.ToBase(mid), vm.Model!.Get(row.Name), 1e-9 * u.ToBase(mid));
+                }
+                row.Text = u.FromBase(start).ToString("R", System.Globalization.CultureInfo.CurrentCulture);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(start, vm.Model!.Get(row.Name), 1e-9 * start);
+            }
+        }
         w.Close();
     }
 

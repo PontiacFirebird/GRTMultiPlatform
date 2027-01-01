@@ -133,7 +133,9 @@ public sealed partial class AeffViewModel : ObservableObject
     {
         if (!CanApply) return false;
         using var step = _aeff.UndoStep();
-        _aeff.SetBase(_area.ToBase(Num(ResultText)!.Value));
+        // the box is in Aeff's display unit (fixed while the window is open): stored as if typed in the Aeff row
+        if (_aeff.DisplayUnit == _area) _aeff.SetShown(Num(ResultText)!.Value);
+        else _aeff.SetBase(_area.ToBase(Num(ResultText)!.Value));
         if (_aeff.IsInvalid) { Error = _aeff.Problem; return false; }
         // mm rounded to 4 places: 0.2839 in is 7.2111 mm, not 7.2110599999999995
         string Mm(string text) => LoadDocument.Format(Math.Round(Length(text)!.Value * 1000, 4));
