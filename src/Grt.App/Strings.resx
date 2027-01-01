@@ -973,6 +973,7 @@ Studies show that the bullet can move out of the case and be placed on the rifli
   <data name="Field_Gjump_AnyCase_Tip" xml:space="preserve"><value>Unlock to use it for this cartridge anyway.</value></data>
   <data name="Field_Gjump_AnyCase_Ask" xml:space="preserve"><value>This cartridge is not straight-walled. The Primer Impulse Jump is meant for straight-wall cases, but shallow-shouldered cartridges such as 7.62 x 39, 9.3 x 62 or .35 Whelen can suffer from it too. Use it for this load anyway?</value></data>
   <data name="Field_Gjump_AnyCase_Yes" xml:space="preserve"><value>Use anyway</value></data>
+  <data name="Field_Gjump_Active_Tip" xml:space="preserve"><value>The Primer Impulse Jump adds to the effective case volume inside the calculation, so that volume is shown in red with the jump added. The Load ratio in the Results text stays as loaded; the ladder tabs show it with the jump.</value></data>
   <data name="Field_Bnp1NotUsed" xml:space="preserve"><value>Not used by Kolbe's model, which has its own shot-start pressure and bore friction.</value></data>
   <data name="Field_GordonModelOnly" xml:space="preserve"><value>Used only by the model of Gordon's Reloading Tool. Kolbe's model has its own values in the Kolbe rows.</value></data>
   <data name="Info_Close" xml:space="preserve"><value>_Close</value></data>

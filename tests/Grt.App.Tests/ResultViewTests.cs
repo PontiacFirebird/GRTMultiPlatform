@@ -253,6 +253,18 @@ public class ResultViewTests
         Assert.Equal((o.Main.LoadRatio * 100).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " %", load.LoadRatio);
     }
 
+    /// <summary>With a Primer Impulse Jump, a tab's load ratio is the one over the jump's volume, as in
+    /// Gordon's Reloading Tool; without one, the load ratio as loaded.</summary>
+    [Fact]
+    public void Ladder_LoadRatio_UsesTheJumpRatioWhenThereIsOne()
+    {
+        static LadderStep Step(int i, double kg, double jump) =>
+            new(i, kg, new Result { MaxPressure = 3000, BurnoutInBarrel = true, LoadRatio = 0.934, LoadRatioJump = jump });
+        var o = new ComputeOutcome(new Result { MaxPressure = 3000, BurnoutInBarrel = true, LoadRatio = 0.96, LoadRatioJump = 0.8838 },
+            [Step(0, 0.002, 0.8577), Step(1, 0.004, 0)], MaxAllowedPressure: 3500, MainChargeKg: 0.003);
+        Assert.Equal(new[] { "85.8 %", "88.4 %", "93.4 %" }, ResultView.Ladder(o, UnitSet.Metric).Select(r => r.LoadRatio));
+    }
+
     /// <summary>GRT's strip reads from the smallest charge to the largest (39.50 … 45.50 grain), the load in
     /// its place; ours ran in step order (largest first) with the load tacked on.</summary>
     [Fact]

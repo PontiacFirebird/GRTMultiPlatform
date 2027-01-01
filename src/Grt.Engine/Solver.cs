@@ -198,6 +198,8 @@ public sealed class Solver
         R.CompressedCharge = W.Lv > 1.03;
         R.ImpossibleFill = !(W.Lv < 1.15);
         R.PoorBurn = !W.isShotShell && R.z < 0.85;
+        // GRT's ladder tabs with a jump: the load ratio over the case volume the jump ran to (W.Vb after its last step)
+        R.LoadRatioJump = W.gjump > 0 && !W.isShotShell && W.Vb > 0 && P.pcd > 0 ? P.mc / P.pcd / W.Vb : 0;
     }
 
     /// <summary>The values both models derive from a finished run: IPSC/MIP factors, muzzle RPM, the 10 %-of-peak

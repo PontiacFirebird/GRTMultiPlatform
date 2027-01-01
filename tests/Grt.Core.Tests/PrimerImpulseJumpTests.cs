@@ -67,6 +67,22 @@ public class PrimerImpulseJumpTests
         AssertSame(Interior.Run(Load(0, straight: false), S), r);
     }
 
+    // With a jump, Gordon's ladder tabs show the load ratio over the case volume the jump ran to
+    // (the solver's last Vb, a little short of the whole jump); the Results text keeps the ratio as loaded.
+    [SampleFact]
+    public void StraightWall_Jump_LadderLoadRatioUsesTheJumpVolume()
+    {
+        var none = Interior.Run(Load(0, straight: true), S);
+        var doc = Load(0.5, straight: true);
+        var jump = Interior.Run(doc, S);
+        Assert.Equal(0, none.LoadRatioJump);
+        Assert.Equal(none.LoadRatio, jump.LoadRatio);
+        var (w, p) = GrtLoad.Parse(doc);
+        double atJumpEnd = p.mc / p.pcd / Geometry.VbSeated(w.casevol, w.Dbul, w.gdepth - w.gjump, w.gtaildiaA, w.gtaildiaB,
+            w.gtailh, w.gtailtype);
+        Assert.InRange(jump.LoadRatioJump, atJumpEnd, jump.LoadRatio * (1 - 1e-6));
+    }
+
     // The user can turn the straight-wall restriction off for a load (gun gjumpAnyCase),
     // for shallow shoulders such as 7.62 x 39; the bottleneck then computes with the jump.
     [SampleTheory]

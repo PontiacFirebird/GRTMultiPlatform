@@ -141,6 +141,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         jump.UnavailableTip = usable ? null
             : Strings.Get("Field_Gjump_StraightWallOnly") + " " + Strings.Get("Field_Gjump_AnyCase_Tip");
         jump.IsLocked = !usable || JumpLocked(doc);
+        // A jump that runs adds to the eff. case volume, so its label turns red and its tip says so
+        jump.Warning = usable && doc.GetNumber("gun", "gjump") > 0 ? Strings.Get("Field_Gjump_Active_Tip") : null;
     }
 
     /// <summary>The load's case is straight-wall, so the Primer Impulse Jump counts.</summary>

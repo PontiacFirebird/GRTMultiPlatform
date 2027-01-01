@@ -150,7 +150,7 @@ public sealed class InfoWindowTests : IDisposable
 
         MakeStraightWall(vm.Document);   // another caliber: usable again, and the solver takes the value
         Assert.False(jump.IsMuted);
-        Assert.Null(jump.Tip);
+        Assert.Equal(Strings.Get("Field_Gjump_Active_Tip"), jump.Tip);   // a jump that runs says it adds to the volume
         Assert.False(jump.IsLocked);   // it has a value, so it opens as GRT does
         Assert.Equal(0.0005, GrtLoad.Parse(vm.Document.Xml).W.gjump, 9);
     }

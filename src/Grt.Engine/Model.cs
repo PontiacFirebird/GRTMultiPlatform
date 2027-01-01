@@ -236,6 +236,10 @@ public sealed class Result
     public bool FrictionTooLow, ShotShell, CompressedCharge, ImpossibleFill, PoorBurn;
     /// <summary>GRT's "Load ratio": propellant bulk volume over the seated case volume (W.Lv); 1 = full.</summary>
     public double LoadRatio;
+    /// <summary>GRT's Results ladder tabs with a Primer Impulse Jump: the charge over the case volume at the end of the
+    /// jump run (W.Vb after the last jump step), lower than <see cref="LoadRatio"/>, which stays as loaded. 0 without a
+    /// jump.</summary>
+    public double LoadRatioJump;
     /// <summary>Copies of the leaks without an error, Index = place in the group; fn_pLoss sets their XsTime/XeTime (ms).</summary>
     public readonly List<Leak> Leakage = new();
 

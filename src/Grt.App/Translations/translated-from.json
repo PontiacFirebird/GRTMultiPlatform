@@ -707,6 +707,7 @@
  "GMP_Field.kGjump_AnyCase_Ask": "This cartridge is not straight-walled. The Primer Impulse Jump is meant for straight-wall cases, but shallow-shouldered cartridges such as 7.62 x 39, 9.3 x 62 or .35 Whelen can suffer from it too. Use it for this load anyway?",
  "GMP_Field.kGjump_AnyCase_Tip": "Unlock to use it for this cartridge anyway.",
  "GMP_Field.kGjump_AnyCase_Yes": "Use anyway",
+ "GMP_Field.kGjump_Active_Tip": "The Primer Impulse Jump adds to the effective case volume inside the calculation, so that volume is shown in red with the jump added. The Load ratio in the Results text stays as loaded; the ladder tabs show it with the jump.",
  "GMP_Field.kGjump_StraightWallOnly": "Only available for straight-wall cartridges.",
  "GMP_Field.kGordonModelOnly": "Used only by the model of Gordon's Reloading Tool. Kolbe's model has its own values in the Kolbe rows.",
  "GMP_Field.kMeasure_Confirm": "Mark as verified",

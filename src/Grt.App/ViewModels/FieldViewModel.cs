@@ -97,14 +97,17 @@ public sealed partial class FieldViewModel : ObservableObject
     /// <summary>The Unlock button's tip: why the input is locked (not straight-wall, unlock to use it anyway),
     /// else GRT's read-the-warning tip.</summary>
     public string UnlockTip => UnavailableTip ?? Strings.Get("Field_Unlock_Tip");
-    public bool IsDanger => Def.Tone == FieldTone.Danger;
+    /// <summary>A note that turns the label red and is the input's tip (the Primer Impulse Jump while it runs: it adds to
+    /// the eff. case volume); null for none. Set by DocumentViewModel.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDanger), nameof(Tip), nameof(ToneHelp), nameof(HelpText))] string? _warning;
+    public bool IsDanger => Def.Tone == FieldTone.Danger || Warning != null;
     public bool IsGood => Def.Tone == FieldTone.Good;
     public bool IsDim => Def.Tone == FieldTone.Dim;
 
     /// <summary>What the row's label colour means, as GMP's help (Input fields) says, for screen readers only: the
     /// label's and the input's HelpText; the colours stay as they are. A muted row is gray
     /// whatever its tone (its style comes last). Null for a plain row.</summary>
-    public string? ToneHelp => IsMuted ? Strings.Get("Field_Tone_Muted") : Def.Tone switch
+    public string? ToneHelp => IsMuted ? Strings.Get("Field_Tone_Muted") : Warning != null ? null : Def.Tone switch
     {
         FieldTone.Danger => Strings.Get("Field_Tone_Danger"),
         FieldTone.Good => Strings.Get("Field_Tone_Good"),
@@ -265,7 +268,7 @@ public sealed partial class FieldViewModel : ObservableObject
     /// <summary>Shows the tip again after something its MeasureNote reads has changed.</summary>
     public void NotifyTip() => OnPropertyChanged(nameof(Tip));
 
-    public string? Tip => UnavailableTip ?? Problem ?? LoadError ?? ModelNote ?? (CanMeasure ? (MeasureNote?.Invoke() is { } note ? note + "\n\n" : "") + Strings.Get(MeasureState switch
+    public string? Tip => UnavailableTip ?? Warning ?? Problem ?? LoadError ?? ModelNote ?? (CanMeasure ? (MeasureNote?.Invoke() is { } note ? note + "\n\n" : "") + Strings.Get(MeasureState switch
     {
         Grt.Core.MeasureState.Verified => "Field_Measure_TipVerified",
         Grt.Core.MeasureState.Entered => "Field_Measure_TipEntered",

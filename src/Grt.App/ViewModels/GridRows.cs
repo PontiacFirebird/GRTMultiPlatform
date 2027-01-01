@@ -77,7 +77,8 @@ public sealed record SectionRow(string Title);
 public static class GridRows
 {
     /// <summary>GRT's gun editor, left grid: the caliber and the barrel length, with what follows from them.</summary>
-    public static IReadOnlyList<object> GunLeft(IReadOnlyList<FieldGroupViewModel> groups, SearchActions? actions = null)
+    public static IReadOnlyList<object> GunLeft(IReadOnlyList<FieldGroupViewModel> groups, SearchActions? actions = null,
+        FieldViewModel? jump = null)
     {
         var f = Lookup(groups);
         return
@@ -86,7 +87,8 @@ public static class GridRows
             f("caliber", "Dz"), f("caliber", "pMaxZul"), f("caliber", "Aeff"), f("caliber", "caselen"),
             f("caliber", "casevol"), f("caliber", "oal"),
             EffCaseVolume(f("caliber", "casevol"), f("projectile", "Dbul"), f("projectile", "gdepth"), f("projectile", "gTailType"),
-                f("projectile", "gTailDiaA"), f("projectile", "gTailDiaB"), f("projectile", "gtailh")),
+                f("projectile", "gTailDiaA"), f("projectile", "gTailDiaB"), f("projectile", "gtailh"),
+                jump),
             f("caliber", "sebert"), f("gun", "xe"),
             ProjectilePath(f("gun", "xe"), f("caliber", "caselen"), f("projectile", "gdepth")),
         ];
@@ -111,7 +113,7 @@ public static class GridRows
 
     /// <summary>Caliber and gun: the gun editor's rows, then bullet jump (it stays with the load).</summary>
     public static IReadOnlyList<object> Left(IReadOnlyList<FieldGroupViewModel> groups, SearchActions? actions = null, ICommand? leakage = null) =>
-        [.. GunLeft(groups, actions), .. GunRight(groups, leakage, comparator: true), Lookup(groups)("gun", "gjump")];
+        [.. GunLeft(groups, actions, Lookup(groups)("gun", "gjump")), .. GunRight(groups, leakage, comparator: true), Lookup(groups)("gun", "gjump")];
 
     public static IReadOnlyList<object> Projectile(IReadOnlyList<FieldGroupViewModel> groups, SearchActions? actions = null)
     {
@@ -289,13 +291,19 @@ public static class GridRows
     internal static UnitDef GuidedSeatingDepthUnit(UnitSet u) => u[GuidedSeatingDepthKey, Quantity.Length];
 
     /// <summary>The case volume left with the projectile seated (its tail shape counted), as the solver uses it. Its
-    /// own ruler, kept under GRT's ValueUnits key "Vb"; until one is chosen grain H2O, as the case volume.</summary>
+    /// own ruler, kept under GRT's ValueUnits key "Vb"; until one is chosen grain H2O, as the case volume.
+    /// <paramref name="jump"/> (the load's grid, not the gun editor): while the Primer Impulse Jump runs, the volume with the
+    /// bullet moved out by the jump, in red (the jump adds to it inside the solver).</summary>
     static InfoRow EffCaseVolume(FieldViewModel casevol, FieldViewModel dbul, FieldViewModel gdepth, FieldViewModel tailType,
-        FieldViewModel tailA, FieldViewModel tailB, FieldViewModel tailH) =>
-        new(Strings.Get("Grid_EffCaseVolume"), () =>
+        FieldViewModel tailA, FieldViewModel tailB, FieldViewModel tailH, FieldViewModel? jump = null)
+    {
+        // the jump runs: above 0 and not grayed (DocumentViewModel.UpdateJump mutes it on a case it doesn't count for)
+        bool Runs() => jump is { IsMuted: false, BaseValue: > 0 };
+        var row = new InfoRow(Strings.Get("Grid_EffCaseVolume"), () =>
         {
             var unit = EffCaseVolumeUnit(casevol.Units);
-            var v = Finite(Geometry.VbSeated(casevol.BaseValue ?? 0, dbul.BaseValue ?? 0, gdepth.BaseValue ?? 0,
+            double depth = (gdepth.BaseValue ?? 0) - (Runs() ? jump!.BaseValue ?? 0 : 0);
+            var v = Finite(Geometry.VbSeated(casevol.BaseValue ?? 0, dbul.BaseValue ?? 0, depth,
                 tailA.BaseValue ?? 0, tailB.BaseValue ?? 0, tailH.BaseValue ?? 0, (int)(tailType.BaseValue ?? 0)));
             return (v is double d ? unit.FromBase(d).ToString("F" + unit.Decimals, CultureInfo.InvariantCulture) : "",
                 FileUnits.Pretty(unit.Symbol));
@@ -303,7 +311,16 @@ public static class GridRows
         {
             Info = Strings.Find("Info_Grid_EffCaseVolume"),
             CycleUnit = u => u.With(EffCaseVolumeKey, UnitCatalog.Next(EffCaseVolumeUnit(u))),
+            Warn = jump is null ? null : Runs,
         };
+        // its value, and its case or "Use anyway" (through IsMuted), decide whether it runs
+        if (jump != null) jump.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(FieldViewModel.BaseValue) or nameof(FieldViewModel.IsMuted)) row.Update();
+        };
+        row.Update();   // Warn is set after the first Update
+        return row;
+    }
 
     const string EffCaseVolumeKey = "Vb";
 
@@ -393,7 +410,14 @@ public sealed partial class InfoRow : ObservableObject
     public int ValueSpan => UnitInText ? 2 : 1;
     [ObservableProperty] string _text = "";
     [ObservableProperty] string _unit = "";
+    /// <summary>When it says so, the value shows in red (the eff. case volume while a Primer Impulse Jump runs); null never.</summary>
+    public Func<bool>? Warn { get; init; }
+    [ObservableProperty] bool _isWarn;
 
     /// <summary>Recomputes, e.g. after the display units changed.</summary>
-    public void Update() => (Text, Unit) = _calc();
+    public void Update()
+    {
+        (Text, Unit) = _calc();
+        IsWarn = Warn?.Invoke() ?? false;
+    }
 }

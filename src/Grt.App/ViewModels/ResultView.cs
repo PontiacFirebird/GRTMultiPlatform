@@ -236,7 +236,7 @@ public static class ResultView
             .ToList();
 
         LadderRow Row(string step, double kg, Result r, int run) => HasNumbers(r)
-            ? new(step, Charge(kg, mass), (r.LoadRatio * 100).ToString("0.0", Inv) + " %",
+            ? new(step, Charge(kg, mass), ((r.LoadRatioJump > 0 ? r.LoadRatioJump : r.LoadRatio) * 100).ToString("0.0", Inv) + " %",
                 Q(r.MaxPressure, u.Result(Quantity.Pressure), "0"),
                 Q(r.MuzzleVelocity, u.Result(Quantity.Velocity), "0.0"),
                 Q(r.MuzzleEnergy, u.Result(Quantity.Energy), "0"),
