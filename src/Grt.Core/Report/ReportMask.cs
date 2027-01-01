@@ -9,9 +9,10 @@ public static class ReportMask
     public static string For(UnitDef unit) => unit.Symbol switch
     {
         "m/s" or "ft/s" or "mm3" => "-#.0",
-        "mm" or "grain" or "grain H2O" or "lb/ft3" => "-#.00",
-        "g" or "mm2" => "-#.000",
-        "in" or "in2" or "in3" or "cm3" or "g H2O" or "kg" or "lb" => "-#.0000",
+        // GMP's display-only units: gr/in³ as lb/ft³, g/cm³ as GRT's g/ml, cm² as GRT's cm²; J/g as kJ/kg
+        "mm" or "grain" or "grain H2O" or "lb/ft3" or "gr/in3" => "-#.00",
+        "g" or "mm2" or "g/cm3" => "-#.000",
+        "in" or "in2" or "in3" or "cm3" or "g H2O" or "kg" or "lb" or "cm2" => "-#.0000",
         _ => "-#",
     };
 }

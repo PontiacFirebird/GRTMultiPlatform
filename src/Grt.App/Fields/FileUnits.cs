@@ -12,18 +12,21 @@ public static class FileUnits
     public static UnitDef? Of(string? symbol, string fallback) =>
         UnitCatalog.Find(string.IsNullOrWhiteSpace(symbol) ? fallback : symbol);
 
-    /// <summary>The unit as shown: superscripts, °C, "gr" for GRT's stored "grain", lbf·s for "lbsec" and
+    /// <summary>The unit as shown: superscripts (also the display-only cm², g/cm³, gr/in³), °C, "gr" for GRT's stored "grain", lbf·s for "lbsec" and
     /// cm³/g for GRT's mislabelled covolume unit "cm3/kg".</summary>
     public static string Pretty(string symbol) => symbol switch
     {
         "mm2" => "mm²",
+        "cm2" => "cm²",
         "in2" => "in²",
         "cm3" => "cm³",
         // Covolume (eta): GRT stores "cm3/kg", but the value is per gram (GRT's powders hold 1.0; Kolbe's book ~0.92
         // cm³/g; the solver's z·mc[kg]·eta/1000 m³ needs dm³/kg = cm³/g). Files keep GRT's symbol; only the label is fixed.
         "cm3/kg" => "cm³/g",
         "kg/m3" => "kg/m³",
+        "g/cm3" => "g/cm³",
         "lb/ft3" => "lb/ft³",
+        "gr/in3" => "gr/in³",
         "Cel" => "°C",
         "grain" => "gr",
         "grain H2O" => "gr H₂O",

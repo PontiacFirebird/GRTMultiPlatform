@@ -2,6 +2,28 @@
 
 Newest first.
 
+## 1.1.77.3 (2027-01-01)
+
+- Changed: on the **Results** tab, maximum pressure and muzzle velocity now appear only once, in the large line above the lists. The standard list no longer repeats them in small type (Add still offers both), which gives a little more room. Each large value has its own unit ruler: move the mouse over it and click the ruler to switch the unit. A saved or copied Results picture shows the large line when the lists leave those values out. If you changed your list yourself, it stays as it is. Asked for by Charlie.
+- Fixed: **Import Caldwell readings** found no measurements in the .csv the current Caldwell app exports (one header row naming the columns: String Name, Shot Number, Velocity (FPS), Velocity (MPS), Exclude Shot, …, as from a VelociRadar). GMP now reads it: one series per string, named as in the app, shots in shot order, velocities from the m/s column (else ft/s), and a shot marked Exclude Shot is kept but left out of the summary. The note shows the file, firearm and device; each shot's note its time. Older Caldwell files read as before. Reported by kg (#50).
+
+## 1.1.76 (2027-01-01)
+
+- Added: more units to pick with the small ruler beside a value. **Heat of explosion (Qex)** can show in J/g as well as kJ/kg (1 J/g is 1 kJ/kg, so the number stays the same). **Material density (Pc)** and **Bulk density (Pcd)** can show in g/cm³ and gr/in³ as well as kg/m³ and lb/ft³ (1 g/cm³ = 1000 kg/m³; 1 gr/in³ ≈ 3.9543 kg/m³), also in Powder Calibration's unit list. The **effective cross section (Aeff)** can show in cm² as well as mm² and in² (1 cm² = 100 mm²). This changes only how the values are shown and typed: load files still keep Qex in kJ/kg, Pc and Pcd in kg/m³ and Aeff in mm², as Gordon's Reloading Tool reads them, a value typed in g/cm³ or cm² is stored as exactly the number typed in kg/m³ or mm² would be, and results are unchanged. There is no J/gr, as it would mix metric and imperial units. Suggested by George (ZA).
+
+## 1.1.75 (2027-01-01)
+
+- Added: the macOS zips have an **Unblock GRTMultiPlatform.command** script. Open Terminal, drag the script onto it and press Return: it clears the download block from that GRTMultiPlatform folder only (no password, no other macOS setting), so you no longer type the xattr command. README.txt keeps the typed command as a fallback. Suggested by MarcoB.
+
+## 1.1.74 (2027-01-01)
+
+- Fixed: the unit of the **Combustion coefficient (Ba)** is now given. Ba is in 1/(s·at), where 1 at = 1 kgf/cm² = 0.980665 bar: not per bar, and not per standard atmosphere. Help (Propellant and charge, Calculation model) and Ba's Info text (all languages) say so; Kolbe's Ba uses the same unit. Results are unchanged. Reported by BNP1 (#53).
+
+## 1.1.73 (2027-01-01)
+
+- Changed: with a **Primer Impulse Jump** that runs, the ladder tabs under Results show the load ratio over the case volume the jump runs to, as Gordon's Reloading Tool does (Charlie's 30-30 LEVERevolution load: 85.8 / 88.4 / 90.8 % in place of 93.4 / 96.0 / 98.7 %). The Load ratio in the Results text stays as loaded; pressure, velocity and warnings are unchanged. Asked for by Charlie.
+- Changed: while the jump runs, the Cartridge pane's **Effective case volume** adds the jump and is shown in red, and the Primer Impulse Jump label turns red with a tip that explains it (all languages). Asked for by Charlie.
+
 ## 1.1.72.3 (2026-12-31)
 
 - Fixed: **File ▸ Open** and **Save as** remember the folder you last opened a load from or saved it to, also after closing every load and after a restart. Before, with no load open, they always started in GMP's own Loads folder. A load that is open still starts the dialog in its own folder, and if the remembered folder is gone, the Loads folder is used as before. Reported by MarcoB (#52).

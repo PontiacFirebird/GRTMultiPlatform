@@ -97,14 +97,17 @@ public sealed partial class FieldViewModel : ObservableObject
     /// <summary>The Unlock button's tip: why the input is locked (not straight-wall, unlock to use it anyway),
     /// else GRT's read-the-warning tip.</summary>
     public string UnlockTip => UnavailableTip ?? Strings.Get("Field_Unlock_Tip");
-    public bool IsDanger => Def.Tone == FieldTone.Danger;
+    /// <summary>A note that turns the label red and is the input's tip (the Primer Impulse Jump while it runs: it adds to
+    /// the eff. case volume); null for none. Set by DocumentViewModel.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDanger), nameof(Tip), nameof(ToneHelp), nameof(HelpText))] string? _warning;
+    public bool IsDanger => Def.Tone == FieldTone.Danger || Warning != null;
     public bool IsGood => Def.Tone == FieldTone.Good;
     public bool IsDim => Def.Tone == FieldTone.Dim;
 
     /// <summary>What the row's label colour means, as GMP's help (Input fields) says, for screen readers only: the
     /// label's and the input's HelpText; the colours stay as they are. A muted row is gray
     /// whatever its tone (its style comes last). Null for a plain row.</summary>
-    public string? ToneHelp => IsMuted ? Strings.Get("Field_Tone_Muted") : Def.Tone switch
+    public string? ToneHelp => IsMuted ? Strings.Get("Field_Tone_Muted") : Warning != null ? null : Def.Tone switch
     {
         FieldTone.Danger => Strings.Get("Field_Tone_Danger"),
         FieldTone.Good => Strings.Get("Field_Tone_Good"),
@@ -196,9 +199,14 @@ public sealed partial class FieldViewModel : ObservableObject
 
     /// <summary>Writes a base-unit value at full precision through the typing path (dirty state, recompute);
     /// an assistant's result, which the shown text would round.</summary>
-    public void SetBase(double value)
+    public void SetBase(double value) => SetStored(StoredUnit is { } s ? s.FromBase(value) : value);
+
+    /// <summary><see cref="SetBase"/> for a value in the display unit (an assistant's result box): converted as a typed
+    /// value is, so 0.40123 cm² stores 40.123 mm² exactly.</summary>
+    public void SetShown(double shown) => SetStored(FromDisplay(shown));
+
+    void SetStored(double stored)
     {
-        double stored = StoredUnit is { } s ? s.FromBase(value) : value;
         // A linked input rewritten (OAL from CBTO) that still shows the same value keeps its mark.
         var state = MeasureState;
         bool keep = CanMeasure && state != Grt.Core.MeasureState.Unverified
@@ -265,7 +273,7 @@ public sealed partial class FieldViewModel : ObservableObject
     /// <summary>Shows the tip again after something its MeasureNote reads has changed.</summary>
     public void NotifyTip() => OnPropertyChanged(nameof(Tip));
 
-    public string? Tip => UnavailableTip ?? Problem ?? LoadError ?? ModelNote ?? (CanMeasure ? (MeasureNote?.Invoke() is { } note ? note + "\n\n" : "") + Strings.Get(MeasureState switch
+    public string? Tip => UnavailableTip ?? Warning ?? Problem ?? LoadError ?? ModelNote ?? (CanMeasure ? (MeasureNote?.Invoke() is { } note ? note + "\n\n" : "") + Strings.Get(MeasureState switch
     {
         Grt.Core.MeasureState.Verified => "Field_Measure_TipVerified",
         Grt.Core.MeasureState.Entered => "Field_Measure_TipEntered",
@@ -465,11 +473,13 @@ public sealed partial class FieldViewModel : ObservableObject
         }
     }
 
+    // UnitCatalog.Convert: units a power of ten apart (g/cm³ → kg/m³, cm² → mm²) shift the decimal point, so a value
+    // typed in another unit stores the very number typing it in the file's unit does.
     double ToDisplay(double stored) =>
-        DisplayUnit is { } d && StoredUnit is { } s ? d.FromBase(s.ToBase(stored)) : stored;
+        DisplayUnit is { } d && StoredUnit is { } s ? UnitCatalog.Convert(stored, s, d) : stored;
 
     double FromDisplay(double shown) =>
-        DisplayUnit is { } d && StoredUnit is { } s ? s.FromBase(d.ToBase(shown)) : shown;
+        DisplayUnit is { } d && StoredUnit is { } s ? UnitCatalog.Convert(shown, d, s) : shown;
 
     /// <summary>Rounded to the display unit's (or the field's) decimals, trailing zeros dropped (kept for powder
     /// mass in grain); otherwise 10 significant digits, which hides binary noise (57.149999999999999 → 57.15).</summary>

@@ -293,7 +293,7 @@ public sealed class UiRefreshTests : IDisposable
     }
 
     /// <summary>Peak pressure and muzzle velocity show big on the Results tab; an exported picture
-    /// keeps GRT's heading without them.</summary>
+    /// keeps GRT's heading without them unless the lists leave them out (DocumentViewModel.HeadlineInPicture; none here).</summary>
     [AvaloniaFact]
     public void Headline_ShowsOnScreenOnly()
     {

@@ -721,7 +721,7 @@ public class SmokeTests
         Assert.Equal(Strings.Get("Tab_Results"), Assert.IsType<TabItem>(Named<TabControl>(r.W, "ResultTabs").Items[0]).Header);
         Assert.Equal(r.Doc.Get("caliber", "CaliberName"), Named<TextBlock>(r.W, "ResultTitle").Text);
         var label = Named<ItemsControl>(r.W, "SummaryColumns").GetVisualDescendants<TextBlock>()
-            .First(t => t.Text == Strings.Get("Result_MaxPressure") + ":");
+            .First(t => t.Text == Strings.Get("Result_MuzzlePressure") + ":");
         Assert.Equal(ThemeTests.Brush("GrtPressure"), ((Avalonia.Media.ISolidColorBrush)label.Foreground!).Color);
         var cells = ((SummaryList)label.Parent!).Children;
         var value = (TextBlock)cells[cells.IndexOf(label) + 1];
@@ -752,7 +752,7 @@ public class SmokeTests
         Control Ruler((SummaryList List, int Index) row) => row.List.Children[row.Index + 2];
         TextBlock Value((SummaryList List, int Index) row) => (TextBlock)row.List.Children[row.Index + 1];
 
-        var pmax = Row("Result_MaxPressure");
+        var pmax = Row("Result_MuzzlePressure");   // the default lists leave the peak to the big line
         var burnt = Row("Result_Burnt");
         Assert.EndsWith(" " + pressure.Label, Value(pmax).Text);
         Assert.IsType<Button>(Ruler(pmax));
@@ -780,9 +780,8 @@ public class SmokeTests
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(next, r.Ws.Units.Result(Quantity.Pressure));
         Assert.Equal(velocity, r.Ws.Units.Result(Quantity.Velocity));
-        Assert.EndsWith(" " + next.Label, Value(Row("Result_MaxPressure")).Text);
         Assert.EndsWith(" " + next.Label, Value(Row("Result_MuzzlePressure")).Text);
-        Assert.EndsWith(" " + velocity.Label, Value(Row("Result_MuzzleVelocity")).Text);
+        Assert.EndsWith(" " + velocity.Label, Value(Row("Result_Outflow")).Text);
         Assert.EndsWith(" " + next.Label, vm.Headline[0].Value);
         Assert.EndsWith(" " + velocity.Label, vm.Headline[1].Value);
 
@@ -790,7 +789,55 @@ public class SmokeTests
         var title = Named<TextBlock>(r.W, "ResultTitle");
         r.W.MouseMove(title.TranslatePoint(new Point(4, title.Bounds.Height / 2), r.W)!.Value);
         Dispatcher.UIThread.RunJobs();
-        Assert.All(Row("Result_MaxPressure").List.Children.OfType<Button>(), b => Assert.False(b.IsVisible));
+        Assert.All(Row("Result_MuzzlePressure").List.Children.OfType<Button>(), b => Assert.False(b.IsVisible));
+    }
+
+    /// <summary>The big line's values have rulers too. Each takes its place all the time (the line
+    /// doesn't move), shows while the mouse is over its value, and a click cycles that quantity's result unit. The
+    /// default lists leave peak pressure and muzzle velocity to the big line, so an exported picture shows it then.</summary>
+    [SampleAvaloniaFact]
+    public void Results_BigLine_HasRulers_ThatCycleItsUnit()
+    {
+        using var r = new Rig();
+        Dispatcher.UIThread.RunJobs();
+        var vm = r.Vm.Selected!;
+        var velocity = r.Ws.Units.Result(Quantity.Velocity);
+        var pressure = r.Ws.Units.Result(Quantity.Pressure);
+        var next = UnitCatalog.Next(velocity);
+        Assert.NotEqual(velocity, next);
+        Assert.True(vm.HeadlineInPicture);
+
+        var headline = Named<ItemsControl>(r.W, "Headline");
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (headline.GetVisualDescendants<Button>().Count() < 2 && DateTime.UtcNow < deadline) Dispatcher.UIThread.RunJobs();
+        var rulers = headline.GetVisualDescendants<Button>().ToList();
+        Assert.Equal(2, rulers.Count);
+        Assert.All(rulers, b => { Assert.True(b.IsVisible); Assert.Equal(0, b.Opacity); });   // in place, not shown
+
+        // the mouse over the velocity: its ruler shows, the pressure's doesn't
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var text = headline.GetVisualDescendants<TextBlock>().ToList()[1];
+        r.W.MouseMove(text.TranslatePoint(new Point(4, text.Bounds.Height / 2), r.W)!.Value);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(0, rulers[0].Opacity);
+        Assert.Equal(1, rulers[1].Opacity);
+
+        // a click on it: the velocity unit cycles, in the big line and the lists; pressure stays
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var hit = rulers[1].TranslatePoint(new Point(rulers[1].Bounds.Width / 2, rulers[1].Bounds.Height / 2), r.W)!.Value;
+        r.W.MouseMove(hit);
+        r.W.MouseDown(hit, MouseButton.Left);
+        r.W.MouseUp(hit, MouseButton.Left);
+        deadline = DateTime.UtcNow.AddSeconds(10);
+        while (!vm.Headline[1].Value.EndsWith(" " + next.Label) && DateTime.UtcNow < deadline) Dispatcher.UIThread.RunJobs();
+        Assert.Equal(next, r.Ws.Units.Result(Quantity.Velocity));
+        Assert.Equal(pressure, r.Ws.Units.Result(Quantity.Pressure));
+        Assert.EndsWith(" " + next.Label, vm.Headline[1].Value);
+        Assert.EndsWith(" " + next.Label, vm.Summary.Single(x => x.Label == Strings.Get("Result_Outflow")).Value);
+
+        // lists that name both values: a picture keeps Gordon's look without the big line
+        vm.ResultsLists = Grt.Core.Report.ResultValueLists.GrtDefault;
+        Assert.False(vm.HeadlineInPicture);
     }
 
     /// <summary>As in Gordon's, the whole value text and its ruler are one target: the mouse over the value gets the
@@ -824,7 +871,7 @@ public class SmokeTests
         Assert.Null(((SummaryList)burnt.Parent!).Cursor);
 
         // the muzzle velocity's number: the hand cursor shows
-        var mv = Value("Result_MuzzleVelocity");
+        var mv = Value("Result_Outflow");
         Assert.EndsWith(" " + velocity.Label, mv.Text);
         r.W.MouseMove(At(mv, 4));
         Dispatcher.UIThread.RunJobs();
@@ -837,21 +884,21 @@ public class SmokeTests
         r.W.MouseDown(unit, MouseButton.Left);
         r.W.MouseUp(unit, MouseButton.Left);
         var deadline = DateTime.UtcNow.AddSeconds(10);
-        while (!Value("Result_MuzzleVelocity").Text!.EndsWith(" " + next.Label) && DateTime.UtcNow < deadline)
+        while (!Value("Result_Outflow").Text!.EndsWith(" " + next.Label) && DateTime.UtcNow < deadline)
             Dispatcher.UIThread.RunJobs();
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(next, r.Ws.Units.Result(Quantity.Velocity));
         Assert.Equal(pressure, r.Ws.Units.Result(Quantity.Pressure));
-        Assert.EndsWith(" " + next.Label, Value("Result_MuzzleVelocity").Text);
+        Assert.EndsWith(" " + next.Label, Value("Result_Outflow").Text);
 
         // a click on the number toggles it back
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-        var number = At(Value("Result_MuzzleVelocity"), 4);
+        var number = At(Value("Result_Outflow"), 4);
         r.W.MouseMove(number);
         r.W.MouseDown(number, MouseButton.Left);
         r.W.MouseUp(number, MouseButton.Left);
         deadline = DateTime.UtcNow.AddSeconds(10);
-        while (!Value("Result_MuzzleVelocity").Text!.EndsWith(" " + velocity.Label) && DateTime.UtcNow < deadline)
+        while (!Value("Result_Outflow").Text!.EndsWith(" " + velocity.Label) && DateTime.UtcNow < deadline)
             Dispatcher.UIThread.RunJobs();
         Assert.Equal(velocity, r.Ws.Units.Result(Quantity.Velocity));
 

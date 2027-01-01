@@ -44,6 +44,8 @@ for rid in "${rids[@]}"; do
       cp "$here/GRTMultiPlatform.icns" "$contents/Resources/"
       codesign --force --deep --sign - "$app/GRTMultiPlatform.app"
       codesign --verify --deep --strict "$app/GRTMultiPlatform.app"
+      cp "$here/Unblock GRTMultiPlatform.command" "$app/"   # clears the download block (README.txt, macOS)
+      chmod +x "$app/Unblock GRTMultiPlatform.command"
       ;;
     *)
       cp -R "$pub/." "$app/"

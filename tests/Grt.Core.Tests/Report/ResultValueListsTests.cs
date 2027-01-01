@@ -8,13 +8,22 @@ namespace Grt.Core.Tests.Report;
 public class ResultValueListsTests
 {
     [Fact]
-    public void Default_IsGrtsTwoColumns()
+    public void Default_IsGrtsTwoColumns_WithoutTheBigLinesValues()
     {
         var cols = ResultValueLists.Columns(null);
-        Assert.Equal(["MaxPressure", "MuzzlePressure", "MuzzleEnergy", "MuzzleVelocity", "MuzzleTime", "BulletLeadTime",
-            "OptimalBarrelTime"], cols[0]);
+        Assert.Equal(["MuzzlePressure", "MuzzleEnergy", "MuzzleTime", "BulletLeadTime", "OptimalBarrelTime"], cols[0]);
         Assert.Equal(["OutflowVelocity", "MuzzleRPM", "RecoilEnergy", "Factors", "LoadRatio", "BurnRatio", "Efficiency"], cols[1]);
         Assert.Equal(2, cols.Count);
+    }
+
+    [Fact]
+    public void HasHeadlineValues_NeedsBoth()
+    {
+        Assert.False(ResultValueLists.HasHeadlineValues(null));   // the default lists leave them to the big line
+        Assert.False(ResultValueLists.HasHeadlineValues("MaxPressure\nMuzzleEnergy"));
+        Assert.True(ResultValueLists.HasHeadlineValues("maxpressure\n\nMuzzleVelocity"));
+        Assert.Contains("MaxPressure", ResultValueLists.Names);    // Add still offers them
+        Assert.Contains("MuzzleVelocity", ResultValueLists.Names);
     }
 
     [Theory]
@@ -44,7 +53,8 @@ public class ResultValueListsTests
     {
         Assert.True(ResultValueLists.Uses("maxpressure\nImpulse", "MaxPressure"));
         Assert.False(ResultValueLists.Uses("ImpulseProjectile", "Impulse"));
-        Assert.True(ResultValueLists.Uses("", "MaxPressure"));   // blank = the default lists
+        Assert.True(ResultValueLists.Uses("", "MuzzlePressure"));   // blank = the default lists
+        Assert.False(ResultValueLists.Uses("", "MaxPressure"));     // the big line has it
     }
 
     [Fact]

@@ -48,6 +48,16 @@
     <Style Selector="Grid.dim > TextBlock.label, TextBlock.label.derived">
       <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
     </Style>
+    <!-- a worked-out value in red (the eff. case volume while a Primer Impulse Jump runs): after .derived -->
+    <Style Selector="TextBlock.warn">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <Style Selector="TextBlock.infovalue">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="TextBlock.infovalue.warn">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
     <Style Selector="Grid.good > TextBlock.label">
       <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
     </Style>
@@ -187,11 +197,12 @@
                   <PathIcon Data="{StaticResource IconStar}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtInfo}" />
                 </Button>
                 <!-- a worked-out value greys its label too; the gas leakage row (Edit.. editor) stays white -->
-                <TextBlock Classes="label" Classes.assist="{Binding HasAssist}" Classes.derived="{Binding !IsEditable}" Text="{Binding Label}"
+                <TextBlock Classes="label" Classes.assist="{Binding HasAssist}" Classes.derived="{Binding !IsEditable}" Classes.warn="{Binding IsWarn}"
+                           Text="{Binding Label}"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.HelpText="{Binding ToneHelp}" />
                 <!-- A value with its unit in the text (guided seating depth) spans the unit column, left of the ruler -->
                 <TextBlock Grid.Column="1" Grid.ColumnSpan="{Binding ValueSpan}" Text="{Binding Text}" Margin="4,0" VerticalAlignment="Center" IsVisible="{Binding !HasEdit}"
-                           Foreground="{DynamicResource GrtDerived}" />
+                           Classes="infovalue" Classes.warn="{Binding IsWarn}" />
                 <!-- GRT's pencil "Edit.." block (gas leakage), no wider than a value and its unit -->
                 <Button Grid.Column="1" Grid.ColumnSpan="2" Classes="edit" IsVisible="{Binding HasEdit}" Command="{Binding Edit}"
                         Height="{DynamicResource GrtRowHeight}" Padding="6,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"

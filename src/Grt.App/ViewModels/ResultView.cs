@@ -82,11 +82,10 @@ public static class ResultView
 
     /// <summary>The Results tab's big line: peak pressure and muzzle velocity, the two values most users
     /// look for, whatever GRT's lists hold. Same values as the lists; the label starts with a capital. Empty for a
-    /// result without numbers. No ruler of its own: the toolbar's units button and the lists' rulers set the
-    /// result units it shows.</summary>
+    /// result without numbers. Each has its ruler, as the lists' rows do: the same result units.</summary>
     public static IReadOnlyList<SummaryRow> Headline(Result r, UnitSet u) =>
         !HasNumbers(r) ? [] : [.. ((string[])["maxpressure", "muzzlevelocity"]).Select(n => Row(n, r, u)!)
-            .Select(x => x with { Label = char.ToUpper(x.Label[0], CultureInfo.CurrentCulture) + x.Label[1..], Unit = null })];
+            .Select(x => x with { Label = char.ToUpper(x.Label[0], CultureInfo.CurrentCulture) + x.Label[1..] })];
 
     /// <summary>The GRT column of Compare with GRT: GRT's peak pressure, muzzle velocity and burnt propellant, formatted
     /// as the BNP1 values, in <paramref name="column"/>. Empty for a result without numbers.</summary>
@@ -236,7 +235,7 @@ public static class ResultView
             .ToList();
 
         LadderRow Row(string step, double kg, Result r, int run) => HasNumbers(r)
-            ? new(step, Charge(kg, mass), (r.LoadRatio * 100).ToString("0.0", Inv) + " %",
+            ? new(step, Charge(kg, mass), ((r.LoadRatioJump > 0 ? r.LoadRatioJump : r.LoadRatio) * 100).ToString("0.0", Inv) + " %",
                 Q(r.MaxPressure, u.Result(Quantity.Pressure), "0"),
                 Q(r.MuzzleVelocity, u.Result(Quantity.Velocity), "0.0"),
                 Q(r.MuzzleEnergy, u.Result(Quantity.Energy), "0"),

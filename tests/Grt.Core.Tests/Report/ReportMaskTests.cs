@@ -32,6 +32,11 @@ public class ReportMaskTests
     [InlineData("in2", "-#.0000")]
     [InlineData("kg/m3", "-#")]
     [InlineData("lb/ft3", "-#.00")]
+    [InlineData("kJ/kg", "-#")]
+    [InlineData("J/g", "-#")]
+    [InlineData("g/cm3", "-#.000")]
+    [InlineData("gr/in3", "-#.00")]
+    [InlineData("cm2", "-#.0000")]
     public void For_GrtsDefault(string symbol, string mask) =>
         Assert.Equal(mask, ReportMask.For(UnitCatalog.Find(symbol)!));
 

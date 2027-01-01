@@ -23,7 +23,8 @@ public sealed class DbEntryTests : IDisposable
     {
         Assert.Same(UnitCatalog.Millimetre, UnitCatalog.Find("MM"));
         Assert.Same(UnitCatalog.Grain, UnitCatalog.Find("gr"));
-        Assert.Null(UnitCatalog.Find("kJ/kg"));
+        Assert.Null(UnitCatalog.Find("cm3/kg"));
+        Assert.Same(UnitCatalog.KilojoulePerKilogram, UnitCatalog.Find("kJ/kg"));   // Qex's display unit, the DB's too
         Assert.Null(UnitCatalog.Find(""));
     }
 

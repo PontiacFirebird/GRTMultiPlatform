@@ -244,6 +244,36 @@ public sealed class GridRowsTests : IDisposable
         Assert.Equal("45.71", eff.Text);
     }
 
+    /// <summary>While a Primer Impulse Jump runs, the Effective case volume shows the volume with the
+    /// jump added, in red, and the jump's label is red with a tip that says so; a jump that doesn't run changes nothing.</summary>
+    [Fact]
+    public void EffCaseVolume_WithARunningJump_AddsItInRed()
+    {
+        var vm = SeatedCreedmoor();
+        var eff = Info(vm, "Effective case volume");
+        var jump = Field(vm, "gun", "gjump");
+        vm.Document.Set("gun", "gjump", "2", "mm", "decimal");
+        Assert.True(jump.IsMuted);   // not a straight-wall case: the jump doesn't run
+        Assert.Equal(("46.13", false, false), (eff.Text, eff.IsWarn, jump.IsDanger));
+        Assert.Null(jump.Warning);
+
+        vm.Document.Set("gun", "gjumpAnyCase", "true", type: "boolean");   // Used for this case anyway
+        Assert.False(jump.IsMuted);
+        var (casevol, dbul, gdepth) = (Field(vm, "caliber", "casevol"), Field(vm, "projectile", "Dbul"), Field(vm, "projectile", "gdepth"));
+        double moved = Geometry.VbSeated(casevol.BaseValue!.Value, dbul.BaseValue!.Value, gdepth.BaseValue!.Value - 0.002,
+            6.71e-3, 5.26e-3, 3.84e-3, 2);
+        var unit = GridRows.EffCaseVolumeUnit(casevol.Units);
+        Assert.Equal(unit.FromBase(moved).ToString("F" + unit.Decimals, System.Globalization.CultureInfo.InvariantCulture), eff.Text);
+        Assert.NotEqual("46.13", eff.Text);
+        Assert.True(eff.IsWarn);
+        Assert.True(jump.IsDanger);
+        Assert.Equal(Strings.Get("Field_Gjump_Active_Tip"), jump.Tip);
+        Assert.Null(jump.ToneHelp);
+
+        vm.Document.Set("gun", "gjump", "0", "mm", "decimal");
+        Assert.Equal(("46.13", false, false), (eff.Text, eff.IsWarn, jump.IsDanger));
+    }
+
     /// <summary>With no unit picked on its ruler, the Effective case volume shows grain H2O like the case
     /// volume, in metric, imperial and GRT's default unit sets alike.</summary>
     [Fact]

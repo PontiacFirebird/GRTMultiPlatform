@@ -19,8 +19,9 @@ APP = {
                   ['GRTMultiPlatform', 'install.sh', 'install-docker.sh']),  # install.sh: menu entry + desktop icon;
                   # install-docker.sh: runs the app in Docker on any distro
     'osx-arm64': (['GRTMultiPlatform.app/Contents/Info.plist', 'GRTMultiPlatform.app/Contents/MacOS/GRTMultiPlatform',
-                   'GRTMultiPlatform.app/Contents/Resources/GRTMultiPlatform.icns', 'GRTMultiPlatform.app/Contents/MacOS/' + REPORT],
-                  ['GRTMultiPlatform.app/Contents/MacOS/GRTMultiPlatform']),
+                   'GRTMultiPlatform.app/Contents/Resources/GRTMultiPlatform.icns', 'GRTMultiPlatform.app/Contents/MacOS/' + REPORT,
+                   'Unblock GRTMultiPlatform.command'],   # clears the download block (README.txt)
+                  ['GRTMultiPlatform.app/Contents/MacOS/GRTMultiPlatform', 'Unblock GRTMultiPlatform.command']),
 }
 APP['osx-x64'] = tuple(list(x) for x in APP['osx-arm64'])  # own lists, extended below
 # Plugins with their own macOS (arm64, x64) and Linux builds (bundled-plugins/<rid>, fetch-local-plugins.sh).

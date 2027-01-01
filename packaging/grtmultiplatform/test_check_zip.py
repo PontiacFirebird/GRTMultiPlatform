@@ -67,6 +67,7 @@ def mac():
     e[c + 'Resources/GRTMultiPlatform.icns'] = (b'x', PLAIN)
     e[c + 'MacOS/doku/en/report/default-full.txt'] = (b'x', PLAIN)
     e[c + 'MacOS/help/en/doku/start.txt'] = (b'x', PLAIN)
+    e['GRTMultiPlatform/Unblock GRTMultiPlatform.command'] = (b'x', EXEC)
     e.update(locales(c + 'MacOS/'))
     e.update(database(c + 'MacOS/'))
     e.update(native_plugins(MAC_PLUGINS))
@@ -239,6 +240,16 @@ class CheckZip(unittest.TestCase):
         e = linux()
         e['GRTMultiPlatform/GRTMultiPlatform'] = (b'\x7fELF', PLAIN)
         self.assertTrue(any('not executable' in m for m in self.errors(e, 'linux-x64')))
+
+    def test_mac_unblock_script_is_required_and_executable(self):
+        name = 'GRTMultiPlatform/Unblock GRTMultiPlatform.command'
+        for rid in ('osx-arm64', 'osx-x64'):
+            with self.subTest(rid=rid):
+                e = mac()
+                e[name] = (b'x', PLAIN)
+                self.assertIn('not executable: ' + name, self.errors(e, rid))
+                del e[name]
+                self.assertIn('missing ' + name, self.errors(e, rid))
 
     def test_missing_required_file_is_reported(self):
         e = mac()

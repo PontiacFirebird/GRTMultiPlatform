@@ -981,6 +981,7 @@ Studies show that the bullet can move out of the case and be placed on the rifli
   <data name="Field_Gjump_AnyCase_Tip" xml:space="preserve"><value>Unlock to use it for this cartridge anyway.</value></data>
   <data name="Field_Gjump_AnyCase_Ask" xml:space="preserve"><value>This cartridge is not straight-walled. The Primer Impulse Jump is meant for straight-wall cases, but shallow-shouldered cartridges such as 7.62 x 39, 9.3 x 62 or .35 Whelen can suffer from it too. Use it for this load anyway?</value></data>
   <data name="Field_Gjump_AnyCase_Yes" xml:space="preserve"><value>Use anyway</value></data>
+  <data name="Field_Gjump_Active_Tip" xml:space="preserve"><value>The Primer Impulse Jump adds to the effective case volume inside the calculation, so that volume is shown in red with the jump added. The Load ratio in the Results text stays as loaded; the ladder tabs show it with the jump.</value></data>
   <data name="Field_Bnp1NotUsed" xml:space="preserve"><value>Not used by Kolbe's model, which has its own shot-start pressure and bore friction.</value></data>
   <data name="Field_GordonModelOnly" xml:space="preserve"><value>Used only by the model of Gordon's Reloading Tool. Kolbe's model has its own values in the Kolbe rows.</value></data>
   <data name="Info_Close" xml:space="preserve"><value>_Close</value></data>
@@ -989,7 +990,7 @@ Studies show that the bullet can move out of the case and be placed on the rifli
 Projectiles with relief grooves are NOT driving band projectiles!**;4:icn_bullet_type_solid_copper_a:Solid copper:Solid copper bullet;4:icn_bullet_type_solid_copper_b:Solid copper - stress relief:Solid copper bullet with stress relief grooves.;5:icn_bullet_type_solid_copper_c:Solid copper - driving bands:Solid copper bullet with thin driving bands (low friction), i.e. the bullet body has land (bore) diameter and the driving bands have groove diameter.
 **ATTENTION!
 Projectiles with relief grooves are NOT driving band projectiles!**;</value></data>
-  <data name="Info_propellant_Ba" xml:space="preserve"><value>Ba, the combustion coefficient, is the measured liveliness of the powder at ignition (start of burn-up function part 1).</value></data>
+  <data name="Info_propellant_Ba" xml:space="preserve"><value>Ba, the combustion coefficient, is the measured liveliness of the powder at ignition (start of burn-up function part 1). Its unit is 1/(s·at): a rate per second for each technical atmosphere of pressure (1 at = 1 kgf/cm2 = 0.980665 bar).</value></data>
   <data name="Info_propellant_Qex" xml:space="preserve"><value>The heat of explosion per mass (Qex) is the total energy the powder holds, measured with a calorimeter.</value></data>
   <data name="Info_propellant_k" xml:space="preserve"><value>The isentropic exponent (κ) is the heat capacity of the gases at constant pressure (Cp) divided by that at constant volume (Cv)</value></data>
   <data name="Info_propellant_a0" xml:space="preserve"><value>The burn progression factors (a0/a1) set whether the powder burns faster (progressive) or slower (degressive) as it burns away. This burn function models how the real powder burns.</value></data>

@@ -19,13 +19,27 @@
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="v|DiagramHeaderView.screen Run.value"><Setter Property="FontWeight" Value="SemiBold" /></Style>
-    <!-- Peak pressure and muzzle velocity big, on screen only; an exported picture keeps GRT's look -->
-    <Style Selector="ItemsControl#Headline"><Setter Property="IsVisible" Value="False" /></Style>
+    <!-- Peak pressure and muzzle velocity big on screen. An exported picture keeps GRT's look, unless the
+         lists leave those two out (the default lists do): then the picture has the big line too -->
+    <Style Selector="ItemsControl#Headline" x:DataType="vm:DocumentViewModel">
+      <Setter Property="IsVisible" Value="{Binding HeadlineInPicture, FallbackValue=False}" />
+    </Style>
     <Style Selector="v|DiagramHeaderView.screen ItemsControl#Headline"><Setter Property="IsVisible" Value="True" /></Style>
     <!-- GRT's ruler after a result value, shown while the mouse is over its row; looks as the
-         property grid's rulers. The big line has none: the toolbar's units button and these rulers set the same
-         result units, so it follows them. -->
-    <Style Selector="v|SummaryList Button.ruler">
+         property grid's rulers. The big line has one too, on screen only: it takes its place
+         all the time, so the line doesn't move, and shows while the mouse is over its value. -->
+    <Style Selector="Button.headruler"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="v|DiagramHeaderView.screen Button.headruler">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="v|DiagramHeaderView.screen StackPanel.headitem:pointerover Button.headruler">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="v|DiagramHeaderView.screen StackPanel.headitem:pointerover">
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="v|SummaryList Button.ruler, Button.headruler">
       <Setter Property="MinWidth" Value="0" />
       <Setter Property="MinHeight" Value="0" />
       <Setter Property="Padding" Value="1,0" />
@@ -34,6 +48,11 @@
       <Setter Property="CornerRadius" Value="0" />
       <Setter Property="HorizontalContentAlignment" Value="Center" />
       <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.headruler PathIcon">
+      <Setter Property="Width" Value="{l:Scaled 16}" />
+      <Setter Property="Height" Value="{l:Scaled 16}" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
     </Style>
     <Style Selector="v|SummaryList Button.ruler PathIcon">
       <Setter Property="Width" Value="{l:Scaled 13}" />
@@ -82,7 +101,14 @@
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:SummaryRow">
-            <TextBlock FontSize="{l:FontSize 20}" FontFeatures="+tnum" Classes.pressure="{Binding IsPressure}" Classes.velocity="{Binding IsVelocity}"><Run Text="{Binding Label}" /><Run Text=": " /><Run Text="{Binding Value}" FontWeight="SemiBold" /></TextBlock>
+            <StackPanel Classes="headitem" Orientation="Horizontal" Spacing="4" Background="Transparent">
+              <TextBlock FontSize="{l:FontSize 20}" FontFeatures="+tnum" Classes.pressure="{Binding IsPressure}" Classes.velocity="{Binding IsVelocity}"><Run Text="{Binding Label}" /><Run Text=": " /><Run Text="{Binding Value}" FontWeight="SemiBold" /></TextBlock>
+              <Button Classes="ruler icon headruler" VerticalAlignment="Center" IsTabStop="False" ToolTip.Tip="{l:Str Field_ChangeUnit}"
+                      Command="{Binding $parent[v:DiagramHeaderView].((vm:DocumentViewModel)DataContext).ChangeResultUnitCommand, FallbackValue={x:Null}}"
+                      CommandParameter="{Binding Unit}">
+                <PathIcon Data="{DynamicResource IconRuler}" />
+              </Button>
+            </StackPanel>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>

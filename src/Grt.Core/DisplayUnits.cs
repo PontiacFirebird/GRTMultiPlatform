@@ -4,17 +4,20 @@ using EngineUnits = Grt.Engine.Units;
 
 namespace Grt.Core;
 
-/// <summary>GunMass is a separate quantity because a gun's weight shows in kg/lb, not g/grain.</summary>
-public enum Quantity { Length, Pressure, Mass, Velocity, Energy, Volume, GunMass, Temperature, Area, Density, Impulse, Force }
+/// <summary>GunMass is a separate quantity because a gun's weight shows in kg/lb, not g/grain.
+/// SpecificEnergy is the powder's heat of explosion (Qex); it has no imperial unit, as J/gr would mix the two.</summary>
+public enum Quantity { Length, Pressure, Mass, Velocity, Energy, Volume, GunMass, Temperature, Area, Density, Impulse, Force, SpecificEnergy }
 
 /// <summary>A display unit. Symbol is GRT's own spelling; Factor is one unit expressed in
-/// the base unit (Length m, Pressure bar, Mass and GunMass kg, Velocity m/s, Energy J, Volume m³, Temperature °C, Area m², Density kg/m³, Impulse N·s, Force kN, as the engine's RecoilForce); Offset is added after the
+/// the base unit (Length m, Pressure bar, Mass and GunMass kg, Velocity m/s, Energy J, Volume m³, Temperature °C, Area m², Density kg/m³, Impulse N·s, Force kN, as the engine's RecoilForce; SpecificEnergy kJ/kg, as
+/// GRT stores Qex); Offset is added after the
 /// factor (only °F has one). Decimals is how
 /// many decimal places an input in this unit shows (trailing zeros dropped).</summary>
 public sealed record UnitDef(Quantity Quantity, string Symbol, double Factor, int Decimals, double Offset = 0)
 {
     /// <summary>The spelling shown to the user ("gr" for grain); Symbol stays GRT's stored one.</summary>
     public string Label => Symbol switch { "grain" => "gr", "grain H2O" => "gr H2O", "lbsec" => "lbf·s", _ => Symbol };
+    // The display-only units (cm2, g/cm3, gr/in3, J/g) are never written to a file: an input keeps GRT's stored unit.
 
     public double ToBase(double value) => value * Factor + Offset;
     public double FromBase(double value) => (value - Offset) / Factor;
@@ -49,9 +52,20 @@ public static class UnitCatalog
     public static readonly UnitDef Celsius = new(Quantity.Temperature, "Cel", 1, 1);
     public static readonly UnitDef Fahrenheit = new(Quantity.Temperature, "°F", 5.0 / 9, 1, -160.0 / 9);
     public static readonly UnitDef SquareMillimetre = new(Quantity.Area, "mm2", 1e-6, 3);
+    /// <summary>1 cm² = 100 mm²; 5 decimals keep mm²'s 0.001 (Aeff ~40 mm² = 0.4 cm²). Display only.</summary>
+    public static readonly UnitDef SquareCentimetre = new(Quantity.Area, "cm2", 1e-4, 5);
     public static readonly UnitDef SquareInch = new(Quantity.Area, "in2", 0.0254 * 0.0254, 4);
     public static readonly UnitDef KilogramPerCubicMetre = new(Quantity.Density, "kg/m3", 1, 2);
+    /// <summary>1 g/cm³ = 1000 kg/m³; 5 decimals keep kg/m³'s 0.01 (pc ~1600 kg/m³ = 1.6 g/cm³). Display only.</summary>
+    public static readonly UnitDef GramPerCubicCentimetre = new(Quantity.Density, "g/cm3", 1000, 5);
     public static readonly UnitDef PoundPerCubicFoot = new(Quantity.Density, "lb/ft3", 0.45359237 / (EngineUnits.Foot * EngineUnits.Foot * EngineUnits.Foot), 2);
+    /// <summary>Grain per cubic inch, 1 gr/in³ = 0.06479891 g / 16.387064 cm³ ≈ 3.9542721 kg/m³ (pc ~1600 kg/m³ ≈
+    /// 404.6 gr/in³); 3 decimals are 0.004 kg/m³. Display only.</summary>
+    public static readonly UnitDef GrainPerCubicInch = new(Quantity.Density, "gr/in3", EngineUnits.Grain / (0.0254 * 0.0254 * 0.0254), 3);
+    /// <summary>Qex as GRT stores it. 2 decimals: the database's values are whole numbers.</summary>
+    public static readonly UnitDef KilojoulePerKilogram = new(Quantity.SpecificEnergy, "kJ/kg", 1, 2);
+    /// <summary>J/g is the same number as kJ/kg (factor 1). Display only.</summary>
+    public static readonly UnitDef JoulePerGram = new(Quantity.SpecificEnergy, "J/g", 1, 2);
     /// <summary>One pound-force in newtons: 0.45359237 kg × standard gravity 9.80665 m/s².</summary>
     public const double NewtonsPerPoundForce = 0.45359237 * 9.80665;
     /// <summary>GRT's impulse units, Ns ↔ lbsec ("lbsec" stored, shown as lbf·s); masks as GRT's report (-#.00).</summary>
@@ -67,8 +81,8 @@ public static class UnitCatalog
     [
         Millimetre, Inch, Bar, Psi, Gram, Grain, MetrePerSecond, FootPerSecond,
         Joule, FootPound, CubicCentimetre, GrainH2O, GramH2O, CubicMillimetre, CubicInch, Kilogram, Pound, Celsius, Fahrenheit,
-        SquareMillimetre, SquareInch, KilogramPerCubicMetre, PoundPerCubicFoot,
-        NewtonSecond, PoundForceSecond, Newton, Kilonewton, PoundForce,
+        SquareMillimetre, SquareCentimetre, SquareInch, KilogramPerCubicMetre, GramPerCubicCentimetre, PoundPerCubicFoot, GrainPerCubicInch,
+        NewtonSecond, PoundForceSecond, Newton, Kilonewton, PoundForce, KilojoulePerKilogram, JoulePerGram,
     ];
 
     public static IEnumerable<UnitDef> For(Quantity q) => All.Where(u => u.Quantity == q);
@@ -89,8 +103,41 @@ public static class UnitCatalog
         // GRT's cfg spellings: mm², cm³, kg/m³, °C
         s = s.Replace('²', '2').Replace('³', '3');
         if (s == "°C") s = "Cel";
-        s = s switch { "N·s" or "N-s" or "N*s" => "Ns", "lbf·s" or "lbf-s" or "lbf*s" or "lb·s" => "lbsec", _ => s };
+        s = s switch
+        {
+            "N·s" or "N-s" or "N*s" => "Ns", "lbf·s" or "lbf-s" or "lbf*s" or "lb·s" => "lbsec",
+            _ when s.Equals("grain/in3", StringComparison.OrdinalIgnoreCase) => "gr/in3",
+            _ => s,
+        };
         return All.FirstOrDefault(u => u.Symbol.Equals(s, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary><paramref name="value"/> in <paramref name="from"/> as a value in <paramref name="to"/> (same quantity). Units a
+    /// power of ten apart (g/cm³ and kg/m³, cm² and mm², J/g and kJ/kg) move the decimal point of the value's shortest
+    /// round-trip spelling, so a typed 1.005 g/cm³ is exactly the 1005 kg/m³ typing 1005 gives (1.005 × 1000 in binary
+    /// is 1004.9999999999999); the same unit gives the value back. Others go through the base unit.</summary>
+    public static double Convert(double value, UnitDef from, UnitDef to)
+    {
+        if (from == to) return value;
+        if (double.IsFinite(value) && from.Offset == 0 && to.Offset == 0 && PowerOfTen(from.Factor / to.Factor) is int k)
+            return Shift(value, k);
+        return to.FromBase(from.ToBase(value));
+    }
+
+    static int? PowerOfTen(double ratio)
+    {
+        if (!(ratio > 0) || !double.IsFinite(ratio)) return null;
+        double k = Math.Round(Math.Log10(ratio));
+        return Math.Abs(ratio / Math.Pow(10, k) - 1) < 1e-12 ? (int)k : null;
+    }
+
+    static double Shift(double value, int k)
+    {
+        if (k == 0 || value == 0) return value;
+        var r = value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+        int e = r.IndexOfAny(['E', 'e']);
+        int exp = e < 0 ? 0 : int.Parse(r[(e + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+        return double.Parse($"{(e < 0 ? r : r[..e])}E{exp + k}", System.Globalization.CultureInfo.InvariantCulture);
     }
 }
 
@@ -278,6 +325,7 @@ public sealed class UnitSet
         [Quantity.GunMass] = UnitCatalog.Kilogram, [Quantity.Temperature] = UnitCatalog.Celsius,
         [Quantity.Area] = UnitCatalog.SquareMillimetre, [Quantity.Density] = UnitCatalog.KilogramPerCubicMetre,
         [Quantity.Impulse] = UnitCatalog.NewtonSecond, [Quantity.Force] = UnitCatalog.Newton,
+        [Quantity.SpecificEnergy] = UnitCatalog.KilojoulePerKilogram,
     };
 
     public static UnitSet Metric { get; } = new("metric", MetricSystem, NoKeys);
@@ -316,5 +364,7 @@ public sealed class UnitSet
         [Quantity.GunMass] = UnitCatalog.Pound, [Quantity.Temperature] = UnitCatalog.Fahrenheit,
         [Quantity.Area] = UnitCatalog.SquareInch, [Quantity.Density] = UnitCatalog.PoundPerCubicFoot,
         [Quantity.Impulse] = UnitCatalog.PoundForceSecond, [Quantity.Force] = UnitCatalog.PoundForce,
+        // no imperial unit for the heat of explosion: J/gr would mix metric and imperial units
+        [Quantity.SpecificEnergy] = UnitCatalog.KilojoulePerKilogram,
     }, NoKeys);
 }
