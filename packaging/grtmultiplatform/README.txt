@@ -1,7 +1,7 @@
 GRTMultiPlatform - free software from XquiziT Arms (GPL-3.0): share it as you like.
 
-GRTMultiPlatform runs on Windows, macOS and Linux. It opens and
-saves the .grtload files of Gordon's Reloading Tool and computes them the same way. It uses
+GRTMultiPlatform runs on Windows 10 and 11, macOS 12 (Monterey) or later, and Linux. It opens
+and saves the .grtload files of Gordon's Reloading Tool and computes them the same way. It uses
 its database of calibers, bullets and powders, which comes in this zip, kept up to date by
 Charlie (see "The database" below).
 

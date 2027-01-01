@@ -89,7 +89,6 @@ GRTMultiPlatform ships with these components, each under its own licence
     the public domain
   MicroCom.Runtime 0.11.6 - MIT, Nikita Tsukanov
   Tmds.DBus.Protocol 0.94.1 - MIT, Tom Deseyn
-  System.IO.Pipelines 8.0.0, System.Memory 4.5.3 - MIT, Microsoft
 
   Lucide 1.70.0 (lucide-static) - ISC, Lucide Icons and Contributors; arrow-up and
     arrow-down derive from Feather - MIT, Cole Bemis. The toolbar pictures drawn

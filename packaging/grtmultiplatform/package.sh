@@ -21,9 +21,9 @@ build="$(git -C "$root" rev-list --count HEAD)"
 out="$root/dist/grtmultiplatform/$ver"
 mkdir -p "$out"
 if [ $# -gt 0 ]; then rids=("$@"); else rids=(win-x64 osx-arm64 osx-x64 linux-x64); fi
-# The .NET runtime bundled into each zip: the newest 8.0 patch, not the one the SDK knows (8.0.33 had a CVE).
-# 8.0.34 is .NET 8's last patch. Its runtime packs come from NuGet like any package.
-net_runtime="${NET_RUNTIME:-8.0.34}"
+# The .NET runtime bundled into each zip: the newest 10.0 patch on NuGet, not the one the SDK knows (it lags behind).
+# Its runtime packs come from NuGet like any package. Raise it with each .NET 10 patch.
+net_runtime="${NET_RUNTIME:-10.0.16}"
 
 for rid in "${rids[@]}"; do
   case "$rid" in win-x64|osx-arm64|osx-x64|linux-x64) ;; *) echo "unknown rid $rid" >&2; exit 1 ;; esac

@@ -29,8 +29,8 @@ Get the zip for your system from the [latest release](../../releases/latest):
 | System | Zip |
 |---|---|
 | Windows 10/11 (64-bit) | `GRTMultiPlatform-<version>-build<n>-win-x64.zip` |
-| macOS, Apple silicon (M1 and later) | `GRTMultiPlatform-<version>-build<n>-osx-arm64.zip` |
-| macOS, Intel | `GRTMultiPlatform-<version>-build<n>-osx-x64.zip` |
+| macOS 12 or later, Apple silicon (M1 and later) | `GRTMultiPlatform-<version>-build<n>-osx-arm64.zip` |
+| macOS 12 or later, Intel | `GRTMultiPlatform-<version>-build<n>-osx-x64.zip` |
 | Linux (64-bit) | `GRTMultiPlatform-<version>-build<n>-linux-x64.zip` |
 
 Unzip it anywhere and keep the files together: the app needs the `plugins` and `Database` folders next to it. The
@@ -141,7 +141,7 @@ Charlie Sears
 ## Building from source
 
 Needs the .NET 10 SDK (`global.json` pins 10.0.100; `. tools/dotnet-env.sh` uses the copy in `~/.dotnet10`). The app
-itself targets net8.0. See [packaging/grtmultiplatform/README.md](packaging/grtmultiplatform/README.md) for the zips
+itself targets net10.0. See [packaging/grtmultiplatform/README.md](packaging/grtmultiplatform/README.md) for the zips
 and [src/README.md](src/README.md) for the code layout.
 
 The database of Gordon's Reloading Tool is encrypted, and its passphrase is not in this repo. A build without it runs, but can't open

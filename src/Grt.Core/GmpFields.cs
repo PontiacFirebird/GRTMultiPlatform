@@ -83,7 +83,7 @@ public static class GmpFields
             new XAttribute("index", index.ToString(CultureInfo.InvariantCulture)), new XAttribute("hasfocus", "false"),
             new XAttribute("showinreport", "false"), new XAttribute("reporttemplate", "false"),
             new XAttribute("title", Uri.EscapeDataString(NoteTitle)),
-            new XAttribute("text", Uri.EscapeDataString(string.Join("\r\n", [Header, "", .. lines])))));
+            new XAttribute("text", Uri.EscapeDataString(string.Join("\r\n", (string[])[Header, "", .. lines])))));
     }
 
     static string Line(Field f, XElement input)

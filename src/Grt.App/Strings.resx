@@ -117,9 +117,6 @@ Green: user verified</value></data>
   <data name="Flag_PoorBurn" xml:space="preserve"><value>Less than 85 % of the powder burns before the bullet leaves the barrel.</value></data>
   <data name="Ladder_Invalid" xml:space="preserve"><value>invalid</value></data>
   <data name="Ladder_Load" xml:space="preserve"><value>Load</value></data>
-  <data name="Ladder_Step" xml:space="preserve"><value>Step</value></data>
-  <data name="Ladder_Charge" xml:space="preserve"><value>Charge</value></data>
-  <data name="Ladder_LoadRatio" xml:space="preserve"><value>Load ratio</value></data>
   <data name="Chart_Load" xml:space="preserve"><value>Load</value></data>
   <data name="Chart_Step" xml:space="preserve"><value>Step {0}: {1}</value></data>
   <data name="Chart_TimeAxis" xml:space="preserve"><value>Time (ms)</value></data>
@@ -216,7 +213,6 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Units_Metric" xml:space="preserve"><value>_Metric</value></data>
   <data name="Units_Imperial" xml:space="preserve"><value>_Imperial</value></data>
   <data name="Units_Default" xml:space="preserve"><value>Default _units</value></data>
-  <data name="Ladder_Title" xml:space="preserve"><value>Charge ladder</value></data>
   <data name="Chart_ByTravel" xml:space="preserve"><value>Bullet travel</value></data>
   <data name="Chart_ByTime" xml:space="preserve"><value>Time</value></data>
   <data name="FileType_GrtLoad" xml:space="preserve"><value>GRTMultiPlatform load</value></data>
@@ -330,13 +326,11 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Cmd_CompareGrt" xml:space="preserve"><value>Compare _with Gordon's Reloading Tool</value></data>
   <data name="Label_GrtColumn" xml:space="preserve"><value>Gordon's</value></data>
   <data name="Label_Bnp1Model" xml:space="preserve"><value>Kolbe's model</value></data>
-  <data name="Label_Bnp1Seeded" xml:space="preserve"><value>Ba seeded from Gordon's Reloading Tool</value></data>
   <data name="Label_Bnp1Base" xml:space="preserve"><value>Kolbe base</value></data>
   <data name="Label_Bnp1Gas" xml:space="preserve"><value>Kolbe γ / n</value></data>
   <data name="Label_Bnp1Single" xml:space="preserve"><value>Single base</value></data>
   <data name="Label_Bnp1Double" xml:space="preserve"><value>Double base</value></data>
   <data name="Label_Bnp1Ba" xml:space="preserve"><value>Kolbe Ba</value></data>
-  <data name="Label_Bnp1SourceSeeded" xml:space="preserve"><value>(seeded from Gordon's Reloading Tool)</value></data>
   <data name="Label_Bnp1SourceFitted" xml:space="preserve"><value>(fitted)</value></data>
   <data name="Label_Bnp1SourceLoad" xml:space="preserve"><value>(this load's)</value></data>
   <data name="Label_Bnp1SourceLoadFitted" xml:space="preserve"><value>(this load's, fitted)</value></data>
@@ -388,7 +382,6 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Bnp1_LoadBaTip" xml:space="preserve"><value>This load keeps its own Ba in its file, so it gives the same results on another computer.</value></data>
   <data name="Bnp1_LoadDiffers" xml:space="preserve"><value>This load keeps its own Ba {0} (your {1}: {2})</value></data>
   <data name="Bnp1_UseStoreBa" xml:space="preserve"><value>Use {0}</value></data>
-  <data name="Cmd_Bnp1Powders" xml:space="preserve"><value>Kolbe Ba of ever_y powder…</value></data>
   <data name="Bnp1List_Open" xml:space="preserve"><value>Kolbe powders…</value></data>
   <data name="Bnp1List_Title" xml:space="preserve"><value>Kolbe powders</value></data>
   <data name="Bnp1List_Maker" xml:space="preserve"><value>Maker</value></data>
@@ -793,8 +786,6 @@ Quit program closes every window, and they all open again at the next start. Clo
   <data name="Appendix_Value" xml:space="preserve"><value>Value</value></data>
   <data name="Appendix_Pressure" xml:space="preserve"><value>Pressure</value></data>
   <data name="Appendix_Note" xml:space="preserve"><value>Note</value></data>
-  <data name="Meas_ShowShots" xml:space="preserve"><value>"{0}": S_how shots</value></data>
-  <data name="Meas_ShowSummary" xml:space="preserve"><value>"{0}": Show summa_ry</value></data>
   <data name="Meas_ShowTrackingDiagram" xml:space="preserve"><value>"{0}": Show _tracking diagram</value></data>
   <data name="Meas_MoveUp" xml:space="preserve"><value>Move _Up</value></data>
   <data name="Meas_MoveDown" xml:space="preserve"><value>_Move Down</value></data>
@@ -1189,7 +1180,6 @@ IMPORTANT: This area is fixed by standards bodies (for example CIP). The value i
   <data name="Synth_SortBtDown" xml:space="preserve"><value>BT ▼</value></data>
   <data name="Synth_SortBltUp" xml:space="preserve"><value>BLT ▲</value></data>
   <data name="Synth_SortBltDown" xml:space="preserve"><value>BLT ▼</value></data>
-  <data name="Synth_Charge" xml:space="preserve"><value>Charge</value></data>
   <data name="Synth_Invalid" xml:space="preserve"><value>invalid</value></data>
   <data name="Synth_ShowDiagramMenu" xml:space="preserve"><value>Show results _diagram…</value></data>
   <data name="Synth_DiagramName" xml:space="preserve"><value>Results diagram</value></data>
@@ -1873,7 +1863,6 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="Calibration_ModelLog" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Calibration_Aborted" xml:space="preserve"><value>Fit aborted after {0} runs: the best model so far is shown.</value></data>
   <data name="Calibration_FitDropped" xml:space="preserve"><value>Fit of {0} dropped: another powder was picked while it ran.</value></data>
-  <data name="Calibration_Fitting" xml:space="preserve"><value>Fit: run {0} of {1}, best score {2}.</value></data>
   <data name="Calibration_Applied" xml:space="preserve"><value>{0}: written.</value></data>
   <data name="Calibration_ApplyFailed" xml:space="preserve"><value>{0}: not written ({1}).</value></data>
   <data name="Calibration_ApplyConfirm" xml:space="preserve"><value>Put the calibrated powder into these load files? Their charges and ladders stay as they are.
@@ -2093,8 +2082,6 @@ Its files go back to how they were before it.</value></data>
   <data name="Tip_Bnp1HeatLoss" xml:space="preserve"><value>How much of the heat loss to the barrel, from Kolbe's heat loss equation, the model uses: 100% is the default, 0% leaves heat loss out</value></data>
   <data name="Cmd_Bnp1HeatLossFull" xml:space="preserve"><value>_100% (Kolbe)</value></data>
   <data name="Cmd_Bnp1HeatLoss75" xml:space="preserve"><value>_75%</value></data>
-  <data name="Cmd_Bnp1HeatLoss50" xml:space="preserve"><value>_50%</value></data>
-  <data name="Cmd_Bnp1HeatLoss25" xml:space="preserve"><value>_25%</value></data>
   <data name="Cmd_Bnp1HeatLossNone" xml:space="preserve"><value>_0% (no heat loss)</value></data>
   <data name="Calibration_Bnp1HeatLoss" xml:space="preserve"><value>Heat loss: {0}% of Kolbe (Model ▸ Heat loss)</value></data>
   <data name="Label_Bnp1SeededLoad" xml:space="preserve"><value>Ba seeded from Gordon's Reloading Tool for this load</value></data>

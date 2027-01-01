@@ -6,7 +6,7 @@
 #   Miller:  ./build-mac.sh  ./build-mac.sh x86_64  ./build-linux.sh   (→ dist/<rid>/<name>)
 #   ShotMarker:  tools/build-mac.sh osx-arm64; tools/build-mac.sh osx-x64; tools/build-mac.sh linux-x64;
 #                FRAMEWORK_DEPENDENT=1 tools/build-mac.sh win-x64
-#   (Windows ShotMarker needs the .NET 8 Runtime, as 0.1.x did)
+#   (Windows ShotMarker needs the .NET 10 Runtime since 0.3.0; 0.1.x and 0.2.x needed .NET 8)
 # The other Windows plugins come from the Windows PC (fetch-plugins.sh); run that first, it replaces their folders.
 # Usage: packaging/grtmultiplatform/fetch-local-plugins.sh
 #   MILLER=, SHOTMARKER=<repo> override ~/Projects/GRT-Miller-Stability and GRT-Shotmarker
@@ -17,7 +17,7 @@ here="$(cd "$(dirname "$0")" && pwd -P)"
 root="$(cd "$here/../.." && pwd -P)"
 miller="${MILLER:-$HOME/Projects/GRT-Miller-Stability}"
 shotmarker="${SHOTMARKER:-$HOME/Projects/GRT-Shotmarker}"
-MAC_MIN=11.0   # LSMinimumSystemVersion in Info.plist: no Mach-O file may need a newer macOS
+MAC_MIN=12.0   # LSMinimumSystemVersion in Info.plist: no Mach-O file may need a newer macOS
 newest_minos() {   # highest minimum macOS of any Mach-O file under $1
   find "$1" -type f -print0 | while IFS= read -r -d '' f; do
     file -b "$f" | grep -q '^Mach-O' || continue
