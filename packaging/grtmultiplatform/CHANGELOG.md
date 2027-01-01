@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.72 (2026-12-31)
+
+- Fixed: **File ▸ Open** and **Save as** remember the folder you last opened a load from or saved it to, also after closing every load and after a restart. Before, with no load open, they always started in GMP's own Loads folder. A load that is open still starts the dialog in its own folder, and if the remembered folder is gone, the Loads folder is used as before. Reported by MarcoB (#52).
+
 ## 1.1.71 (2026-12-31)
 
 - Changed: GMP now runs on **.NET 10** (was .NET 8, whose support ended in November 2026); the zips carry .NET 10.0.16. Results are unchanged: every validation load gives the same numbers as 1.1.70. Reported by Heppie (#47).

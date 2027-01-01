@@ -27,6 +27,9 @@ public sealed class MainWindows
     /// <summary>GRT's LastProjectFolder, one for all windows.</summary>
     public string? ProjectFolder { get; set; }
 
+    /// <summary>The folder a load was last opened from or saved to, one for all windows.</summary>
+    public string? LoadFolder { get; set; }
+
     /// <summary>Shows the window of a new view model at the rectangle (null = cascaded from the active window).</summary>
     public Action<MainWindowViewModel, WindowRect?>? Show { get; set; }
 
@@ -169,6 +172,7 @@ public sealed class MainWindows
             OnTop = first.OnTop,
             Windows = _all.Select(v => v.WindowSession()).ToList(),
             ProjectFolder = prefs.ProjectFolder,
+            LoadFolder = prefs.LastLoadFolder,
         };
     }
 

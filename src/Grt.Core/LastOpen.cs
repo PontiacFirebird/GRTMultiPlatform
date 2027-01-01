@@ -54,7 +54,8 @@ namespace Grt.Core;
 /// filters' unticked groups per window and filter (ours; the filters only while it is ticked, or
 /// through GMP's own restart; missing → off and every filter at All); Extras ▸ Powder Calibration's "Remember my settings"
 /// and its lock boxes, Fit with ticks and pressure weight (ours; kept only while it is ticked;
-/// missing → off and the window's own first settings). Kept
+/// missing → off and the window's own first settings); the folder the last load was opened from or saved to (ours: where
+/// File ▸ Open and Save start when no load is open, for all windows; missing → the Loads folder). Kept
 /// in GRTMultiPlatform's own folder so GRT's cfg is never touched. Imperial is the old format's unit switch, only read.</summary>
 public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Units = null,
     IReadOnlyList<string>? Recent = null, bool Imperial = false, bool? Dimensioning = null, bool? ValuesTable = null,
@@ -86,7 +87,8 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     IReadOnlyDictionary<string, IReadOnlyList<string>>? DbFilters = null,
     string? UpdateShown = null, IReadOnlyDictionary<string, string>? BallisticUnits = null,
     IReadOnlyList<string>? BallisticHiddenColumns = null, bool? ShotGroupDistanceImperial = null,
-    bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null)
+    bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null,
+    string? LoadFolder = null)
 {
     public static readonly LastOpen None = new([], 0);
 

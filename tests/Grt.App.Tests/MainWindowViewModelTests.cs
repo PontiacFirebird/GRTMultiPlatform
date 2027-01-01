@@ -103,6 +103,31 @@ public sealed class MainWindowViewModelTests : IDisposable
         Assert.Equal([loads, loads, Path.GetDirectoryName(saved), Path.GetDirectoryName(saved)], _dialogs.StartFolders);
     }
 
+    [Fact]
+    public async Task OpenAndSave_WithNoLoadOpen_StartInTheFolderLastUsed_AndTheSessionKeepsIt()
+    {
+        var loads = Directory.CreateDirectory(Path.Combine(_tmp, "Loads")).FullName;
+        var group = new MainWindows();
+        using var vm = new MainWindowViewModel(_ws, _noDb, TestUserDb.Unused(), _dialogs, a => a(), group: group) { LoadsFolder = loads };
+        var saved = Path.Combine(_tmp, "work", "x.grtload");
+        Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
+        await vm.NewCommand.ExecuteAsync(null);
+        _dialogs.SaveAnswers.Enqueue(saved);
+        await vm.SaveAsync(vm.Selected!, saveAs: false);
+        await vm.CloseTabCommand.ExecuteAsync(vm.Selected);
+        Assert.Empty(vm.Tabs);
+        await vm.OpenCommand.ExecuteAsync(null);                 // nothing open: the folder saved to, not Loads
+        await vm.NewCommand.ExecuteAsync(null);
+        await vm.SaveAsync(vm.Selected!, saveAs: true);          // a new load's Save as starts there too
+        Assert.Equal([loads, Path.GetDirectoryName(saved), Path.GetDirectoryName(saved)], _dialogs.StartFolders);
+        Assert.Equal(Path.GetDirectoryName(saved), group.Session().LoadFolder);
+
+        var other = new MainWindows { LoadFolder = Path.Combine(_tmp, "gone") };   // a folder since removed
+        using var vm2 = new MainWindowViewModel(_ws, _noDb, TestUserDb.Unused(), _dialogs, a => a(), group: other) { LoadsFolder = loads };
+        await vm2.OpenCommand.ExecuteAsync(null);
+        Assert.Equal(loads, _dialogs.StartFolders[^1]);
+    }
+
     [SampleFact]
     public async Task Open_TwiceSameFile_OneTab()
     {
