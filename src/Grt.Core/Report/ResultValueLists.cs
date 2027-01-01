@@ -3,10 +3,15 @@
 namespace Grt.Core.Report;
 
 /// <summary>GRT's "Lists of the result values" (ConfigResultsValueViewWin, pref ViewResultsValueConfig): one value name a
-/// line, a blank line starts the next column. Blank text = GRT's default lists.</summary>
+/// line, a blank line starts the next column. Blank text = the default lists: GRT's, without MaxPressure and MuzzleVelocity,
+/// which the Results tab's big line shows; Add still has them.</summary>
 public static class ResultValueLists
 {
-    public const string Default = "MaxPressure\nMuzzlePressure\nMuzzleEnergy\nMuzzleVelocity\nMuzzleTime\nBulletLeadTime\n"
+    public const string Default = "MuzzlePressure\nMuzzleEnergy\nMuzzleTime\nBulletLeadTime\n"
+        + "OptimalBarrelTime\n\nOutflowVelocity\nMuzzleRPM\nRecoilEnergy\nFactors\nLoadRatio\nBurnRatio\nEfficiency";
+
+    /// <summary>GRT's own default lists, which led with MaxPressure and MuzzleVelocity.</summary>
+    public const string GrtDefault = "MaxPressure\nMuzzlePressure\nMuzzleEnergy\nMuzzleVelocity\nMuzzleTime\nBulletLeadTime\n"
         + "OptimalBarrelTime\n\nOutflowVelocity\nMuzzleRPM\nRecoilEnergy\nFactors\nLoadRatio\nBurnRatio\nEfficiency";
 
     /// <summary>GRT's Add menu, in its order.</summary>
@@ -31,6 +36,10 @@ public static class ResultValueLists
         }
         return cols;
     }
+
+    /// <summary>Whether the lists (blank = default) name both values of the Results tab's big line, peak pressure and
+    /// muzzle velocity. When they don't, an exported picture (which has no big line otherwise) shows the big line.</summary>
+    public static bool HasHeadlineValues(string? text) => Uses(text, "MaxPressure") && Uses(text, "MuzzleVelocity");
 
     /// <summary>Whether the lists (blank = default) name <paramref name="name"/> on a line of its own; GRT checks it in the Add menu.</summary>
     public static bool Uses(string? text, string name) =>

@@ -2,6 +2,7 @@
 
 using Grt.App.ViewModels;
 using Grt.Core;
+using Grt.Core.Report;
 using Grt.Engine;
 using Xunit;
 
@@ -16,7 +17,7 @@ public class ResultViewTests
     public void Summary_IsGrtsFourteenRows()
     {
         var r = Outcome(Samples.First).Main;
-        var rows = ResultView.Summary(r, UnitSet.Metric);
+        var rows = ResultView.Summary(r, UnitSet.Metric, ResultValueLists.GrtDefault);
         Assert.Equal(new[] { "Maximum pressure", "Muzzle pressure", "Projectile energy", "Muzzle velocity",
             "Barrel time, total (BT)", "Bullet lead time from 10% Pmax (BLT)", $"Optimal Barrel Time (OBT {r.OptimalBarrelTimeNode})" },
             rows.Where(x => x.Column == 0).Select(x => x.Label));
@@ -61,15 +62,15 @@ public class ResultViewTests
             Assert.Null(Unit(key));
         Assert.Null(rows.Single(x => x.Label.StartsWith("Optimal Barrel Time")).Unit);
         Assert.All(rows, x => Assert.Equal(x.Unit != null, x.HasRuler));
-        // the big line has no ruler of its own: the toolbar's units button and the rows' rulers set its units
-        Assert.All(ResultView.Headline(r, UnitSet.Metric), x => Assert.False(x.HasRuler));
+        // the big line's values have their rulers too
+        Assert.Equal(new Quantity?[] { Quantity.Pressure, Quantity.Velocity }, ResultView.Headline(r, UnitSet.Metric).Select(x => x.Unit));
     }
 
     [SampleFact]
     public void Summary_ValuesAsGrtShowsThem()
     {
         var r = Outcome(Samples.First).Main;
-        var v = ResultView.Summary(r, UnitSet.Imperial).Select(x => x.Value).ToList();
+        var v = ResultView.Summary(r, UnitSet.Imperial, ResultValueLists.GrtDefault).Select(x => x.Value).ToList();
         var inv = System.Globalization.CultureInfo.InvariantCulture;
         Assert.Matches(@"^\d+ psi$", v[0]);
         Assert.Matches(@"^\d+ ft-lb$", v[2]);
@@ -89,7 +90,7 @@ public class ResultViewTests
     {
         var r = Outcome(Samples.First).Main;
         var u = UnitSet.Metric.CycleResult(Quantity.Pressure).CycleResult(Quantity.Energy).CycleResult(Quantity.Velocity);
-        var v = ResultView.Summary(r, u).Select(x => x.Value).ToList();
+        var v = ResultView.Summary(r, u, ResultValueLists.GrtDefault).Select(x => x.Value).ToList();
         Assert.Matches(@"^\d+ psi$", v[0]);
         Assert.Matches(@"^\d+ ft-lb$", v[2]);
         Assert.Matches(@"^\d+\.\d ft/s$", v[3]);
@@ -99,10 +100,10 @@ public class ResultViewTests
     [Fact]
     public void Summary_SpinAndRecoil_DashWithoutTwistOrGunWeight()
     {
-        var rows = ResultView.Summary(new Result { MaxPressure = 3000, BurnoutInBarrel = true }, UnitSet.Metric);
+        var rows = ResultView.Summary(new Result { MaxPressure = 3000, BurnoutInBarrel = true }, UnitSet.Metric, ResultValueLists.GrtDefault);
         Assert.Equal("-", rows[8].Value);
         Assert.Equal("-", rows[9].Value);
-        rows = ResultView.Summary(new Result { MaxPressure = 3000, MuzzleRPM = 246200, RecoilEnergy = 12.345 }, UnitSet.Metric);
+        rows = ResultView.Summary(new Result { MaxPressure = 3000, MuzzleRPM = 246200, RecoilEnergy = 12.345 }, UnitSet.Metric, ResultValueLists.GrtDefault);
         Assert.Equal("246.2 krpm", rows[8].Value);
         Assert.Equal("12.35 J", rows[9].Value);
     }
@@ -143,7 +144,7 @@ public class ResultViewTests
     [SampleFact]
     public void Summary_ColoredByKind()
     {
-        var kinds = ResultView.Summary(Outcome(Samples.First).Main, UnitSet.Metric).Select(x => x.Kind);
+        var kinds = ResultView.Summary(Outcome(Samples.First).Main, UnitSet.Metric, ResultValueLists.GrtDefault).Select(x => x.Kind);
         ResultKind P = ResultKind.Pressure, E = ResultKind.Energy, V = ResultKind.Velocity, T = ResultKind.Time, N = ResultKind.Plain;
         Assert.Equal(new[] { P, P, E, V, T, T, T, V, N, E, N, N, N, E }, kinds);
     }
@@ -152,7 +153,7 @@ public class ResultViewTests
     public void Summary_Imperial_UsesPsiAndFps()
     {
         var r = Outcome(Samples.First).Main;
-        var rows = ResultView.Summary(r, UnitSet.Imperial).ToDictionary(x => x.Label, x => x.Value);
+        var rows = ResultView.Summary(r, UnitSet.Imperial, ResultValueLists.GrtDefault).ToDictionary(x => x.Label, x => x.Value);
         Assert.EndsWith(" psi", rows[Strings.Get("Result_MaxPressure")]);
         Assert.EndsWith(" ft/s", rows[Strings.Get("Result_MuzzleVelocity")]);
         Assert.EndsWith(" ft-lb", rows[Strings.Get("Result_MuzzleEnergy")]);

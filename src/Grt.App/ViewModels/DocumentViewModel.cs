@@ -810,7 +810,10 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
 
     /// <summary>GRT's "Lists of the result values" (ViewResultsValueConfig): one name per line, a blank line starts
     /// the next column; blank is GRT's default. Set for every tab by the main window.</summary>
-    [ObservableProperty] string? _resultsLists;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HeadlineInPicture))] string? _resultsLists;
+
+    /// <summary>An exported picture shows the big line too when the lists leave out its values (the default lists do).</summary>
+    public bool HeadlineInPicture => !ResultValueLists.HasHeadlineValues(ResultsLists);
 
     /// <summary>GRT's "Title &amp; Summary" (ViewResultsTitleSummaryConfig): the results heading in GRT's markup;
     /// blank keeps the built-in heading. Set for every tab by the main window.</summary>
