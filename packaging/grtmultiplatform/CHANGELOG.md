@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.69.3 (2026-12-31)
+
+- Help: the pages on **Auto Fit**, the **OBT** tool, **Powder model analysis & calibration**, **Chrono vs. simulation** and the **ladder** now match the program. Auto Fit is found on page 1 next to **Find OBT & adjust the charge (self-calibrating)**, starts from the powder's original entry (Gordon's database, or the user database for your own powders), and fits Gordon's, Kolbe's or both (**Models to fit**, **Table and chart show**); button and window names are the ones the program shows (**Save a copy of the .grtload file with the calibrated values.**, **Save to user database**, **Save to Pictures/Files**, **Kolbe base**); the ladder is described as the row of boxes it is (charge and load ratio in each box, pressure and velocity when you point at one, an orange triangle near the maximum and a hazard sign at or over it). No change to the program itself.
+
 ## 1.1.68.3 (2026-12-31)
 
 - Fixed: **Import ▸ LabRadar** reads a LabRadar LX series file written in another language, such as French ("Numéro du coup", "Vélocité (m/s)", "Heure"). The LX writes its headings in the language the device is set to, and GMP only knew the English ones, so the file was refused. The table is now found by its distance columns (V0, V25, …) and units, the series number by the file name (Series4.csv) when there is no English heading, and the shot tracks are read too. Reported by Salx (#48).
