@@ -99,6 +99,29 @@ public sealed class PageEditWindowTests : IDisposable
         Assert.Empty(_dialogs.Asked);
     }
 
+    /// <summary>Quitting asks a changed page with the main window's other questions; the editor then goes with its
+    /// owner without asking again.</summary>
+    [SampleAvaloniaFact]
+    public async Task ChangedPage_IsAskedWithTheToolWindows_ThenClosesWithItsOwner()
+    {
+        var main = new Avalonia.Controls.Window { DataContext = new object() };
+        main.Show();
+        var dialogs = new Grt.App.Services.Dialogs(() => main);
+        var editor = new PageEditViewModel(Report());
+        var closed = dialogs.EditPageAsync(editor);
+        Dispatcher.UIThread.RunJobs();
+        editor.Text = "Typed here";
+
+        Assert.False(await dialogs.ConfirmToolWindowsAsync(main.DataContext!));   // FakeDialogs answers Cancel
+        Assert.True(await dialogs.ConfirmToolWindowsAsync(new object()));   // another window's: not asked
+        Assert.Single(_dialogs.Asked);
+
+        main.Close();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(closed.IsCompleted);
+        Assert.Single(_dialogs.Asked);
+    }
+
     [SampleAvaloniaFact]
     public void TemplatePage_HidesRestore()
     {

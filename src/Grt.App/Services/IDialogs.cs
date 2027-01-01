@@ -305,4 +305,11 @@ public interface IDialogs
     /// <summary>Closing a main window or quitting: the translation editor and the shot group window it owns ask for
     /// their unsaved changes (their own close then asks nothing); false when one was canceled.</summary>
     Task<bool> ConfirmToolWindowsAsync(object owner);
+
+    /// <summary>Before a load's tab closes: its Cartridge Designer, when changed, asks Save / Don't save / Cancel.
+    /// False on Cancel.</summary>
+    Task<bool> ConfirmTabDesignerAsync(DocumentViewModel tab);
+
+    /// <summary>The tab closed: its Cartridge Designer goes too, without asking again.</summary>
+    void CloseTabDesigner(DocumentViewModel tab);
 }

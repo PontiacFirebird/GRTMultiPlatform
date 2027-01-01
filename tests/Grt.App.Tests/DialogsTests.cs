@@ -87,4 +87,33 @@ public sealed class DialogsTests
         Assert.Equal("/g/notes.txt", Dialogs.WithExtension("/g/notes", "txt", [new("All") { Patterns = ["*"] }]));
         Assert.Equal("/g/notes", Dialogs.WithExtension("/g/notes", null, [new("All") { Patterns = ["*"] }]));
     }
+
+    [Fact]
+    public void ChosenExtension_TakesTheChosenTypesExtension()
+    {
+        // Picking "GMP load" in the picker must save .gmpload, not the default .grtload.
+        Assert.Equal("gmpload", Dialogs.ChosenExtension(new("GMP load") { Patterns = ["*.gmpload", "*.GMPLOAD"] }));
+        Assert.Equal("grtload", Dialogs.ChosenExtension(Load));
+        Assert.Null(Dialogs.ChosenExtension(new("All files") { Patterns = ["*"] }));
+        Assert.Null(Dialogs.ChosenExtension(new("Odd") { Patterns = ["*.*"] }));
+        Assert.Null(Dialogs.ChosenExtension(null));
+    }
+
+    [Fact]
+    public void AddedOverExisting_OnlyWhenWeAddedTheExtensionAndTheFileIsThere()
+    {
+        // The picker asks "Replace?" only for the name as typed; "308 Win" saved as "308 Win.grtload" over a
+        // load that is already there would replace it silently.
+        var dir = Directory.CreateTempSubdirectory("gmp-saveas-");
+        try
+        {
+            var typed = Path.Combine(dir.FullName, "308 Win");
+            var full = typed + ".grtload";
+            Assert.False(Dialogs.AddedOverExisting(typed, full));
+            File.WriteAllText(full, "x");
+            Assert.True(Dialogs.AddedOverExisting(typed, full));
+            Assert.False(Dialogs.AddedOverExisting(full, full)); // typed with the extension: the picker asked
+        }
+        finally { dir.Delete(true); }
+    }
 }

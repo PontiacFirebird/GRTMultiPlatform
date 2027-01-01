@@ -1441,7 +1441,11 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     [RelayCommand]
     async Task CloseTabAsync(DocumentViewModel? tab)
     {
-        if (tab != null && await ConfirmCloseAsync(tab)) _ws.Close(tab.Document);
+        if (tab == null) return;
+        // its Cartridge Designer first: a Save there writes into the load, which is then asked about
+        if (!await _dialogs.ConfirmTabDesignerAsync(tab) || !await ConfirmCloseAsync(tab)) return;
+        _dialogs.CloseTabDesigner(tab);
+        _ws.Close(tab.Document);
     }
 
     async Task<bool> ConfirmCloseAsync(DocumentViewModel tab)

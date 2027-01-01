@@ -319,7 +319,7 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Model_HeatLoss" xml:space="preserve"><value>Heat loss</value></data>
   <data name="Model_HeatLossNote" xml:space="preserve"><value>How much of the model's heat loss to the barrel is counted.</value></data>
   <data name="Model_CovolumeNote" xml:space="preserve"><value>The room the powder gas itself takes up. On is the model as written.</value></data>
-  <data name="Model_CompareNote" xml:space="preserve"><value>Draws the same load in the model of Gordon's Reloading Tool as a dotted curve, beside Kolbe's.</value></data>
+  <data name="Model_CompareNote" xml:space="preserve"><value>Draws the same load in the model of Gordon's Reloading Tool as a dashed curve, beside Kolbe's.</value></data>
   <data name="Model_On" xml:space="preserve"><value>On</value></data>
   <data name="Model_Off" xml:space="preserve"><value>Off</value></data>
   <data name="Model_Footnote" xml:space="preserve"><value>Either way this is a simulation, not load data.</value></data>
@@ -1657,6 +1657,7 @@ The picture is too big or of invalid size.</value></data>
   <data name="ExpRes_Close" xml:space="preserve"><value>_Close</value></data>
   <data name="ExpRes_CsvReplace" xml:space="preserve"><value>CSV export writes a folder, and "{0}" already exists. Replace it?</value></data>
   <data name="ExpRes_CsvReplaceYes" xml:space="preserve"><value>Replace</value></data>
+  <data name="SaveAs_Replace" xml:space="preserve"><value>"{0}" already exists. Replace it?</value></data>
   <data name="ExpRes_NoResults" xml:space="preserve"><value>There are no simulation results to export yet.</value></data>
   <!-- File ▸ windows and projects -->
   <data name="Cmd_NewWindow" xml:space="preserve"><value>New _Window…</value></data>

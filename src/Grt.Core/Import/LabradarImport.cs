@@ -150,7 +150,8 @@ public static class LabradarImport
         var unitsRowNext = false;
         XElement? series = null;
         var charges = new List<XElement>();
-        foreach (var line in ImportText.Lines(text))
+        // a tab file's units row starts with a tab (no unit for the shot number), which must stay
+        foreach (var line in ImportText.Lines(text, keepTabs: sep == '\t'))
         {
             var f = ImportText.Fields(line, sep);
             if (unitsRowNext)

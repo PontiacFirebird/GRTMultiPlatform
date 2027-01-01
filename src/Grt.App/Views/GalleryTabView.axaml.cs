@@ -124,10 +124,11 @@ public partial class GalleryTabView : UserControl
         {
             return null;
         }
-        return await ReadClipboardAsync(data.Names, data.Read);
+        return await ReadClipboardAsync(data.Names, data.Read, Vm is { } vm ? paths => vm.ReadFilesAsync(paths) : null);
     }
 
-    internal static async Task<IReadOnlyList<XElement>?> ReadClipboardAsync(IEnumerable<string> formats, Func<string, Task<object?>> getData)
+    internal static async Task<IReadOnlyList<XElement>?> ReadClipboardAsync(IEnumerable<string> formats, Func<string, Task<object?>> getData,
+        Func<IReadOnlyList<string>, Task<IReadOnlyList<XElement>>>? readFiles = null)
     {
         var list = formats.ToList();
         if (list.Contains(MarkerFormat)) return null;
@@ -139,15 +140,11 @@ public partial class GalleryTabView : UserControl
             if (ClipboardImages.Bytes(format, data) is { } bytes
                 && GalleryImages.Picture(Strings.Get("Gallery_Noname") + ".jpg", bytes) is { } picture)
                 return [picture];
-            if (data is IEnumerable<IStorageItem> files)
+            if (data is IEnumerable<IStorageItem> files && readFiles != null)
             {
-                try
-                {
-                    var items = files.Select(f => f.TryGetLocalPath()).OfType<string>().Where(File.Exists)
-                        .Select(p => GalleryImages.Item(Path.GetFileName(p), File.ReadAllBytes(p))).ToList();
-                    if (items.Count > 0) return items;
-                }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                // read as dropped files are, with the same size limits and messages
+                var paths = files.Select(f => f.TryGetLocalPath()).OfType<string>().Where(File.Exists).ToList();
+                if (paths.Count > 0) return await readFiles(paths);
             }
         }
         return null;

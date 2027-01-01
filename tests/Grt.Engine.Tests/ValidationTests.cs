@@ -103,7 +103,7 @@ public class ValidationTests
                 if (k != "t" && m > worst) { worst = m; worstAt = $"{re.Name} {k}@{at}"; }
             }
         }
-        sb.Insert(0, $"worst curve error {worst:E2} ({worstAt})\n");
+        sb.Insert(0, string.Create(CultureInfo.InvariantCulture, $"worst curve error {worst:E2} ({worstAt})\n"));
         File.WriteAllText(Path.Combine(Reference.RepoRoot, "validation", "engine-report.txt"), sb.ToString());
         _out.WriteLine(sb.ToString());
         Assert.True(failures.Count == 0, string.Join("\n", failures));
