@@ -65,5 +65,9 @@ public sealed class LoadFolderTests : IDisposable
         Assert.Equal(loads, LoadFolder.StartFor(Path.Combine(_dir, "no-such-dir", "x.grtload"), loads));
         Assert.Null(LoadFolder.StartFor(null, Path.Combine(_dir, "no-such-loads")));
         Assert.Null(LoadFolder.StartFor(null, null));
+        var last = Directory.CreateDirectory(Path.Combine(_dir, "last")).FullName;
+        Assert.Equal(_dir, LoadFolder.StartFor(Load(), loads, last));   // the load's own folder still leads
+        Assert.Equal(last, LoadFolder.StartFor(null, loads, last));
+        Assert.Equal(loads, LoadFolder.StartFor(null, loads, Path.Combine(_dir, "no-such-last")));
     }
 }

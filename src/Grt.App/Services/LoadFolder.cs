@@ -8,10 +8,11 @@ namespace Grt.App.Services;
 /// the system's file manager.</summary>
 public static class LoadFolder
 {
-    /// <summary>Where the Open/Save dialogs start: the load's own folder, else the Loads folder; null lets the
-    /// system choose.</summary>
-    public static string? StartFor(string? loadPath, string? loadsFolder) =>
+    /// <summary>Where the Open/Save dialogs start: the load's own folder, else the folder last opened from or saved
+    /// to, else the Loads folder; null lets the system choose. A folder that is gone is skipped.</summary>
+    public static string? StartFor(string? loadPath, string? loadsFolder, string? lastFolder = null) =>
         Path.GetDirectoryName(loadPath) is { Length: > 0 } dir && Directory.Exists(dir) ? dir
+        : lastFolder is { Length: > 0 } && Directory.Exists(lastFolder) ? lastFolder
         : loadsFolder != null && Directory.Exists(loadsFolder) ? loadsFolder
         : null;
 

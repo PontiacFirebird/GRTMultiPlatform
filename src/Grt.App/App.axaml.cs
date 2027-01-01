@@ -192,6 +192,7 @@ public partial class App : Application
         vm.LoadDrawingFlags(session);
         vm.LoadViewLook(session);
         group.ProjectFolder = session.ProjectFolder;
+        group.LoadFolder = session.LoadFolder;
         if (sessionWindows.Count > 0) window.Place(sessionWindows[0].Rect);
         // the OS's quit (macOS app menu, log off) asks in every window like File ▸ Quit; the last window closing
         // also ends here, with nothing left to ask

@@ -159,6 +159,28 @@ public sealed partial class MainWindowViewModel
     }
     string? _projectFolder;
 
+    /// <summary>The folder a load was last opened from or saved to: where Open and Save start when no load is open
+    ///; one for all windows.</summary>
+    public string? LastLoadFolder
+    {
+        get => Group != null ? Group.LoadFolder : _lastLoadFolder;
+        set
+        {
+            if (Group != null) Group.LoadFolder = value;
+            else _lastLoadFolder = value;
+        }
+    }
+    string? _lastLoadFolder;
+
+    /// <summary>Where a load dialog starts for <paramref name="loadPath"/>: its folder, the last load folder, the Loads folder.</summary>
+    string? LoadStart(string? loadPath) => LoadFolder.StartFor(loadPath, LoadsFolder, LastLoadFolder);
+
+    /// <summary>Remembers the folder of a load picked in a dialog.</summary>
+    void RememberLoadFolder(string? path)
+    {
+        if (Path.GetDirectoryName(path) is { Length: > 0 } dir) LastLoadFolder = dir;
+    }
+
     /// <summary>The project this window shows; null for an ordinary window.</summary>
     [ObservableProperty] ProjectLink? _project;
 
@@ -206,8 +228,11 @@ public sealed partial class MainWindowViewModel
     [RelayCommand]
     async Task OpenToNewWindowAsync()
     {
-        if (await _dialogs.OpenLoadAsync(LoadFolder.StartFor(Selected?.Document.Path, LoadsFolder)) is { } path)
+        if (await _dialogs.OpenLoadAsync(LoadStart(Selected?.Document.Path)) is { } path)
+        {
+            RememberLoadFolder(path);
             await OpenInNewWindowAsync(path);
+        }
     }
 
     /// <summary>A file in a new window; one already open is shown in its window, a failed one leaves no window.</summary>

@@ -25,7 +25,7 @@ public class BuildInfoTests
         Assert.Equal(expected, BuildInfo.VersionOf(informational));
 
     [Fact]
-    public void Version_ThisBuild_IsNumbers() => Assert.Matches(@"^\d+\.\d+\.\d+$", BuildInfo.Version);
+    public void Version_ThisBuild_IsNumbers() => Assert.Matches(@"^\d+\.\d+\.\d+(\.\d+)?$", BuildInfo.Version);
 
     /// <summary>The test build comes from this git checkout, so it carries a real build number and commit.</summary>
     [SampleFact]

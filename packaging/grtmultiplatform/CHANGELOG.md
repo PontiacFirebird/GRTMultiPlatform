@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 1.1.72.3 (2026-12-31)
+
+- Fixed: **File ▸ Open** and **Save as** remember the folder you last opened a load from or saved it to, also after closing every load and after a restart. Before, with no load open, they always started in GMP's own Loads folder. A load that is open still starts the dialog in its own folder, and if the remembered folder is gone, the Loads folder is used as before. Reported by MarcoB (#52).
+
+## 1.1.71 (2026-12-31)
+
+- Changed: GMP now runs on **.NET 10** (was .NET 8, whose support ended in November 2026); the zips carry .NET 10.0.16. Results are unchanged: every validation load gives the same numbers as 1.1.70. Reported by Heppie (#47).
+- Changed: on a Mac, GMP now needs **macOS 12 (Monterey) or later**; macOS 11 (Big Sur) is no longer supported. Windows and Linux need nothing new.
+- Changed: the bundled **ShotMarker import plugin** is 0.3.0, also on .NET 10. On Windows it now needs Microsoft's .NET 10 Runtime in place of .NET 8 (Windows offers the download the first time you start it). It also no longer deletes export files you renamed to keep them, and skips export entries over 64 MB.
+
 ## 1.1.70.3 (2026-12-31)
 
 - Fixed: **Save as** could replace a file without asking. When you type a name without its ending, GMP adds it (.grtload, .gmpload, …), and if a file with that full name was already there it was overwritten silently. GMP now asks before replacing it (No saves nothing), and the file type chosen in the save window decides the ending, so a .gmpload stays a .gmpload.

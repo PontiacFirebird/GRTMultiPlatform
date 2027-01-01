@@ -46,7 +46,7 @@ libraries it uses:
     libX11, libXau, libXdmcp, libXext, libXft, libXrender, libXss, fontconfig,
     FreeType, libpng, Brotli, libbsd, libmd, libuuid, libgcc_s, libstdc++.
 
-ShotMarker Import is a .NET 8 program. Its folder carries the same kind of
+ShotMarker Import is a .NET 10 program. Its folder carries the same kind of
 components as GRTMultiPlatform itself (see NOTICE.txt next to the app):
   .NET runtime (macOS and Linux) - MIT, .NET Foundation and Contributors
   Avalonia 11.2.1 (+ Controls.DataGrid, Desktop, Themes.Fluent, Fonts.Inter)

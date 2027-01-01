@@ -581,7 +581,9 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     [RelayCommand]
     async Task OpenAsync()
     {
-        await OpenPathsAsync(await _dialogs.OpenLoadsAsync(LoadFolder.StartFor(Selected?.Document.Path, LoadsFolder)));
+        var paths = await _dialogs.OpenLoadsAsync(LoadStart(Selected?.Document.Path));
+        if (paths.Count > 0) RememberLoadFolder(paths[0]);
+        await OpenPathsAsync(paths);
     }
 
     /// <summary>The loads and projects among files dragged from a file manager (other files are not ours).</summary>
@@ -1355,7 +1357,10 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         // A copy saves straight to its place next to the source, unless a file got there.
         if (!saveAs && path == null && doc.CopyPath is { } target && !File.Exists(target)) path = target;
         if (saveAs || path == null)
-            path = await _dialogs.SaveLoadAsync(doc.Caption + GrtLoadFile.ExtensionOf(path ?? doc.CopyPath), LoadFolder.StartFor(path ?? doc.CopyPath, LoadsFolder));
+        {
+            path = await _dialogs.SaveLoadAsync(doc.Caption + GrtLoadFile.ExtensionOf(path ?? doc.CopyPath), LoadStart(path ?? doc.CopyPath));
+            RememberLoadFolder(path);
+        }
         if (path == null) return false;
         // two tabs on one file would overwrite each other's saves
         if (_ws.FindPath(path) is { } other && other != doc)
