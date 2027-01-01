@@ -1,5 +1,6 @@
 // Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
 
+using Avalonia.Platform.Storage;
 using System.Xml.Linq;
 using Grt.App.Services;
 using Grt.App.ViewModels;
@@ -218,6 +219,33 @@ public sealed class GalleryMenuTests : IDisposable
             File("trace.ptc", [1, 2, 3])]);
         Assert.Equal(["dot.png", "sheet.xls", "trace.ptc"], Names());
         Assert.Contains(_dialogs.Errors, e => e.Contains("huge.png") && e.Contains("big.ptc"));
+    }
+
+    /// <summary>Files copied in a file manager are pasted under the limits dropped files have; refused ones do not
+    /// bring the last gallery copy in instead.</summary>
+    [SampleAvaloniaFact]
+    public async Task Paste_Files_RefusesHugePicturesAndFiles()
+    {
+        var storage = new Avalonia.Controls.Window().StorageProvider;
+        async Task Paste(params string[] paths)
+        {
+            var files = new List<IStorageItem>();
+            foreach (var p in paths) files.Add((await storage.TryGetFileFromPathAsync(new Uri(p)))!);
+            _vm.ReadSystemClipboard = () => Grt.App.Views.GalleryTabView.ReadClipboardAsync(["Files"],
+                _ => Task.FromResult<object?>(files), p => _vm.ReadFilesAsync(p));
+            await _vm.PasteCommand.ExecuteAsync(null);
+        }
+        _vm.Click(_vm.Cards[0], false);
+        await _vm.CopyCommand.ExecuteAsync(null);
+        var before = Names().ToList();
+
+        await Paste(Big("big.ptc"));
+        Assert.Equal(before, Names());
+        Assert.Contains(_dialogs.Errors, e => e.Contains("big.ptc"));
+
+        await Paste(File("huge.png", GalleryImagesTests.PngHeader(30000, 30000)), File("trace.ptc", [1, 2, 3]));
+        Assert.Equal([.. before, "trace.ptc"], Names());
+        Assert.Contains(_dialogs.Errors, e => e.Contains("huge.png"));
     }
 
     [SampleFact]

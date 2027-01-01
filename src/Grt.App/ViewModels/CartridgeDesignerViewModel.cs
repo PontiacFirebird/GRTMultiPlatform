@@ -185,6 +185,9 @@ public sealed partial class CartridgeDesignerViewModel : ObservableObject
         return vm;
     }
 
+    /// <summary>Save writes into this tab's load (Tab mode on it).</summary>
+    public bool Edits(DocumentViewModel tab) => _tab == tab;
+
     /// <summary>A Caliber Database row (its "Edit in Cartridge-Designer.."): a user entry, or a built-in one.</summary>
     public static CartridgeDesignerViewModel ForDb(DbItem item, ReloadingDb db, UserDb user, IDialogs dialogs, Func<UnitSet> units,
         Action<UnitSet>? setUnits = null)

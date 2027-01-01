@@ -1,6 +1,7 @@
 // Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
 
 using System.Xml.Linq;
+using Grt.Core;
 using Grt.Core.Import;
 using TestSupport;
 using Xunit;
@@ -173,6 +174,29 @@ public sealed class LabradarImportTests : IDisposable
         Near([2825.28 * 0.3048, 2832.04 * 0.3048, 2812.94 * 0.3048], Velocities(charge));
         Near([2807.79 * 0.3048], [Num(Shots(charge)[0], "V9.14")]);
         Assert.Equal("2026-11-18 10:01:25", Attr(Shots(charge)[0], "note"));
+    }
+
+    // the downrange column has to survive being read back as a tab, not only be written
+    [Fact]
+    public void Lx_ReadBackAsATab_KeepsTheDownrangeColumn()
+    {
+        var element = Assert.Single(LabradarImport.Read(Lx, "Series9.csv", []).Charges);
+        var charge = Assert.Single(Assert.IsType<MeasurementTab>(LoadAppendix.Parse(new XElement("measurement", element))).Charges);
+        Assert.Equal(["V0", "V9.14"], charge.Menu);
+        Near([2807.79 * 0.3048], [charge.Shots[0].Values["V9.14"]]);
+
+        element.SetAttributeValue("menuvalue", "V9.14");
+        var downrange = Assert.Single(Assert.IsType<MeasurementTab>(LoadAppendix.Parse(new XElement("measurement", element))).Charges);
+        Assert.Equal("V9.14", downrange.MenuValue);
+        Near([2807.79 * 0.3048, 2811.05 * 0.3048, 2798.04 * 0.3048], downrange.Shots.Select(s => downrange.Velocity(s)!.Value).ToArray());
+    }
+
+    [Fact]
+    public void Lx_TabFile_IsRead()
+    {
+        var charge = Assert.Single(LabradarImport.Read(Lx.Replace(",", "\t"), "Series9.csv", []).Charges);
+        Assert.Equal(("V0;V9.14", "m"), (Attr(charge, "menu"), Attr(charge, "menuunit")));
+        Near([2825.28 * 0.3048, 2832.04 * 0.3048, 2812.94 * 0.3048], Velocities(charge));
     }
 
     [Fact]

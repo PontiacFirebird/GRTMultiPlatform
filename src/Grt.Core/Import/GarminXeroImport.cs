@@ -119,10 +119,10 @@ public static partial class GarminXeroImport
 
     // A ',' decimal in a ',' file can only come quoted ("2835,8"); a ';' file takes it in TryNumber.
     // C1 writes speeds over 999 quoted with a thousands comma ("1,118.0").
-    // Other languages quote "2.835,8" (thousands point, decimal comma).
+    // Other languages quote "2.835,8" (thousands point, decimal comma), in a ',' or a ';' file.
     static bool Number(string s, char sep, out double v) =>
         ImportText.TryNumber(sep == ',' && Thousands().IsMatch(s) ? s.Replace(",", "")
-            : sep == ',' && PointThousands().IsMatch(s) ? s.Replace(".", "").Replace(',', '.')
+            : PointThousands().IsMatch(s) ? s.Replace(".", "").Replace(',', '.')
             : sep == ',' && CommaDecimal().IsMatch(s) ? s.Replace(',', '.') : s, sep, out v);
 
     internal static string ShotNote(string time, string cleanBore, string coldBore, string note) =>

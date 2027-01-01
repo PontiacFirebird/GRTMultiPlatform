@@ -236,11 +236,32 @@ public sealed class Dialogs : IDialogs
         });
     }
 
-    /// <summary>A save picker's path, with its file type's extension added when the picker left it off.</summary>
-    static async Task<string?> SavePathAsync(IStorageProvider storage, FilePickerSaveOptions options) =>
-        (await storage.SaveFilePickerAsync(options))?.TryGetLocalPath() is { } path
-            ? WithExtension(path, options.DefaultExtension, options.FileTypeChoices)
-            : null;
+    /// <summary>A save picker's path, with its file type's extension added when the picker left it off: the
+    /// type chosen in the picker when it says which, else the default. The picker asked "Replace?" only for the name
+    /// as typed, so when the added extension lands on a file that is already there, ask here; No = nothing saved.</summary>
+    async Task<string?> SavePathAsync(IStorageProvider storage, FilePickerSaveOptions options)
+    {
+        var picked = await storage.SaveFilePickerWithResultAsync(options);
+        if (picked.File?.TryGetLocalPath() is not { } path) return null;
+        var full = WithExtension(path, ChosenExtension(picked.SelectedFileType) ?? options.DefaultExtension,
+            options.FileTypeChoices);
+        if (AddedOverExisting(path, full)
+            && !await ConfirmAsync(Strings.Format("SaveAs_Replace", Path.GetFileName(full)),
+                Strings.Get("ExpRes_CsvReplaceYes")))
+            return null;
+        return full;
+    }
+
+    /// <summary>The extension of a file type chosen in a save picker ("*.gmpload" → "gmpload"); null for none or a
+    /// wildcard type.</summary>
+    internal static string? ChosenExtension(FilePickerFileType? type) =>
+        type?.Patterns?.FirstOrDefault(p => p.Length > 2 && p.StartsWith("*.", StringComparison.Ordinal)
+            && p.IndexOfAny(['*', '?'], 2) < 0)?[2..];
+
+    /// <summary>True when an extension was added to the picked path and that file already exists, so saving
+    /// would replace it without the picker having asked.</summary>
+    internal static bool AddedOverExisting(string picked, string full) =>
+        !string.Equals(picked, full, StringComparison.Ordinal) && File.Exists(full);
 
     /// <summary>The Linux pickers (GTK, the desktop portal) ignore DefaultExtension, so "308 Win" was saved
     /// with no extension and the Open dialog, which shows only *.grtload, could not find it again.
@@ -1011,6 +1032,12 @@ public sealed class Dialogs : IDialogs
 
     public async Task<bool> ConfirmToolWindowsAsync(object owner)
     {
+        // the page editor is a dialog, so maybe on a window the main one owns (the report window)
+        if (_pageEditor is { DataContext: PageEditViewModel { IsDirty: true } p } pw && Owners(pw).Any(o => o.DataContext == owner))
+        {
+            pw.Activate();
+            if (!await p.CanCloseAsync()) return false;
+        }
         if (_translate is { DataContext: TranslateViewModel { HasChanges: true } t } tw && tw.Owner?.DataContext == owner)
         {
             tw.Activate();
@@ -1034,16 +1061,33 @@ public sealed class Dialogs : IDialogs
             if (!await c.CanCloseAsync()) return false;
         }
         foreach (var dw in _designers.Values.ToList())
-        {
-            if (dw is not { DataContext: CartridgeDesignerViewModel d } || dw.Owner?.DataContext != owner) continue;
-            d.CommitPendingEdit?.Invoke();   // a value still being typed is a change too
-            if (!d.Changed) continue;
-            if (dw.WindowState == WindowState.Minimized) dw.WindowState = WindowState.Normal;
-            dw.Activate();
-            if (!await d.CanCloseAsync()) return false;
-        }
+            if (dw.Owner?.DataContext == owner && !await ConfirmDesignerAsync(dw)) return false;
         return true;
     }
+
+    static IEnumerable<Window> Owners(Window w)
+    {
+        for (var o = w.Owner as Window; o != null; o = o.Owner as Window) yield return o;
+    }
+
+    static async Task<bool> ConfirmDesignerAsync(CartridgeDesignerWindow w)
+    {
+        if (w.DataContext is not CartridgeDesignerViewModel d) return true;
+        d.CommitPendingEdit?.Invoke();   // a value still being typed is a change too
+        if (!d.Changed) return true;
+        if (w.WindowState == WindowState.Minimized) w.WindowState = WindowState.Normal;
+        w.Activate();
+        return await d.CanCloseAsync();
+    }
+
+    /// <summary>The designer opened for this tab, unless New or Open has moved it off the tab's load since.</summary>
+    CartridgeDesignerWindow? DesignerOfTab(DocumentViewModel tab) =>
+        _designers.TryGetValue(tab, out var w) && w.DataContext is CartridgeDesignerViewModel d && d.Edits(tab) ? w : null;
+
+    public Task<bool> ConfirmTabDesignerAsync(DocumentViewModel tab) =>
+        DesignerOfTab(tab) is { } w ? ConfirmDesignerAsync(w) : Task.FromResult(true);
+
+    public void CloseTabDesigner(DocumentViewModel tab) => DesignerOfTab(tab)?.CloseDecided();
 
     /// <summary>GRT's kAlertContentOfFileChanged, as the shot group window asks it.</summary>
     public Task<SaveChoice> AskLocaleChangedAsync(string file) => AskShotGroupChangedAsync(file);
@@ -1060,8 +1104,14 @@ public sealed class Dialogs : IDialogs
     public Task ShowPtAsync(PtViewModel vm) =>
         new PtWindow { DataContext = vm }.ShowDialog<bool>(Top());
 
-    public Task EditPageAsync(PageEditViewModel editor) =>
-        new PageEditWindow { DataContext = editor }.ShowDialog<bool>(Top());
+    PageEditWindow? _pageEditor;
+
+    public Task EditPageAsync(PageEditViewModel editor)
+    {
+        var w = _pageEditor = new PageEditWindow { DataContext = editor };
+        w.Closed += (_, _) => { if (_pageEditor == w) _pageEditor = null; };
+        return w.ShowDialog<bool>(Top());
+    }
 
     public async Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false, bool caliberLists = false)
     {

@@ -76,7 +76,7 @@ public sealed class ModelPanelTests : IDisposable
         Assert.Equal("Heat loss", Strings.Get("Model_HeatLoss"));
         Assert.Equal("How much of the model's heat loss to the barrel is counted.", Strings.Get("Model_HeatLossNote"));
         Assert.Equal("The room the powder gas itself takes up. On is the model as written.", Strings.Get("Model_CovolumeNote"));
-        Assert.Equal("Draws the same load in the model of Gordon's Reloading Tool as a dotted curve, beside Kolbe's.", Strings.Get("Model_CompareNote"));
+        Assert.Equal("Draws the same load in the model of Gordon's Reloading Tool as a dashed curve, beside Kolbe's.", Strings.Get("Model_CompareNote"));
         Assert.Equal("Either way this is a simulation, not load data.", Strings.Get("Model_Footnote"));
         var ours = Strings.English().Keys.Where(k => k.StartsWith("Model_", StringComparison.Ordinal)).ToList();
         Assert.All(ours, k => Assert.DoesNotContain("GRT", Strings.Get(k)));

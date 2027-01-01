@@ -3,6 +3,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace Grt.Core;
@@ -55,7 +56,7 @@ public sealed record Charge(string Name, double MassKg, string Note, bool Expand
     public IReadOnlyList<Shot> ShotsInUse => Menu.Count == 0 ? Shots : Shots.Select(s => s with { VelocityMs = Velocity(s) ?? 0 }).ToList();
 }
 
-/// <summary>Excluded (excludefromsummary) shots are listed but left out of the stats. Values are the shot's V&lt;n&gt;
+/// <summary>Excluded (excludefromsummary) shots are listed but left out of the stats. Values are the shot's V&lt;distance&gt;
 /// columns in m/s by upper-case name (LabRadar), Track its tracking points. ShowTrackDiagramInReport is GRT's
 /// showtrackdiagraminreport: with tracking points, the report shows the shot's tracking diagram after its row.</summary>
 public sealed record Shot(string Name, double VelocityMs, double PressureBar, string Note, bool Excluded = false)
@@ -275,8 +276,10 @@ public static class LoadAppendix
         ShowTrackDiagramInReport = Flag(s, "showtrackdiagraminreport"),
     };
 
-    /// <summary>A V&lt;digits&gt; shot attribute (any case), a LabRadar velocity column.</summary>
-    internal static bool IsColumn(string name) => name.Length > 1 && name[0] is 'V' or 'v' && name.Skip(1).All(char.IsAsciiDigit);
+    /// <summary>A V&lt;distance&gt; shot attribute (any case), a LabRadar velocity column: V10, or an LX's V9.14.</summary>
+    internal static bool IsColumn(string name) => ColumnName.IsMatch(name);
+
+    static readonly Regex ColumnName = new(@"^[Vv][0-9]+(\.[0-9]+)?\z", RegexOptions.CultureInvariant);
 
     static GalleryItem ItemOf(XElement p)
     {

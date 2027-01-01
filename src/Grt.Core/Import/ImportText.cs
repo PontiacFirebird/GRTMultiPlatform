@@ -7,15 +7,15 @@ namespace Grt.Core.Import;
 
 /// <summary>Input rules shared by the chronograph readers (with the spec's fixes):
 /// a leading BOM is dropped and NULs become spaces; CR, LF and CRLF end lines; lines are trimmed and empty ones
-/// skipped; fields are quote-aware; numbers are invariant, and a ';' or tab file also takes a ',' decimal. Keyword
+/// skipped (a tab file can keep its tabs, where a leading one is an empty first field); fields are quote-aware; numbers are invariant, and a ';' or tab file also takes a ',' decimal. Keyword
 /// compares ignore case, as Xojo's = does.</summary>
 static class ImportText
 {
     public const double FtToM = Grt.Engine.Units.Foot;
 
-    public static IEnumerable<string> Lines(string text) =>
+    public static IEnumerable<string> Lines(string text, bool keepTabs = false) =>
         text.TrimStart('﻿').Replace('\0', ' ').ReplaceLineEndings("\n").Split('\n')
-            .Select(l => l.Trim()).Where(l => l.Length > 0);
+            .Select(l => keepTabs ? l.Trim(' ') : l.Trim()).Where(l => l.AsSpan().Trim().Length > 0);
 
     /// <summary>The fields of a line split on <paramref name="sep"/> outside double quotes, quotes removed ("" inside
     /// quotes is one "), each trimmed.</summary>

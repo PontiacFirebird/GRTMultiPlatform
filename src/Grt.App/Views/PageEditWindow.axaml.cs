@@ -39,9 +39,15 @@ public partial class PageEditWindow : Window
     /// never re-enters this close).</summary>
     async void OnClosing(object? sender, WindowClosingEventArgs e)
     {
+        // the owner closing or the app quitting: the main window asked already (ConfirmToolWindowsAsync)
+        if (e.CloseReason is WindowCloseReason.OwnerWindowClosing or WindowCloseReason.ApplicationShutdown) return;
         if (_decided || Vm is not { IsDirty: true } vm) return;
         e.Cancel = true;
-        if (await vm.CanCloseAsync()) Dispatcher.UIThread.Post(() => Finish(false));
+        // async void: a failure is shown and the window stays open, it never ends the app
+        await HandlerGuard.RunAsync(this, async () =>
+        {
+            if (await vm.CanCloseAsync()) Dispatcher.UIThread.Post(() => Finish(false));
+        });
     }
 
     void Finish(bool saved)

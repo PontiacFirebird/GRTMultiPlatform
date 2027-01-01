@@ -60,6 +60,13 @@ public partial class CartridgeDesignerWindow : Window
 
     void OnClose(object? sender, RoutedEventArgs e) => Close();
 
+    /// <summary>Closes without the question: the caller has asked it.</summary>
+    public void CloseDecided()
+    {
+        _decided = true;
+        Close();
+    }
+
     /// <summary>The close is canceled while the question is open; Save/Don't save closes it again afterwards (posted,
     /// so it never re-enters this close).</summary>
     async void OnClosing(object? sender, WindowClosingEventArgs e)

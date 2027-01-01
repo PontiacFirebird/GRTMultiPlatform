@@ -64,8 +64,12 @@ public partial class TranslateWindow : Window
         if (e.CloseReason is WindowCloseReason.OwnerWindowClosing or WindowCloseReason.ApplicationShutdown) return;
         if (_decided || Vm is not { HasChanges: true } vm) return;
         e.Cancel = true;
-        if (!await vm.CanCloseAsync()) return;
-        _decided = true;
-        Dispatcher.UIThread.Post(Close);
+        // async void: a failure is shown and the window stays open, it never ends the app
+        await HandlerGuard.RunAsync(this, async () =>
+        {
+            if (!await vm.CanCloseAsync()) return;
+            _decided = true;
+            Dispatcher.UIThread.Post(Close);
+        });
     }
 }

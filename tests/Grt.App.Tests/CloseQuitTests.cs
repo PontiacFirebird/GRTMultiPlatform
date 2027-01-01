@@ -262,6 +262,52 @@ public sealed class CloseQuitTests : IDisposable
         Assert.False(designer.IsVisible);
     }
 
+    /// <summary>Closing a load's tab with its Cartridge Designer changed asks the designer first; Cancel keeps both.</summary>
+    [AvaloniaFact]
+    public async Task CloseTab_AsksItsDesigner()
+    {
+        var (vm, _) = Main();
+        await OpenLoad(vm, "a");
+        var tab = vm.Tabs[0];
+        _dialogs.ShowCartridgeDesigner(tab, () => CartridgeDesignerViewModel.ForLoad(tab, _dialogs, () => UnitSet.Metric, null, null));
+        _dialogs.CartridgeDesigners[0].Vm.Design.Set("L3", "58");
+        _dialogs.Asked.Clear();
+
+        await vm.CloseTabCommand.ExecuteAsync(tab);   // the designer: Cancel
+        Assert.Single(vm.Tabs);
+        Assert.Single(_dialogs.Asked);
+
+        _dialogs.CaliberChanged.Enqueue(SaveChoice.Discard);
+        await vm.CloseTabCommand.ExecuteAsync(tab);
+        Pump();
+        Assert.Empty(vm.Tabs);
+        Assert.Empty(_dialogs.CartridgeDesigners);
+        Assert.Equal(2, _dialogs.Asked.Count);
+    }
+
+    /// <summary>The tab's designer window is the one asked, and it closes with the tab without a second question.</summary>
+    [AvaloniaFact]
+    public async Task Dialogs_TabDesigner_IsAsked_AndClosesWithTheTab()
+    {
+        var (vm, w) = Main();
+        await OpenLoad(vm, "a");
+        var tab = vm.Tabs[0];
+        var dialogs = new Dialogs(() => w);
+        dialogs.ShowCartridgeDesigner(tab, () => CartridgeDesignerViewModel.ForLoad(tab, _dialogs, () => UnitSet.Metric, null, null));
+        Pump();
+        var designer = w.OwnedWindows.OfType<CartridgeDesignerWindow>().Single();
+        ((CartridgeDesignerViewModel)designer.DataContext!).Design.Set("L3", "58");
+        _dialogs.Asked.Clear();
+
+        Assert.False(await dialogs.ConfirmTabDesignerAsync(tab));   // Cancel (the default)
+        _dialogs.CaliberChanged.Enqueue(SaveChoice.Discard);
+        Assert.True(await dialogs.ConfirmTabDesignerAsync(tab));
+        dialogs.CloseTabDesigner(tab);
+        Pump();
+        Assert.False(designer.IsVisible);
+        Assert.Equal(2, _dialogs.Asked.Count);
+    }
+
     /// <summary>A quit whose window close was cancelled (an owned window refused it): not quitting, and the next Ctrl+Q
     /// asks again instead of returning at once.</summary>
     [AvaloniaFact]

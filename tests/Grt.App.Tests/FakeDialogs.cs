@@ -626,6 +626,13 @@ public sealed class FakeDialogs : IDialogs
     }
     /// <summary>The owner's tool windows: every editor and shot group window shown asks, as its window would.</summary>
     public List<object> ToolsAsked { get; } = new();
+    public async Task<bool> ConfirmTabDesignerAsync(DocumentViewModel tab)
+    {
+        foreach (var (key, d) in CartridgeDesigners)
+            if (key.Equals(tab) && d.Edits(tab) && d.Changed && !await d.CanCloseAsync()) return false;
+        return true;
+    }
+    public void CloseTabDesigner(DocumentViewModel tab) => CartridgeDesigners.RemoveAll(d => d.Key.Equals(tab) && d.Vm.Edits(tab));
     public async Task<bool> ConfirmToolWindowsAsync(object owner)
     {
         ToolsAsked.Add(owner);

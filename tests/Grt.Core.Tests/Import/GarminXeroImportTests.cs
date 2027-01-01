@@ -195,6 +195,13 @@ public class GarminXeroImportTests
     }
 
     [Fact]
+    public void SemicolonFile_TakesThousandsPointWithCommaDecimal()
+    {
+        var text = $"{Header.Replace(',', ';')}\n1; \"2.835,8\"; 0; 0; 0; 6:01:01 PM; ; ; \"\"\n2; 1035,3; 0; 0; 0; 6:01:31 PM; ; ; \"\"";
+        Near([864.35184, 1035.3 * 0.3048], Velocities(One(text)));
+    }
+
+    [Fact]
     public void QuotedCommaDecimal_InACommaFile()
     {
         Near([864.35184], Velocities(One($"{Header}\n1, \"2835,8\", 0, 0, 0, 6:01:01 PM, , , \"\"")));

@@ -182,11 +182,17 @@ public sealed partial class GalleryTabViewModel : AppendixTabViewModel, IDisposa
     // Files are read and pictures decoded off the UI thread; a file or picture too large to take is refused by name.
     async Task AddFilesAsync(IReadOnlyList<string> paths, bool filesToo)
     {
+        Append(await ReadFilesAsync(paths, filesToo));
+    }
+
+    /// <summary>The files as gallery items (Add, drop and Paste), with the refused and unreadable ones shown.</summary>
+    public async Task<IReadOnlyList<XElement>> ReadFilesAsync(IReadOnlyList<string> paths, bool filesToo = true)
+    {
         var (items, tooLarge, errors) = await Task.Run(() => Take(paths, filesToo));
         foreach (var e in errors) await _dialogs.ShowErrorAsync(e);
         if (tooLarge.Count > 0)
             await _dialogs.ShowErrorAsync(Strings.Format("Gallery_TooLarge", string.Join(", ", tooLarge.Select(n => $"\"{n}\""))));
-        Append(items);
+        return items;
     }
 
     static (List<XElement> Items, List<string> TooLarge, List<string> Errors) Take(IReadOnlyList<string> paths, bool filesToo)
@@ -259,7 +265,8 @@ public sealed partial class GalleryTabViewModel : AppendixTabViewModel, IDisposa
     async Task Paste()
     {
         var items = ReadSystemClipboard == null ? null : await ReadSystemClipboard();
-        Append(items is { Count: > 0 } ? items : _clipboard.Items);
+        // null: nothing usable there. Empty: its files were refused (said so), so nothing else is pasted instead
+        Append(items ?? _clipboard.Items);
     }
 
     /// <summary>Delete: the selected items out, without asking (as GRT).</summary>
