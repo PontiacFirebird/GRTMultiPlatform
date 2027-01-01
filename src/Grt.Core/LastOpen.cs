@@ -19,7 +19,7 @@ namespace Grt.Core;
 /// lists of the result values (GRT's ViewResultsTitleSummaryConfig / ViewResultsValueConfig; missing → GRT's default);
 /// Extras ▸ Parametric powder search's settings without the shot list (GRT's FindPropellantViaData* /
 /// FindPropellantViaSynthesis* prefs; missing → PowderSearchConfig.Default) and Live diagram (GRT's
-/// FindPropellantLiveDia; missing → off); File ▸ Export results-diagram as picture's output, width and height (GRT's
+/// FindPropellantLiveDia; missing → off) and whether it uses the whole inventory (ours: PowderSearchManual; missing → the search); File ▸ Export results-diagram as picture's output, width and height (GRT's
 /// ExportDiagramWinImageType / Width / Height; missing → 0, 1400, 650); File ▸ Export simulation results as..'s settings
 /// (GRT's ExportResultsWinConfig; missing → ExportResultsConfig.Default) and the drawing image export window's
 /// settings (GRT's ExportDrawingWin prefs; missing → ExportDrawingConfig's defaults); the caliber and projectile lists'
@@ -50,7 +50,7 @@ namespace Grt.Core;
 /// unticked under Columns (BallisticHiddenColumns; missing → all shown); Extras ▸ Calculate shot groups' distance and
 /// length units clicked away from the app's (ShotGroupDistanceImperial / ShotGroupLengthImperial, ours;
 /// missing → they follow the app's length unit); Extras ▸ Powder
-/// Calibration's load files (ours: Gordon's Specialist window keeps none; missing → none); Extras ▸ BNP1 model (ours: the optional second model; missing → off); View ▸ Inspector / Tool Tips (ours; missing → on); Extras ▸ Edit database… (ours: unlocked by its password, and on; missing → neither); View ▸ Explain the "user verified" boxes (ours; missing → on); the database windows' "Remember my settings" and their
+/// Calibration's load files (ours: Gordon's Specialist window keeps none; missing → none); Extras ▸ BNP1 model (ours: the optional second model; missing → off); View ▸ Inspector / Tool Tips and Show file location (ours; missing → on); Extras ▸ Edit database… (ours: unlocked by its password, and on; missing → neither); View ▸ Explain the "user verified" boxes (ours; missing → on); the database windows' "Remember my settings" and their
 /// filters' unticked groups per window and filter (ours; the filters only while it is ticked, or
 /// through GMP's own restart; missing → off and every filter at All); Extras ▸ Powder Calibration's "Remember my settings"
 /// and its lock boxes, Fit with ticks and pressure weight (ours; kept only while it is ticked;
@@ -86,7 +86,9 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     IReadOnlyDictionary<string, IReadOnlyList<string>>? DbFilters = null,
     string? UpdateShown = null, IReadOnlyDictionary<string, string>? BallisticUnits = null,
     IReadOnlyList<string>? BallisticHiddenColumns = null, bool? ShotGroupDistanceImperial = null,
-    bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null)
+    bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null,
+    bool? ShowFileLocation = null, int? InspectorToolbarPosition = null, double? InspectorToolbarWidth = null,
+    IReadOnlyList<string>? ToolbarGroupOrder = null, bool? PowderSearchManual = null)
 {
     public static readonly LastOpen None = new([], 0);
 

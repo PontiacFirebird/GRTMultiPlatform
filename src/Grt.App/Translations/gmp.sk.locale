@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_ymboly a skratky…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="V_ýpočtový model Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Jednofarebné ikony" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Presúvanie okien" edited="false" />
  <constant name="GMP_Cmd.kNew" value="Nov_ý" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nová karta" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="_Nové okno…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Vybr_ať všetko" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Vypočítať zoskupenia výstrelov" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Zobraziť technický list kalibru" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Zobraziť umiestnenie súboru" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="Zobraziť súbor v _jeho priečinku" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Zobraziť projekt na _disku…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Veľkosť textu _a panela nástrojov…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Toto okno vám len pomáha rozlíšiť bežné konštrukcie a materiály striel." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Konštrukcia a materiál strely" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Štandardná:Bežná plášťová strela normálnej hrúbky plášťa s olovenným jadrom;0:icn_bullet_type_jacketed_b:Štandardná:Bežná čiastočne plášťová strela normálnej hrúbky plášťa s olovenným jadrom;2:icn_bullet_type_thickwall:Silný plášť:Plášťová strela so silným plášťom;2:icn_bullet_type_multicore:Viacjadrová:Plášťová strela s viacerými olovenými jadrami a plášťovým mostíkom;1:icn_bullet_type_lead_a:Plné mäkké olovo:Plná strela z **mäkkého olova**;0:icn_bullet_type_lead_b:Plné olovo - pokovené:Plná olovená strela s elektrolytickým kovovým povlakom;0:icn_bullet_type_lead_c:Plné olovo - potiahnuté:Plná olovená strela s polymérovým povlakom;2:icn_bullet_type_solid_brass_a:Plná mosadz:Plná mosadzná strela;2:icn_bullet_type_solid_brass_b:Plná mosadz - uvoľnenie napätia:Plná mosadzná strela s drážkami na uvoľnenie napätia.;3:icn_bullet_type_solid_brass_c:Plná mosadz - vodiace pásma:Plná mosadzná strela s tenkými vodiacimi pásmami (nízke trenie), t. j. teleso strely má priemer vývrtu (cez polia) a vodiace pásma majú priemer v drážkach.&#10;**POZOR!&#10;Strely s uvoľňovacími drážkami NIE SÚ strely s vodiacimi pásmami!**;4:icn_bullet_type_solid_copper_a:Plná meď:Plná medená strela;4:icn_bullet_type_solid_copper_b:Plná meď - uvoľnenie napätia:Plná medená strela s drážkami na uvoľnenie napätia.;5:icn_bullet_type_solid_copper_c:Plná meď - vodiace pásma:Plná medená strela s tenkými vodiacimi pásmami (nízke trenie), t. j. teleso strely má priemer vývrtu (cez polia) a vodiace pásma majú priemer v drážkach.&#10;**POZOR!&#10;Strely s uvoľňovacími drážkami NIE SÚ strely s vodiacimi pásmami!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Presuňte na panel nástrojov alebo na pôvodné miesto Inšpektora pod kartami. Zrušením voľby Zobrazenie ▸ Presúvanie okien pozíciu uzamknete." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Ťahaním zmeníte veľkosť Inšpektora" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Sem pustite Inšpektora a vráťte ho pod karty" edited="false" />
  <constant name="GMP_Keys.kAction" value="Akcia" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Bunka nižšie" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Ďalšia bunka" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Len túto kartu" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Náplne sa počítajú modelom Gordon's Reloading Tool. Kliknutím zmeníte." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Náplne sa počítajú modelom Kolbe. Kliknutím zmeníte." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Presunutím k okraju iného panela ho premiestnite. Zrušením voľby Zobrazenie ▸ Presúvanie okien pozície uzamknete." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Dekódovať Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Kódovať Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Dekódovať Hex" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Uložiť obrázok zoskupenia ako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuálny pohľad &amp; priblíženie (orezané) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuálne priblíženie ({0} %25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Pridať k vývoju výstrelu" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Všetky prachy" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Čas vedenia strely (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT nie je platný: počiatočný tlak je nad 10 %25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Čas v hlavni (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Nálož" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Pri načítaní súboru sa vyskytli chyby XML:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Pokračovať" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Databáza" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Odstrániť položku" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagram výsledkov" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Uložiť zoznam výsledkov ako _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Vyradiť výsledky, kde je tlak" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Vyradiť výsledky, kde je rýchlosť" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Vyradiť výsledky, kde je zhorený prach" edited="false" />
- <constant name="GMP_Synth.kFind" value="Hľadať" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="pripravené ({0} pušných prachov)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="dokončené: nájdených {0}, zahodených {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Pridať do zásoby" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Táto zásoba je prázdna. Pridajte prachy na karte „Zásoba prachov“." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nenájdené v databázach: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Názov zásoby" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Zásoba s názvom „{0}“ už existuje." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Odobrať zo zásoby" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="neplatné" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Živý diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Hodnota pušného prachu nálože" edited="false" />
  <constant name="GMP_Synth.kLv" value="Pomer nálože (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Prehľadávaní výrobcovia: {0} z {1}, podľa začiarknutia vo filtri Výrobca v Databáze pušných prachov." edited="false" />
  <constant name="GMP_Synth.kMany" value="Pozor, bolo vybraných viac ako {0} položiek. Spracovanie môže trvať veľmi dlho." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Ručne: použiť všetky prachy z mojej zásoby" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Hľadať podobné prachy" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Moja zásoba prachov" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Objem komory je neplatný (vypočítava sa automaticky); skontrolujte objem a dĺžku nábojnice, dĺžku a zadnú časť strely, hĺbku osadenia a celkovú dĺžku" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nie sú žiadne prachy na použitie. Vyberte ich na karte „Cez údaje o pušnom prachu“." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Nastavte aspoň jeden cieľ: tlak, rýchlosť, BT alebo BLT, vždy s min aj max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Otvoriť konfiguráciu…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Pušné prachy na vývoj" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Tlak (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} z {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Rozsah" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="zhorené ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="zhorené ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Zoradiť podľa" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="účinnosť ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="účinnosť ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="tlak ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="tlak ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="rýchlosť ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="iba moje vlastné" edited="false" />
  <constant name="GMP_Synth.kStart" value="Spustiť syntézu…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Cez údaje o pušnom prachu" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Zásoba prachov" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Výsledky syntézy" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Cez vývoj výstrelu" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cieľ" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrické vyhľadávanie prachov" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerancia (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Prachy, ktoré sa použijú" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Rýchlosť (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Zhorený pri ústí, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Čas vedenia strely od 10 %25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Zapnutý: v Kolbeho modeli sa molekulárny objem hnacieho plynu zohľadňuje pomocou Noble-Abelovho kovolúmu, 0,92 cm³/g. Vypnutý: ideálny plyn, spálený prach si zachováva vlastný objem zŕn, rovnaký plynový zákon ako Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Akú časť tepelnej straty do hlavne, podľa Kolbeho rovnice tepelnej straty, model používa: 100 %25 je predvolené, 0 %25 tepelnú stratu vynechá" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Presunúť časť panela nástrojov: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Ťahaním presuniete túto časť panela nástrojov. Zrušením voľby Zobrazenie ▸ Presúvanie okien pozície uzamknete." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Pridať nový jazyk" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Rozlišovať veľkosť písmen" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Preklad je správny" edited="false" />

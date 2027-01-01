@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="S_ymbole i skróty…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Model Gordon's Reloading Tool (dom_yślny)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="Ikony jednob_arwne" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Przenoszenie okien" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Nowy" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nowa zakładka" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nowe o_kno…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Zaznacz wszystko" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Oblicz _grupy strzałów" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="Pok_aż kartę katalogową kalibru" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Pokaż lokalizację pliku" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Pokaż plik w jego folderze" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Pokaż projekt na _dysku…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Rozmiar tekstu i paska _narzędzi…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="To okno pomaga jedynie rozróżnić popularne konstrukcje i materiały pocisków." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Budowa i materiał pocisku" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standardowy:Zwykły pocisk płaszczowy o normalnej grubości ścianki z ołowianym rdzeniem;0:icn_bullet_type_jacketed_b:Standardowy:Zwykły pocisk częściowo płaszczowy o normalnej grubości ścianki z ołowianym rdzeniem;2:icn_bullet_type_thickwall:Gruby płaszcz:Pocisk płaszczowy z grubym płaszczem;2:icn_bullet_type_multicore:Wielordzeniowy:Pocisk płaszczowy z kilkoma ołowianymi rdzeniami i płaszczowym mostkiem;1:icn_bullet_type_lead_a:Pełny z miękkiego ołowiu:Pełny pocisk z **miękkiego ołowiu**;0:icn_bullet_type_lead_b:Pełny ołowiany - platerowany:Pełny pocisk ołowiany z elektrolityczną powłoką metalową;0:icn_bullet_type_lead_c:Pełny ołowiany - powlekany:Pełny pocisk ołowiany z powłoką polimerową;2:icn_bullet_type_solid_brass_a:Pełny mosiężny:Pełny pocisk mosiężny;2:icn_bullet_type_solid_brass_b:Pełny mosiężny - odciążony:Pełny pocisk mosiężny z rowkami odciążającymi.;3:icn_bullet_type_solid_brass_c:Pełny mosiężny - pasy prowadzące:Pełny pocisk mosiężny z cienkimi pasami prowadzącymi (małe tarcie), tzn. korpus pocisku ma średnicę po polach (średnicę przewodu lufy), a pasy prowadzące mają średnicę po bruzdach.&#10;**UWAGA!&#10;Pociski z rowkami odciążającymi NIE są pociskami z pasami prowadzącymi!**;4:icn_bullet_type_solid_copper_a:Pełny miedziany:Pełny pocisk miedziany;4:icn_bullet_type_solid_copper_b:Pełny miedziany - odciążony:Pełny pocisk miedziany z rowkami odciążającymi.;5:icn_bullet_type_solid_copper_c:Pełny miedziany - pasy prowadzące:Pełny pocisk miedziany z cienkimi pasami prowadzącymi (małe tarcie), tzn. korpus pocisku ma średnicę po polach (średnicę przewodu lufy), a pasy prowadzące mają średnicę po bruzdach.&#10;**UWAGA!&#10;Pociski z rowkami odciążającymi NIE są pociskami z pasami prowadzącymi!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Przeciągnij na pasek narzędzi lub na pierwotne miejsce Inspektora pod kartami. Odznacz Wygląd ▸ Przenoszenie okien, aby zablokować położenie." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Przeciągnij, aby zmienić rozmiar Inspektora" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Upuść tutaj Inspektora, aby wrócił pod karty" edited="false" />
  <constant name="GMP_Keys.kAction" value="Czynność" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Komórka poniżej" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Następna komórka" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Tylko tej karty" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Naważki są liczone modelem Gordon's Reloading Tool. Kliknij, aby zmienić." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Naważki są liczone modelem Kolbe. Kliknij, aby zmienić." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Przeciągnij na krawędź innego panelu, aby go przenieść. Odznacz Wygląd ▸ Przenoszenie okien, aby zablokować położenia." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Dekoduj Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Koduj Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Dekoduj Hex" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Zapisz obraz skupienia jako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="bieżący widok &amp; powiększenie (przycięte) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="bieżące powiększenie ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Dodaj do rozwoju strzału" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Wszystkie prochy" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Czas przebiegu pocisku do pól (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT jest nieprawidłowe: ciśnienie początkowe przekracza 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Czas przebiegu pocisku (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Naważka" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Podczas wczytywania pliku wystąpiły błędy XML:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Kontynuuj" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Baza danych" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Usuń wpis" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagram wyników" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Zapisz listę wyników jako _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Odrzuć wyniki, gdy ciśnienie jest" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Odrzuć wyniki, gdy prędkość jest" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Odrzuć wyniki, gdy spalony proch jest" edited="false" />
- <constant name="GMP_Synth.kFind" value="Znajdź" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="gotowe (prochów: {0})" edited="false" />
  <constant name="GMP_Synth.kFinished" value="zakończono: znaleziono {0}, odrzucono {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Dodaj do zapasu" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Ten zapas jest pusty. Dodaj prochy na karcie „Zapas prochów”." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nie znaleziono w bazach danych: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Nazwa zapasu" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Zapas o nazwie „{0}” już istnieje." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Usuń z zapasu" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="nieprawidłowe" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagram na żywo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Wartość prochu elaboracji" edited="false" />
  <constant name="GMP_Synth.kLv" value="Współczynnik wypełnienia (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Przeszukiwani producenci: {0} z {1}, zgodnie z zaznaczeniem w filtrze Producent w Bazie prochów." edited="false" />
  <constant name="GMP_Synth.kMany" value="Uwaga, wybrano ponad {0} wpisów. Przetwarzanie może trwać bardzo długo." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks." edited="false" />
  <constant name="GMP_Synth.kMin" value="min." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Ręcznie: użyj wszystkich prochów z mojego zapasu" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Szukaj podobnych prochów" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mój zapas prochów" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Objętość komory jest nieprawidłowa (obliczana automatycznie); sprawdź objętość i długość łuski, długość i część denną pocisku, głębokość osadzenia oraz długość całkowitą" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Nie ma prochów do użycia. Wybierz je na karcie „Wg danych prochu”." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Ustaw co najmniej jeden cel: ciśnienie, prędkość, BT lub BLT, z min i max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Otwórz konfigurację…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Prochy do opracowania" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Ciśnienie (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} z {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Zakres" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="spalono ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="spalono ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Sortuj wg" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="sprawność ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="sprawność ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="ciśnienie ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="ciśnienie ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="prędkość ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="tylko moje własne" edited="false" />
  <constant name="GMP_Synth.kStart" value="Rozpocznij syntezę…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Wg danych prochu" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Zapas prochów" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Wyniki syntezy" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Wg rozwoju strzału" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Cel" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametryczne wyszukiwanie prochu" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerancja (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Prochy, które zostaną użyte" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Prędkość (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Wypalone przy wylocie, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Czas przebiegu pocisku od 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Włączony: w modelu Kolbego objętość molekularna gazu prochowego jest uwzględniana przez kowolumen Noble'a-Abela, 0,92 cm³/g. Wyłączony: gaz doskonały, spalony proch zachowuje własną objętość ziaren, to samo prawo gazowe co w Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Jaką część straty ciepła do lufy, według równania straty ciepła Kolbego, używa model: 100%25 to wartość domyślna, 0%25 pomija stratę ciepła" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Przenieś sekcję paska narzędzi: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Przeciągnij, aby przenieść tę sekcję paska narzędzi. Odznacz Wygląd ▸ Przenoszenie okien, aby zablokować położenia." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Dodaj nowy język" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Uwzględniaj wielkość liter" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Tłumaczenie poprawne" edited="false" />

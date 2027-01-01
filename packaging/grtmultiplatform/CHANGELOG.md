@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 1.1.70 (2026-12-31)
+## 1.1.70.3 (2026-12-31)
 
 - Fixed: **Save as** could replace a file without asking. When you type a name without its ending, GMP adds it (.grtload, .gmpload, …), and if a file with that full name was already there it was overwritten silently. GMP now asks before replacing it (No saves nothing), and the file type chosen in the save window decides the ending, so a .gmpload stays a .gmpload.
 - Fixed: **Import ▸ LabRadar** kept only the muzzle speed of LabRadar LX files with downrange columns such as V9.14 (metres); the downrange speeds are in the Measurements tab and statistics again. LX files saved with tabs between the columns import too.
@@ -13,14 +13,33 @@ Newest first.
 - Help and texts: "Add to DB" is "Add to database" on the help pages; the Kolbe model's compare note says the Gordon's curve is **dashed**, as drawn (all languages); the GMP Web page says it opens QuickLOAD .dat files.
 - Security: Microsoft.Data.Sqlite 10.0.16, with SQLite's published security fix.
 
-## 1.1.69 (2026-12-31)
+## 1.1.69.3 (2026-12-31)
 
 - Help: the pages on **Auto Fit**, the **OBT** tool, **Powder model analysis & calibration**, **Chrono vs. simulation** and the **ladder** now match the program. Auto Fit is found on page 1 next to **Find OBT & adjust the charge (self-calibrating)**, starts from the powder's original entry (Gordon's database, or the user database for your own powders), and fits Gordon's, Kolbe's or both (**Models to fit**, **Table and chart show**); button and window names are the ones the program shows (**Save a copy of the .grtload file with the calibrated values.**, **Save to user database**, **Save to Pictures/Files**, **Kolbe base**); the ladder is described as the row of boxes it is (charge and load ratio in each box, pressure and velocity when you point at one, an orange triangle near the maximum and a hazard sign at or over it). No change to the program itself.
 
-## 1.1.68 (2026-12-31)
+## 1.1.68.3 (2026-12-31)
 
 - Fixed: **Import ▸ LabRadar** reads a LabRadar LX series file written in another language, such as French ("Numéro du coup", "Vélocité (m/s)", "Heure"). The LX writes its headings in the language the device is set to, and GMP only knew the English ones, so the file was refused. The table is now found by its distance columns (V0, V25, …) and units, the series number by the file name (Series4.csv) when there is no English heading, and the shot tracks are read too. Reported by Salx (#48).
 - Security: the zips now bundle .NET runtime 8.0.34 (was 8.0.33), and the bundled ShotMarker import plugin (0.2.3) uses Tmds.DBus.Protocol 0.21.3 (was 0.20.0), both for published security fixes. Nothing else changes. Reported by Heppie (#47).
+
+## 1.1.67.3 (2026-12-30)
+
+- New: the results of **Extras ▸ Parametric powder search** can also be sorted by **burnt** share and **efficiency**, up or down.
+- New: its **Powder inventory** tab can list only the powders of GMP's database or only your own (**All**, **GMP**, **User**), and the powder lists have a **Database** column that says which one a powder is from.
+- Changed: the buttons between the two inventory lists are now small arrows, which leaves the lists more width.
+- Changed: the window can be resized and maximized, and opens at the size you last gave it.
+
+## 1.1.67.2 (2026-12-30)
+
+- New: **Extras ▸ Parametric powder search** has a **Powder inventory** tab for the powders you have, sorted by manufacturer. You can keep several named inventories; every change is saved at once. The powders used always come from the inventory: **Manual** takes all of them, **Search for similar powders** only those close to the load's powder. The list follows each setting at once, so there is no Find button.
+- Changed: in the same window, **Start synthesis** switches to the results, the diagram is above the list of loads, and the sort button shows the sort in use.
+- Fixed: the synthesis dropped powders that have a charge inside all your limits, for example when the minimum load ratio was raised. A powder is now only dropped if none of its charges is inside every ticked limit.
+- Fixed: with Kolbe's model, one powder the model can't work out (such as a fast pistol powder in a rifle load) stopped the whole synthesis with "Chamber volume is invalid". Now only that powder is dropped and the others are still searched.
+
+## 1.1.67.1 (2026-12-30)
+
+- New: **View ▸ Move Windows** lets you drag the main window's panels, the Inspector and the toolbar sections to new places; unchecking it locks them. A docked Inspector can be widened up to the whole toolbar. **Reset Window Positions** restores the original layout.
+- New: **View ▸ Show file location** shows or hides the file path below the tabs.
 
 ## 1.1.67 (2026-12-30)
 

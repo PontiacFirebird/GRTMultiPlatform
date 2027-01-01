@@ -16,7 +16,7 @@ public static class SynthTones
     {
         SynthCell.OutTone => Application.Current?.FindResource("GrtDanger") ?? AvaloniaProperty.UnsetValue,
         >= 0 and < 6 => Application.Current?.FindResource($"GrtSynthBand{tone}") ?? AvaloniaProperty.UnsetValue,
-        _ => AvaloniaProperty.UnsetValue,
+        _ => Application.Current?.FindResource("GrtText") ?? AvaloniaProperty.UnsetValue,   // unset would be black, not the row's color
     });
 
     public static readonly IValueConverter Weight =

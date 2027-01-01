@@ -16,9 +16,17 @@ You decide which panels are visible with **View ▸ Show property fields**. Each
 
 GMP remembers the panels you picked separately for each mode. Drag the bars between the panels to make them wider or narrower; GMP keeps those sizes too.
 
-To have the results and diagram somewhere else than on the right, use **View ▸ Results & diagram ▸ Column on the left**, **Column in the middle** or **Column on the right**. In the middle, the results sit between the cartridge column and the projectile and powder column. Each column keeps its width when it moves, and you can still drag the bars to resize them.
+To rearrange panels, check **View ▸ Move Windows**. Drag a panel's labelled handle to the left, right, top or bottom edge of another panel; the highlighted area shows where it will go. Uncheck **Move Windows** to lock the new positions. Each mode remembers its arrangement, including the places of hidden panels, and restores it when GMP restarts. Turn on a hidden panel under **View ▸ Show property fields** before moving it.
 
-**View ▸ Reset Window Positions** puts the windows back to the size and place they had when first opened, the panel sizes back to their defaults and the results column back on the right.
+With **View ▸ Move Windows** checked, drag a grip beside a toolbar section to reorder it. The highlighted line shows the insertion point. Uncheck **Move Windows** to lock the sections; their order is remembered and **Reset Window Positions** restores the original order.
+
+To move the Inspector, first check **View ▸ Move Windows** and make sure **View ▸ Inspector / Tooltips** is on. Drag the labelled Inspector handle from below the tabs onto the toolbar; the highlighted line marks its destination. Once docked, separators set it apart from the neighbouring toolbar sections. Drag its grip to another toolbar position, or onto the **Drop Inspector here** area below the tabs to return it. Drag the right edge of the docked Inspector to change its width, up to the full toolbar width; GMP remembers the width. Uncheck **Move Windows** to lock its position and width. **Reset Window Positions** restores its original position and width.
+
+Use **View ▸ Show file location** to show or hide the file path below the tabs. GMP remembers this choice.
+
+To move the results separately, use **View ▸ Results & diagram ▸ Column on the left**, **Column in the middle** or **Column on the right**. In the default arrangement, the middle position is between the cartridge column and the projectile and powder column.
+
+**View ▸ Reset Window Positions** puts the windows back to the size and place they had when first opened, and resets both modes' panel arrangements and sizes.
 
 ===== Working in the input panels =====
 

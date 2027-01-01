@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="О_бозначения и сокращения…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Модель Gordon's _Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="Монохромные _значки" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Перемещение окон" edited="false" />
  <constant name="GMP_Cmd.kNew" value="Созд_ать" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Новая вкладка" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="_Новое окно…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Выд_елить всё" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Рассчитать _группы выстрелов" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="Показать _спецификацию калибра" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Показывать расположение файла" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Показать файл в его папке" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Показать проект на _диске…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Р_азмер текста и панели инструментов…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Это окно лишь помогает различать распространённые конструкции и материалы пуль." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Инфо - Конструкция и материал пули" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Стандартная:Обычная оболочечная пуля нормальной толщины оболочки со свинцовым сердечником;0:icn_bullet_type_jacketed_b:Стандартная:Обычная полуоболочечная пуля нормальной толщины оболочки со свинцовым сердечником;2:icn_bullet_type_thickwall:Прочная оболочка:Оболочечная пуля с прочной оболочкой;2:icn_bullet_type_multicore:Многосердечниковая:Оболочечная пуля с несколькими свинцовыми сердечниками и оболочечной перемычкой;1:icn_bullet_type_lead_a:Цельная мягкий свинец:Цельная пуля из **мягкого свинца**;0:icn_bullet_type_lead_b:Цельносвинцовая - с гальваническим покрытием:Цельносвинцовая пуля с электролитическим металлическим покрытием;0:icn_bullet_type_lead_c:Цельносвинцовая - с покрытием:Цельносвинцовая пуля с полимерным покрытием;2:icn_bullet_type_solid_brass_a:Цельнолатунная:Цельнолатунная пуля;2:icn_bullet_type_solid_brass_b:Цельнолатунная - с разгрузочными канавками:Цельнолатунная пуля с разгрузочными канавками.;3:icn_bullet_type_solid_brass_c:Цельнолатунная - с ведущими поясками:Цельнолатунная пуля с тонкими ведущими поясками (малое трение), т.е. тело пули имеет диаметр по полям (канала ствола), а ведущие пояски имеют диаметр по дну нарезов.&#10;**ВНИМАНИЕ!&#10;Пули с разгрузочными канавками - НЕ пули с ведущими поясками!**;4:icn_bullet_type_solid_copper_a:Цельномедная:Цельномедная пуля;4:icn_bullet_type_solid_copper_b:Цельномедная - с разгрузочными канавками:Цельномедная пуля с разгрузочными канавками.;5:icn_bullet_type_solid_copper_c:Цельномедная - с ведущими поясками:Цельномедная пуля с тонкими ведущими поясками (малое трение), т.е. тело пули имеет диаметр по полям (канала ствола), а ведущие пояски имеют диаметр по дну нарезов.&#10;**ВНИМАНИЕ!&#10;Пули с разгрузочными канавками - НЕ пули с ведущими поясками!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Перетащите на панель инструментов или на прежнее место Инспектора под вкладками. Снимите флажок Вид ▸ Перемещение окон, чтобы закрепить его." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Перетащите, чтобы изменить размер Инспектора" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Отпустите Инспектор здесь, чтобы вернуть его под вкладки" edited="false" />
  <constant name="GMP_Keys.kAction" value="Действие" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Ячейка ниже" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Следующая ячейка" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Только этой вкладке" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Навески рассчитываются по модели Gordon's Reloading Tool. Нажмите, чтобы сменить." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Навески рассчитываются по модели Колбе. Нажмите, чтобы сменить." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Перетащите к краю другой панели, чтобы переместить. Снимите флажок Вид ▸ Перемещение окон, чтобы закрепить расположение." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Декодировать из Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Кодировать в Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Декодировать из Hex" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Сохранить изображение группы как…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="текущий вид &amp; масштаб (кадрировано) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="текущий масштаб ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Добавить в развитие выстрела" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Все пороха" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Время пули (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT недействительно: начальное давление выше 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Время в стволе (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Заряд" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="При загрузке файла возникли ошибки XML:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Продолжить" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="База данных" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Удалить запись" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Диаграмма результатов" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Сохранить список результатов как _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Отбросить результаты, где давление" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Отбросить результаты, где скорость" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Отбросить результаты, где сгоревший порох" edited="false" />
- <constant name="GMP_Synth.kFind" value="Найти" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="готово (порохов: {0})" edited="false" />
  <constant name="GMP_Synth.kFinished" value="завершено: найдено {0}, отброшено {1}" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Добавить в запас" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Этот запас пуст. Добавьте пороха на вкладке «Запас порохов»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Не найдено в базах данных: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Название запаса" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Запас с названием «{0}» уже есть." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Удалить из запаса" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="недопустимо" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Живая диаграмма" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Значение пороха снаряжения" edited="false" />
  <constant name="GMP_Synth.kLv" value="Коэфф. заполнения (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Производители в поиске: {0} из {1}, как отмечено в фильтре «Производитель» Базы порохов." edited="false" />
  <constant name="GMP_Synth.kMany" value="Внимание, выбрано более {0} записей. Обработка может занять очень много времени." edited="false" />
  <constant name="GMP_Synth.kMax" value="макс." edited="false" />
  <constant name="GMP_Synth.kMin" value="мин." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Вручную: использовать все пороха из моего запаса" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Искать похожие пороха" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Мой запас порохов" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Объём камеры сгорания недействителен (вычисляется автоматически); проверьте объём и длину гильзы, длину и хвостовую часть пули, глубину посадки и длину патрона" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Нет порохов для использования. Выберите их на вкладке «По данным пороха»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Задайте хотя бы одну цель: давление, скорость, BT или BLT, указав и min, и max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Открыть конфигурацию…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Порохи для развития" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Давление (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} из {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Диапазон" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="сгорело ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="сгорело ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Сортировать по" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="КПД ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="КПД ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="давление ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="давление ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="скорость ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="только мои" edited="false" />
  <constant name="GMP_Synth.kStart" value="Начать синтез…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="По данным пороха" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Запас порохов" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Результаты моделирования" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="По развитию выстрела" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Цель" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Параметрический поиск пороха" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Допуск (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Пороха, которые будут использованы" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Скорость (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Сгорело на дульном срезе, мин. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Время движения пули от 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Вкл.: в модели Колбе молекулярный объём пороховых газов учитывается через коволюм Нобеля — Абеля, 0,92 cm³/g. Выкл.: идеальный газ, сгоревший порох сохраняет собственный объём зёрен, тот же газовый закон, что и в Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Какую долю теплопотерь в ствол, по уравнению теплопотерь Колбе, использует модель: 100 %25 — значение по умолчанию, 0 %25 исключает теплопотери" edited="false" />
  <constant name="GMP_Title.kProject" value="ПРОЕКТ" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Переместить раздел панели инструментов: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Перетащите, чтобы переместить этот раздел панели инструментов. Снимите флажок Вид ▸ Перемещение окон, чтобы закрепить расположение." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Добавить новый язык" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="С учётом регистра" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Перевод верен" edited="false" />

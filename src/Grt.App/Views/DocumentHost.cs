@@ -28,6 +28,15 @@ public sealed class DocumentHost : Panel
     public static readonly StyledProperty<DocumentViewModel?> SelectedProperty =
         AvaloniaProperty.Register<DocumentHost, DocumentViewModel?>(nameof(Selected));
 
+    public static readonly StyledProperty<bool> MoveWindowsProperty =
+        AvaloniaProperty.Register<DocumentHost, bool>(nameof(MoveWindows));
+
+    public bool MoveWindows
+    {
+        get => GetValue(MoveWindowsProperty);
+        set => SetValue(MoveWindowsProperty, value);
+    }
+
     readonly Dictionary<DocumentViewModel, DocumentView> _views = new();
     /// <summary>The tabs with a live view, least recently shown first.</summary>
     readonly List<DocumentViewModel> _recent = new();
@@ -48,6 +57,8 @@ public sealed class DocumentHost : Panel
     /// <summary>The shown view, null without a selected tab.</summary>
     internal DocumentView? SelectedView => Selected is { } tab && _views.TryGetValue(tab, out var view) ? view : null;
 
+    internal event Action? SelectedViewChanged;
+
     /// <summary>The live view of <paramref name="tab"/>; null while the tab was never selected.</summary>
     internal DocumentView? ViewOf(DocumentViewModel tab) => _views.GetValueOrDefault(tab);
 
@@ -62,6 +73,8 @@ public sealed class DocumentHost : Panel
             Sync();
         }
         else if (change.Property == SelectedProperty) Show();
+        else if (change.Property == MoveWindowsProperty)
+            foreach (var view in _views.Values) view.MoveWindows = MoveWindows;
     }
 
     void OnTabsChanged(object? sender, NotifyCollectionChangedEventArgs e) => Sync();
@@ -91,7 +104,7 @@ public sealed class DocumentHost : Panel
             if (!_views.ContainsKey(selected))
             {
                 while (_views.Count >= LiveViews) Drop(_recent[0]);
-                var view = new DocumentView { DataContext = selected };
+                var view = new DocumentView { DataContext = selected, MoveWindows = MoveWindows };
                 _views[selected] = view;
                 Children.Add(view);
             }
@@ -105,6 +118,7 @@ public sealed class DocumentHost : Panel
             if (!shown) LeaveFocus(view);
             view.IsVisible = shown;
         }
+        SelectedViewChanged?.Invoke();
     }
 
     /// <summary>A control of a view being hidden keeps the keyboard focus unless it is taken away; a load field

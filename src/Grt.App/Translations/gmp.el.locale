@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Σύμβολα _και συντομογραφίες…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Το μοντέ_λο του Gordon's Reloading Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="Μο_νόχρωμα εικονίδια" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Μετακίνηση παραθύρων" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Νέο" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Νέα καρτέλα" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Νέο παρά_θυρο…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Επιλογή _όλων" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Υπολογισμός _ομάδων βολών" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Εμφάνιση τεχνικού δελτίου διαμετρήματος" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Εμφάνιση θέσης αρχείου" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Εμφάνιση του αρχείου στον φάκελό του" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Εμφάνιση έργου στον _δίσκο…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Μέγεθος _κειμένου και γραμμής εργαλείων…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Αυτό το παράθυρο σας βοηθά μόνο να ξεχωρίζετε τις συνηθισμένες σχεδιάσεις και τα υλικά βλημάτων." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Πληροφορίες - Κατασκευή και υλικό βλήματος" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Στάνταρ:Κανονικό βλήμα με χιτώνιο κανονικού πάχους τοιχώματος με πυρήνα μολύβδου;0:icn_bullet_type_jacketed_b:Στάνταρ:Κανονικό βλήμα με μερικό χιτώνιο κανονικού πάχους τοιχώματος με πυρήνα μολύβδου;2:icn_bullet_type_thickwall:Ισχυρό χιτώνιο:Βλήμα με χιτώνιο με ισχυρό χιτώνιο;2:icn_bullet_type_multicore:Πολλαπλός πυρήνας:Βλήμα με χιτώνιο με πολλούς πυρήνες μολύβδου και γέφυρα χιτωνίου;1:icn_bullet_type_lead_a:Συμπαγής μαλακός μόλυβδος:Συμπαγές βλήμα από **μαλακό μόλυβδο**;0:icn_bullet_type_lead_b:Συμπαγής μόλυβδος - επιμεταλλωμένος:Συμπαγές βλήμα μολύβδου με ηλεκτρολυτική επίστρωση μετάλλου;0:icn_bullet_type_lead_c:Συμπαγής μόλυβδος - επικαλυμμένος:Συμπαγές βλήμα μολύβδου με επικάλυψη πολυμερούς;2:icn_bullet_type_solid_brass_a:Συμπαγής ορείχαλκος:Συμπαγές βλήμα από ορείχαλκο;2:icn_bullet_type_solid_brass_b:Συμπαγής ορείχαλκος - ανακούφιση τάσεων:Συμπαγές βλήμα από ορείχαλκο με αυλακώσεις ανακούφισης τάσεων.;3:icn_bullet_type_solid_brass_c:Συμπαγής ορείχαλκος - ζώνες οδήγησης:Συμπαγές βλήμα από ορείχαλκο με λεπτές ζώνες οδήγησης (χαμηλή τριβή), δηλαδή το σώμα του βλήματος έχει διάμετρο πεδίων (κάννης) και οι ζώνες οδήγησης έχουν διάμετρο αυλακώσεων.&#10;**ΠΡΟΣΟΧΗ!&#10;Τα βλήματα με αυλακώσεις ανακούφισης ΔΕΝ είναι βλήματα με ζώνες οδήγησης!**;4:icn_bullet_type_solid_copper_a:Συμπαγής χαλκός:Συμπαγές βλήμα από χαλκό;4:icn_bullet_type_solid_copper_b:Συμπαγής χαλκός - ανακούφιση τάσεων:Συμπαγές βλήμα από χαλκό με αυλακώσεις ανακούφισης τάσεων.;5:icn_bullet_type_solid_copper_c:Συμπαγής χαλκός - ζώνες οδήγησης:Συμπαγές βλήμα από χαλκό με λεπτές ζώνες οδήγησης (χαμηλή τριβή), δηλαδή το σώμα του βλήματος έχει διάμετρο πεδίων (κάννης) και οι ζώνες οδήγησης έχουν διάμετρο αυλακώσεων.&#10;**ΠΡΟΣΟΧΗ!&#10;Τα βλήματα με αυλακώσεις ανακούφισης ΔΕΝ είναι βλήματα με ζώνες οδήγησης!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Σύρετε στη γραμμή εργαλείων ή στην αρχική θέση του Επιθεωρητή κάτω από τις καρτέλες. Αποεπιλέξτε Προβολή ▸ Μετακίνηση παραθύρων για να κλειδώσει η θέση." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Σύρετε για αλλαγή μεγέθους του Επιθεωρητή" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Αφήστε εδώ τον Επιθεωρητή για να επιστρέψει κάτω από τις καρτέλες" edited="false" />
  <constant name="GMP_Keys.kAction" value="Ενέργεια" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Κελί από κάτω" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Επόμενο κελί" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Μόνο αυτή την καρτέλα" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Οι γομώσεις υπολογίζονται με το μοντέλο του Gordon's Reloading Tool. Κάντε κλικ για αλλαγή." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Οι γομώσεις υπολογίζονται με το μοντέλο Kolbe. Κάντε κλικ για αλλαγή." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Σύρετε στην άκρη άλλου πλαισίου για να το μετακινήσετε. Αποεπιλέξτε Προβολή ▸ Μετακίνηση παραθύρων για να κλειδώσουν οι θέσεις." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Αποκωδικοποίηση Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Κωδικοποίηση Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Αποκωδικοποίηση Hex" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Αποθήκευση εικόνας ομάδας ως…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="τρέχουσα προβολή &amp; ζουμ (περικομμένη) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="τρέχον ζουμ ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Προσθήκη στην ανάπτυξη βολής" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Όλα τα προωθητικά" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Χρόνος προπορείας βλήματος (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="Το BLT δεν είναι έγκυρο: η αρχική πίεση είναι πάνω από 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Χρόνος κάννης (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Γόμωση" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Παρουσιάστηκαν σφάλματα XML κατά τη φόρτωση του αρχείου:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Συνέχεια" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Βάση δεδομένων" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Διαγραφή εγγραφής" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Διάγραμμα αποτελεσμάτων" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Αποθήκευση λίστας αποτελεσμάτων ως _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Απόρριψη αποτελεσμάτων όπου η πίεση είναι" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Απόρριψη αποτελεσμάτων όπου η ταχύτητα είναι" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Απόρριψη αποτελεσμάτων όπου η καμένη πυρίτιδα είναι" edited="false" />
- <constant name="GMP_Synth.kFind" value="Εύρεση" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="έτοιμο ({0} προωθητικά)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="ολοκληρώθηκε: {0} βρέθηκαν, {1} απορρίφθηκαν" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Προσθήκη στο απόθεμα" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Αυτό το απόθεμα είναι κενό. Προσθέστε προωθητικά στην καρτέλα «Απόθεμα προωθητικών»." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Δεν βρέθηκαν στις βάσεις δεδομένων: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Όνομα του αποθέματος" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Υπάρχει ήδη απόθεμα με το όνομα «{0}»." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="Α_φαίρεση από το απόθεμα" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="μη έγκυρο" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Ζωντανό διάγραμμα" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Τιμή του προωθητικού της γόμωσης" edited="false" />
  <constant name="GMP_Synth.kLv" value="Λόγος πλήρωσης (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Κατασκευαστές στην αναζήτηση: {0} από {1}, όπως είναι επιλεγμένοι στο φίλτρο Κατασκευαστής της Βάσης δεδομένων προωθητικών." edited="false" />
  <constant name="GMP_Synth.kMany" value="Προσοχή, έχουν επιλεγεί πάνω από {0} εγγραφές. Η επεξεργασία μπορεί να διαρκέσει πολύ." edited="false" />
  <constant name="GMP_Synth.kMax" value="μέγ." edited="false" />
  <constant name="GMP_Synth.kMin" value="ελάχ." edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Χειροκίνητα: χρήση όλων των προωθητικών του αποθέματός μου" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Αναζήτηση παρόμοιων προωθητικών" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Το απόθεμα προωθητικών μου" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Ο όγκος θαλάμου δεν είναι έγκυρος (υπολογίζεται αυτόματα); ελέγξτε τον όγκο και το μήκος του κάλυκα, το μήκος και την ουρά του βλήματος, το βάθος τοποθέτησης και το συνολικό μήκος" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Δεν υπάρχουν προωθητικά προς χρήση. Επιλέξτε τα στην καρτέλα «Μέσω δεδομένων προωθητικού»." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Ορίστε τουλάχιστον έναν στόχο: πίεση, ταχύτητα, BT ή BLT, με min και max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Άνοιγμα διαμόρφωσης…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Προωθητικά προς ανάπτυξη" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Πίεση (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} από {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Εύρος" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="καμένο ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="καμένο ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Ταξινόμηση κατά" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="απόδοση ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="απόδοση ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="πίεση ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="πίεση ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="ταχύτητα ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="μόνο δικά μου" edited="false" />
  <constant name="GMP_Synth.kStart" value="Έναρξη σύνθεσης…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Μέσω δεδομένων προωθητικού" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Απόθεμα προωθητικών" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Αποτελέσματα σύνθεσης" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Μέσω ανάπτυξης βολής" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Στόχος" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Παραμετρική αναζήτηση πυρίτιδας" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Ανοχή (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Προωθητικά που θα χρησιμοποιηθούν" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Ταχύτητα (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Καμένο στο στόμιο, ελάχ. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Χρόνος προπορείας βλήματος από 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Ενεργός: στο μοντέλο του Kolbe, ο μοριακός όγκος του αερίου του προωθητικού λαμβάνεται υπόψη με τον συνόγκο Noble-Abel, 0,92 cm³/g. Ανενεργός: ιδανικό αέριο, η καμένη πυρίτιδα κρατά τον όγκο των κόκκων της, ο ίδιος νόμος των αερίων με το Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Πόση από την απώλεια θερμότητας προς την κάννη, σύμφωνα με την εξίσωση απώλειας θερμότητας του Kolbe, χρησιμοποιεί το μοντέλο: 100%25 είναι η προεπιλογή, 0%25 παραλείπει την απώλεια θερμότητας" edited="false" />
  <constant name="GMP_Title.kProject" value="ΕΡΓΟ" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Μετακίνηση ενότητας γραμμής εργαλείων: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Σύρετε για να μετακινήσετε αυτή την ενότητα της γραμμής εργαλείων. Αποεπιλέξτε Προβολή ▸ Μετακίνηση παραθύρων για να κλειδώσουν οι θέσεις." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Προσθήκη νέας γλώσσας" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Διάκριση πεζών-κεφαλαίων" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Η μετάφραση είναι σωστή" edited="false" />

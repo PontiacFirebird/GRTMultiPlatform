@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Sim_boli e abbreviazioni…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Il modello di Gordon's Reloading Tool (imposta_zione predefinita)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="Icone monocromatic_he" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Sposta finestre" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Nuovo" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Nuova scheda" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Nuova _finestra…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Seleziona tutto" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Calcola i _gruppi di colpi" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Mostra la scheda tecnica del calibro" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Mostra posizione del file" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Mostra il file nella sua cartella" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Mostra il progetto su disco…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Dimensione del testo e della barra degli strumenti…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Questa finestra serve solo a distinguere le costruzioni e i materiali più comuni dei proiettili." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Struttura e materiale del proiettile" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Normale proiettile camiciato con spessore di parete normale e anima in piombo;0:icn_bullet_type_jacketed_b:Standard:Normale proiettile semicamiciato con spessore di parete normale e anima in piombo;2:icn_bullet_type_thickwall:Camicia rinforzata:Proiettile camiciato con camicia rinforzata;2:icn_bullet_type_multicore:Multi-anima:Proiettile camiciato con più anime in piombo e ponte di camicia;1:icn_bullet_type_lead_a:Piombo pieno tenero:Proiettile in **piombo tenero** pieno;0:icn_bullet_type_lead_b:Piombo pieno - placcato:Proiettile in piombo pieno con rivestimento metallico elettrolitico;0:icn_bullet_type_lead_c:Piombo pieno - rivestito:Proiettile in piombo pieno con rivestimento polimerico;2:icn_bullet_type_solid_brass_a:Ottone pieno:Proiettile in ottone pieno;2:icn_bullet_type_solid_brass_b:Ottone pieno - scarico tensioni:Proiettile in ottone pieno con scanalature di scarico tensioni.;3:icn_bullet_type_solid_brass_c:Ottone pieno - fasce di guida:Proiettile in ottone pieno con fasce di guida sottili (basso attrito), cioè il corpo del proiettile ha il diametro dei pieni (anima) e le fasce di guida hanno il diametro delle righe.&#10;**ATTENZIONE!&#10;I proiettili con scanalature di scarico NON sono proiettili con fasce di guida!**;4:icn_bullet_type_solid_copper_a:Rame pieno:Proiettile in rame pieno;4:icn_bullet_type_solid_copper_b:Rame pieno - scarico tensioni:Proiettile in rame pieno con scanalature di scarico tensioni.;5:icn_bullet_type_solid_copper_c:Rame pieno - fasce di guida:Proiettile in rame pieno con fasce di guida sottili (basso attrito), cioè il corpo del proiettile ha il diametro dei pieni (anima) e le fasce di guida hanno il diametro delle righe.&#10;**ATTENZIONE!&#10;I proiettili con scanalature di scarico NON sono proiettili con fasce di guida!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Trascina sulla barra degli strumenti o nella posizione originale dell’Ispettore sotto le schede. Deseleziona Visualizza ▸ Sposta finestre per bloccarne la posizione." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Trascina per ridimensionare l’Ispettore" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Rilascia qui l’Ispettore per riportarlo sotto le schede" edited="false" />
  <constant name="GMP_Keys.kAction" value="Azione" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Cella sotto" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Cella successiva" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Solo questa scheda" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Le cariche sono calcolate con il modello di Gordon's Reloading Tool. Fai clic per cambiare." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Le cariche sono calcolate con il modello Kolbe. Fai clic per cambiare." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Trascina sul bordo di un altro pannello per spostarlo. Deseleziona Visualizza ▸ Sposta finestre per bloccare le posizioni." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Decodifica Base64" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Codifica Base64" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Decodifica esadecimale" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Salva l'immagine della rosata come…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vista &amp; zoom correnti (ritagliati) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="zoom corrente ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Aggiungi allo sviluppo del carico" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Tutte le polveri" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Tempo di guida del proiettile (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT non valido: la pressione iniziale supera il 10%25 di Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Tempo di canna (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Carica" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Si sono verificati errori XML durante il caricamento del file:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Continua" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Database" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Elimina la voce" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Diagramma dei risultati" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Salva l'elenco dei risultati come _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Scarta i risultati con pressione" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Scarta i risultati con velocità" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Scarta i risultati con polvere bruciata" edited="false" />
- <constant name="GMP_Synth.kFind" value="Trova" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="pronto ({0} polveri)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="terminato: {0} trovati, {1} scartati" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Aggiungi all'inventario" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Questo inventario è vuoto. Aggiungi polveri nella scheda &quot;Inventario polveri&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Non trovate nei database: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Nome dell'inventario" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Esiste già un inventario chiamato &quot;{0}&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Rimuovi dall'inventario" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="non valido" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Diagramma in tempo reale" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valore della polvere del carico" edited="false" />
  <constant name="GMP_Synth.kLv" value="Rapporto di carico (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Produttori cercati: {0} di {1}, come spuntati nel filtro Produttore del Database delle polveri." edited="false" />
  <constant name="GMP_Synth.kMany" value="Attenzione, sono state selezionate più di {0} voci. L'elaborazione può richiedere molto tempo." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manuale: usa tutte le polveri del mio inventario" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Cerca polveri simili" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Il mio inventario polveri" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volume della camera di combustione non valido (calcolato automaticamente); controlla volume e lunghezza del bossolo, lunghezza e coda del proiettile, profondità di seduta e lunghezza totale" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Non ci sono polveri da usare. Sceglile nella scheda &quot;Dai dati della polvere&quot;." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Imposta almeno un obiettivo: pressione, velocità, BT o BLT, con sia min sia max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Apri la configurazione…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Polveri da sviluppare" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Pressione (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} di {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Intervallo" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="bruciata ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="bruciata ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Ordina per" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="rendimento ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="rendimento ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="pressione ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="pressione ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="velocità ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="Solo le mie" edited="false" />
  <constant name="GMP_Synth.kStart" value="Avvia la sintesi…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Dai dati della polvere" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Inventario polveri" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Risultati della sintesi" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Dallo sviluppo del carico" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Obiettivo" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Ricerca parametrica della polvere" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolleranza (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Polveri che verranno usate" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Velocità (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Bruciato alla bocca, min (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Tempo di percorrenza del proiettile da 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Attivo: nel modello di Kolbe il volume molecolare del gas propellente è considerato tramite il covolume di Noble-Abel, 0,92 cm³/g. Disattivo: gas ideale, la polvere combusta mantiene il volume proprio dei suoi grani, la stessa legge dei gas di Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Quanta parte della perdita di calore verso la canna, secondo l'equazione della perdita di calore di Kolbe, usa il modello: 100%25 è il valore predefinito, 0%25 esclude la perdita di calore" edited="false" />
  <constant name="GMP_Title.kProject" value="PROGETTO" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Sposta sezione della barra degli strumenti: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Trascina per spostare questa sezione della barra degli strumenti. Deseleziona Visualizza ▸ Sposta finestre per bloccare le posizioni." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Aggiungi una nuova lingua" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Maiuscole/minuscole" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Traduzione corretta" edited="false" />

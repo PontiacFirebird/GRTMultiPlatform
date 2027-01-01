@@ -176,6 +176,21 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>View → Inspector / Tool Tips.</summary>
     public bool Inspector { get => Shell.Inspector; set => Shell.Inspector = value; }
 
+    /// <summary>View → Show file location.</summary>
+    public bool ShowFileLocation { get => Shell.ShowFileLocation; set => Shell.ShowFileLocation = value; }
+
+    /// <summary>Inspector's toolbar insertion position, or null for its original location.</summary>
+    public int? InspectorToolbarPosition { get => Shell.InspectorToolbarPosition; set => Shell.InspectorToolbarPosition = value; }
+
+    /// <summary>Width of the Inspector toolbar section in device-independent pixels.</summary>
+    public double InspectorToolbarWidth { get => Shell.InspectorToolbarWidth; set => Shell.InspectorToolbarWidth = value; }
+
+    /// <summary>Toolbar section IDs in display order.</summary>
+    public string[] ToolbarGroupOrder { get => Shell.ToolbarGroupOrder; set => Shell.ToolbarGroupOrder = value; }
+
+    [RelayCommand]
+    void ToggleFileLocation() => ShowFileLocation = !ShowFileLocation;
+
     /// <summary>View → Mono icons, switched in every open window at once (IconSet.Mono).</summary>
     public bool MonoIcons { get => Shell.MonoIcons; set => Shell.MonoIcons = value; }
 
@@ -313,6 +328,12 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
 
     /// <summary>The panels shown now, from the current mode's set (the submenu's check marks).</summary>
     public Panels ShownPanels => Shell.ShownPanels;
+
+    /// <summary>Move handles are temporary and belong to this window, not the saved session.</summary>
+    [ObservableProperty] bool _moveWindows;
+
+    [RelayCommand]
+    void ToggleMoveWindows() => MoveWindows = !MoveWindows;
 
     /// <summary>The pane splits each mode keeps.</summary>
     public PaneSplits ExpertSplits { get => Shell.ExpertSplits; set => Shell.ExpertSplits = value; }
@@ -639,6 +660,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             BallisticHiddenColumns: Ballistic.HiddenColumns.Count > 0 ? [.. Ballistic.HiddenColumns.Order(StringComparer.Ordinal)] : null,
             CalibrationFiles: Calibration.Files.Count > 0 ? Calibration.Files.ToList() : null, DbCaseVolume: DbApply.CaseVolume, DbProjectileLength: DbApply.ProjectileLength,
             PowderSearch: SynthPrefs.Config, PowderSearchLive: SynthPrefs.LiveDiagram ? true : null,
+            PowderSearchManual: SynthPrefs.Manual ? true : null,
             ExportDiagramType: ExportDiagram.Output, ExportDiagramWidth: ExportDiagram.Width, ExportDiagramHeight: ExportDiagram.Height,
             ExportResults: ExportResults, ExportDrawing: ExportDrawingPrefs.Shared.Config, DbColumns: DbColumnPrefs.All,
             ViewGuiTextSize: ViewLook.Current.Sizes.Gui, ViewDiagramTextSize: ViewLook.Current.Sizes.Diagram,
@@ -817,6 +839,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         DbEdit.On = session.DbEditOn == true;   // a database window turns it off on an encrypted .db
         SynthPrefs.Config = session.PowderSearch;
         SynthPrefs.LiveDiagram = session.PowderSearchLive ?? false;
+        SynthPrefs.Manual = session.PowderSearchManual ?? false;
         ExportDiagram.Load(session.ExportDiagramType, session.ExportDiagramWidth, session.ExportDiagramHeight);
         ExportResults = ExportResultsConfig.Valid(session.ExportResults);
         ExportDrawingPrefs.Shared.Config = session.ExportDrawing ?? new();

@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="_Symbole und Abkürzungen…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Modell von Gordon's Reloading _Tool" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Mono-Symbole" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Fenster verschieben" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Neu" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Neuer Tab" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Neues Fenste_r…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="Alles auswä_hlen" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Schussgruppen berechnen" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="Kaliber-Datenblatt _anzeigen" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Dateipfad anzeigen" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Datei in ihrem Ordner zeigen" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Projekt _auf dem Datenträger anzeigen…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="_Größe von Text und Werkzeugleiste…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Dieses Fenster hilft Ihnen nur, die gängigen Geschossbauarten und -materialien zu unterscheiden." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Geschossaufbau und Material" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Normales Mantelgeschoss mit normaler Wandstärke und Bleikern;0:icn_bullet_type_jacketed_b:Standard:Normales Teilmantelgeschoss mit normaler Wandstärke und Bleikern;2:icn_bullet_type_thickwall:Starker Mantel:Mantelgeschoss mit starkem Mantel;2:icn_bullet_type_multicore:Mehrkern:Mantelgeschoss mit mehreren Bleikernen und Mantelsteg;1:icn_bullet_type_lead_a:Vollblei weich:Vollgeschoss aus **weichem Blei**;0:icn_bullet_type_lead_b:Vollblei - plattiert:Vollbleigeschoss mit elektrolytischer Metallbeschichtung;0:icn_bullet_type_lead_c:Vollblei - beschichtet:Vollbleigeschoss mit Polymerbeschichtung;2:icn_bullet_type_solid_brass_a:Vollmessing:Vollmessinggeschoss;2:icn_bullet_type_solid_brass_b:Vollmessing - Entlastungsnuten:Vollmessinggeschoss mit Entlastungsnuten.;3:icn_bullet_type_solid_brass_c:Vollmessing - Führungsbänder:Vollmessinggeschoss mit dünnen Führungsbändern (geringe Reibung), d. h. der Geschosskörper hat Felddurchmesser (Bohrungsdurchmesser) und die Führungsbänder haben Zugdurchmesser.&#10;**ACHTUNG!&#10;Geschosse mit Entlastungsnuten sind KEINE Führungsband-Geschosse!**;4:icn_bullet_type_solid_copper_a:Vollkupfer:Vollkupfergeschoss;4:icn_bullet_type_solid_copper_b:Vollkupfer - Entlastungsnuten:Vollkupfergeschoss mit Entlastungsnuten.;5:icn_bullet_type_solid_copper_c:Vollkupfer - Führungsbänder:Vollkupfergeschoss mit dünnen Führungsbändern (geringe Reibung), d. h. der Geschosskörper hat Felddurchmesser (Bohrungsdurchmesser) und die Führungsbänder haben Zugdurchmesser.&#10;**ACHTUNG!&#10;Geschosse mit Entlastungsnuten sind KEINE Führungsband-Geschosse!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Auf die Symbolleiste oder an den ursprünglichen Platz des Inspektors unter den Registerkarten ziehen. Ansicht ▸ Fenster verschieben abwählen, um die Position zu sperren." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Ziehen, um die Breite des Inspektors zu ändern" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Inspektor hier ablegen, um ihn wieder unter die Registerkarten zu setzen" edited="false" />
  <constant name="GMP_Keys.kAction" value="Aktion" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Zelle darunter" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Nächste Zelle" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Nur diesen Tab" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Die Ladungen rechnen mit dem Modell von Gordon's Reloading Tool. Klicken zum Wechseln." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Die Ladungen rechnen mit dem Kolbe-Modell. Klicken zum Wechseln." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Zum Verschieben an den Rand eines anderen Bereichs ziehen. Ansicht ▸ Fenster verschieben abwählen, um die Positionen zu sperren." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 dekodieren" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 kodieren" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex dekodieren" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Gruppenbild speichern als…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuelle Ansicht &amp; Vergrößerung (beschnitten) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuelle Vergrößerung ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Zur Schussentwicklung hinzufügen" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Alle Pulver" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Geschosslaufzeit (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT ist ungültig: Der Anfangsdruck liegt über 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Geschosslaufzeit (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Ladung" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Beim Laden der Datei sind XML-Fehler aufgetreten:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Fortsetzen" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Datenbank" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Eintrag löschen" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Ergebnisdiagramm" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Ergebnisliste als _HTML speichern…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Ergebnisse verwerfen, wenn der Druck" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Ergebnisse verwerfen, wenn die Geschwindigkeit" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Ergebnisse verwerfen, wenn verbranntes Pulver" edited="false" />
- <constant name="GMP_Synth.kFind" value="Suchen" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="bereit ({0} Pulver)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="beendet: {0} gefunden, {1} verworfen" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="Zum Bestand _hinzufügen" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Dieser Bestand ist leer. Fügen Sie Pulver auf der Registerkarte „Pulverbestand“ hinzu." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Nicht in den Datenbanken gefunden: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Name des Bestands" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Es gibt bereits einen Bestand namens „{0}“." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="Aus dem Bestand _entfernen" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="ungültig" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Live-Diagramm" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Wert des Pulvers der Ladung" edited="false" />
  <constant name="GMP_Synth.kLv" value="Ladeverhältnis (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Durchsuchte Hersteller: {0} von {1}, wie im Hersteller-Filter der Pulverdatenbank angehakt." edited="false" />
  <constant name="GMP_Synth.kMany" value="Achtung, es wurden über {0} Einträge ausgewählt. Die Verarbeitung kann sehr lange dauern." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manuell: alle Pulver meines Bestands verwenden" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Ähnliche Pulver suchen" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Mein Pulverbestand" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Volumen des Verbrennungsraums ungültig (automatisch berechnet); Hülsenvolumen und -länge, Geschosslänge und -heck, Setztiefe und Gesamtlänge prüfen" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Es gibt keine Pulver zum Verwenden. Wählen Sie sie auf der Registerkarte „Über Pulverdaten“ aus." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Mindestens ein Ziel setzen: Druck, Geschwindigkeit, BT oder BLT, jeweils mit min und max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Konfiguration öffnen…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Zu entwickelnde Pulver" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Druck (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} von {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Bereich" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="umgesetzt ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="umgesetzt ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Sortieren nach" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="Wirkungsgrad ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="Wirkungsgrad ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="Druck ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="Druck ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="Geschwindigkeit ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="nur eigene" edited="false" />
  <constant name="GMP_Synth.kStart" value="Synthese starten…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Über Pulverdaten" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Pulverbestand" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Syntheseergebnisse" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Über Schussentwicklung" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Ziel" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrische Pulversuche" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Toleranz (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Pulver, die verwendet werden" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Geschwindigkeit (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="An der Mündung umgesetzt, min. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Geschosslaufzeit ab 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Ein: In Kolbes Modell wird das Molekülvolumen des Treibgases über das Noble-Abel-Kovolumen berücksichtigt, 0,92 cm³/g. Aus: ideales Gas, das verbrannte Pulver behält das Eigenvolumen seiner Körner, dasselbe Gasgesetz wie Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Wie viel vom Wärmeverlust an den Lauf, nach Kolbes Wärmeverlustgleichung, das Modell verwendet: 100 %25 ist der Standard, 0 %25 lässt den Wärmeverlust weg" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Symbolleistengruppe verschieben: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Ziehen, um diese Gruppe der Symbolleiste zu verschieben. Ansicht ▸ Fenster verschieben abwählen, um die Positionen zu sperren." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Neue Sprache hinzufügen" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Groß-/Kleinschreibung beachten" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Übersetzung korrekt" edited="false" />

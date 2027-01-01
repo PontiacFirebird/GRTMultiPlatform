@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="Symboler og _forkortelser…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Gordon's Reloading _Tools model" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="M_onoikoner" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Flyt vinduer" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Ny" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Ny fane" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Ny_t vindue…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Markér alle" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="_Beregn skudgrupper" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Vis kalibermålblad" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Vis filplacering" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Vis filen i dens mappe" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="_Vis projekt på disken…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Størrelse _på tekst og værktøjslinje…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Dette vindue hjælper dig kun med at skelne mellem de almindelige kuglekonstruktioner og materialer." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Info - Projektilets konstruktion og materiale" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Standard:Almindelig kappekugle med normal vægtykkelse og blykerne;0:icn_bullet_type_jacketed_b:Standard:Almindelig delvist kappeklædt kugle med normal vægtykkelse og blykerne;2:icn_bullet_type_thickwall:Kraftig kappe:Kappekugle med kraftig kappe;2:icn_bullet_type_multicore:Flerkerne:Kappekugle med flere blykerner og kappeklædt bro;1:icn_bullet_type_lead_a:Massiv blød bly:Massiv kugle af **blødt bly**;0:icn_bullet_type_lead_b:Massiv bly - belagt:Massiv blykugle med elektrolytisk metalbelægning;0:icn_bullet_type_lead_c:Massiv bly - coated:Massiv blykugle med polymerbelægning;2:icn_bullet_type_solid_brass_a:Massiv messing:Massiv messingkugle;2:icn_bullet_type_solid_brass_b:Massiv messing - spændingsaflastning:Massiv messingkugle med spændingsaflastende riller.;3:icn_bullet_type_solid_brass_c:Massiv messing - styrebånd:Massiv messingkugle med tynde styrebånd (lav friktion), dvs. kuglens krop har feltdiameter (løbsdiameter), og styrebåndene har trækdiameter.&#10;**OBS!&#10;Projektiler med aflastningsriller er IKKE projektiler med styrebånd!**;4:icn_bullet_type_solid_copper_a:Massiv kobber:Massiv kobberkugle;4:icn_bullet_type_solid_copper_b:Massiv kobber - spændingsaflastning:Massiv kobberkugle med spændingsaflastende riller.;5:icn_bullet_type_solid_copper_c:Massiv kobber - styrebånd:Massiv kobberkugle med tynde styrebånd (lav friktion), dvs. kuglens krop har feltdiameter (løbsdiameter), og styrebåndene har trækdiameter.&#10;**OBS!&#10;Projektiler med aflastningsriller er IKKE projektiler med styrebånd!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Træk til værktøjslinjen eller til Inspektørens oprindelige plads under fanerne. Fjern markeringen i Vis ▸ Flyt vinduer for at låse placeringen." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Træk for at ændre Inspektørens størrelse" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Slip Inspektøren her for at sætte den tilbage under fanerne" edited="false" />
  <constant name="GMP_Keys.kAction" value="Handling" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Cellen nedenfor" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Næste celle" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Kun denne fane" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Ladningerne beregnes med Gordon's Reloading Tools model. Klik for at skifte." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Ladningerne beregnes med Kolbe-modellen. Klik for at skifte." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Træk til kanten af et andet panel for at flytte det. Fjern markeringen i Vis ▸ Flyt vinduer for at låse placeringerne." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64-afkod" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64-kod" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex-afkod" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Gem gruppebilledet som…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuel visning &amp; zoom (beskåret) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuel zoom ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Føj til skududvikling" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Alle krudtsorter" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Kugleledetid (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT er ikke gyldig: starttrykket er over 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Løbstid (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Ladning" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="Der opstod XML-fejl under indlæsning af filen:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Fortsæt" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Database" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Slet post" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Resultatdiagram" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Gem resultatlisten som _HTML…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Kassér resultater, hvor trykket er" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Kassér resultater, hvor hastigheden er" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Kassér resultater, hvor andelen afbrændt krudt er" edited="false" />
- <constant name="GMP_Synth.kFind" value="Find" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="klar ({0} krudtsorter)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="færdig: {0} fundet, {1} kasseret" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Tilføj til beholdning" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Denne beholdning er tom. Tilføj krudt på fanen &quot;Krudtbeholdning&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Ikke fundet i databaserne: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Beholdningens navn" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Der findes allerede en beholdning med navnet &quot;{0}&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="F_jern fra beholdning" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="ugyldig" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Live-diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Værdi for ladningens krudt" edited="false" />
  <constant name="GMP_Synth.kLv" value="Fyldningsgrad (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Producenter i søgningen: {0} af {1}, som afkrydset i Krudtdatabasens Producent-filter." edited="false" />
  <constant name="GMP_Synth.kMany" value="Obs, der er valgt over {0} poster. Behandlingen kan tage meget lang tid." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Manuelt: brug alt krudt i min beholdning" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Søg efter lignende krudtsorter" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Min krudtbeholdning" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Kammervolumenet er ugyldigt (beregnes automatisk); kontrollér hylstervolumen og hylsterlængde, kuglelængde og hale, isætningsdybde og patronlængde" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Der er intet krudt at bruge. Vælg det på fanen &quot;Via krudtdata&quot;." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Angiv mindst ét mål: tryk, hastighed, BT eller BLT, med både min og max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="Åbn _konfiguration…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Krudtsorter, der skal udvikles" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Tryk (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} af {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Område" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="afbrændt ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="afbrændt ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Sortér efter" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="virkningsgrad ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="virkningsgrad ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="tryk ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="tryk ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="hastighed ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="kun mine egne" edited="false" />
  <constant name="GMP_Synth.kStart" value="Start syntese…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Via krudtdata" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Krudtbeholdning" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Syntesens resultater" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Via skududvikling" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Mål" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrisk krudtsøgning" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Tolerance (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Krudtsorter, der bliver brugt" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Hastighed (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Afbrændt ved mundingen, min. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Kugleledetid fra 10%25 Pmax (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Til: i Kolbes model medregnes drivgassens molekylære volumen ved hjælp af Noble-Abel-kovolumen, 0,92 cm³/g. Fra: ideal gas, det forbrændte krudt beholder kornenes eget rumfang, samme gaslov som Gordon's Reloading Tool." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Hvor meget af varmetabet til løbet, fra Kolbes varmetabsligning, modellen bruger: 100 %25 er standard, 0 %25 udelader varmetabet" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKT" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Flyt værktøjslinjesektion: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Træk for at flytte denne sektion af værktøjslinjen. Fjern markeringen i Vis ▸ Flyt vinduer for at låse placeringerne." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Tilføj nyt sprog" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Forskel på store og små bogstaver" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Oversættelsen er korrekt" edited="false" />

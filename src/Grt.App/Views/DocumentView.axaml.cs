@@ -24,10 +24,12 @@ public partial class DocumentView : UserControl
             ((TopLevel.GetTopLevel(this) as MainWindow)?.DataContext as MainWindowViewModel)?.ExportDrawingCommand.Execute(null);
         AddHandler(PointerMovedEvent, OnPointerMovedTunnel, RoutingStrategies.Tunnel, handledEventsToo: true);
         InfoBar.PropertyChanged += (_, e) => { if (e.Property == IsVisibleProperty && !InfoBar.IsVisible) ClearInfo(); };
-        DetachedFromVisualTree += (_, _) => ClearInfo();
+        DetachedFromVisualTree += (_, _) => { ClearInfo(); CancelMove(); };
         // the tab's view stays while another tab is shown (DocumentHost): its line is blank when it comes back
-        PropertyChanged += (_, e) => { if (e.Property == IsVisibleProperty && !IsVisible) ClearInfo(); };
+        PropertyChanged += (_, e) => { if (e.Property == IsVisibleProperty && !IsVisible) { ClearInfo(); CancelMove(); } };
+        AddHandler(KeyDownEvent, OnMoveKey, RoutingStrategies.Tunnel);
         AddHandler(Thumb.DragCompletedEvent, OnSplitDragged);
+        InitializeMoving();
         ApplyPanels(Panels.ExpertLayout, PaneSplits.Default);
     }
 
@@ -88,6 +90,11 @@ public partial class DocumentView : UserControl
             return;
         }
         if (e.Source is not GridSplitter) return;
+        if (_customGrid is not null)
+        {
+            KeepCustomSizes(s);
+            return;
+        }
         double[] cols = [s.Compact, s.Left, s.Middle, s.Results];
         Control[] panels = [CompactGrid, LeftColumn, MiddleColumn, ResultsColumn];
         var shown = Enumerable.Range(0, 4).Where(i => panels[i].IsVisible).ToArray();
@@ -127,6 +134,12 @@ public partial class DocumentView : UserControl
         LeftGrid.ValueWidth = sizes.CaliberValue * gui;
         ProjectileGrid.ValueWidth = sizes.ProjectileValue * gui;
         PropellantGrid.ValueWidth = sizes.PropellantValue * gui;
+        RestoreOriginalPanels();
+        if (sizes.Arrangement is { } arrangement)
+        {
+            ApplyCustomPanels(shown, sizes, arrangement, gui);
+            return;
+        }
         bool caliber = shown.HasFlag(Panels.Caliber), drawing = shown.HasFlag(Panels.Drawing);
         bool projectile = shown.HasFlag(Panels.Projectile), propellant = shown.HasFlag(Panels.Propellant);
         Stack(LeftColumn, LeftGrid, LeftSplit, DrawingPane, caliber, drawing, sizes.LeftTop, sizes.LeftBottom);
@@ -172,8 +185,8 @@ public partial class DocumentView : UserControl
     /// sideways (PanelScroll) instead of cutting the results off.</summary>
     void FitPanels()
     {
-        var room = PanelScroll.Bounds.Width - PanelGrid.Margin.Left - PanelGrid.Margin.Right;
-        if (room > 0) PanelGrid.Width = Math.Max(room, _panelsMinWidth);
+        var room = PanelScroll.Bounds.Width - PanelSurface.Margin.Left - PanelSurface.Margin.Right;
+        if (room > 0) PanelSurface.Width = Math.Max(room, _panelsMinWidth);
     }
 
     /// <summary>Two panels over each other in one column; one alone takes the column's height.</summary>

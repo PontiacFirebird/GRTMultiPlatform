@@ -9,6 +9,11 @@ Run it on the Mac, because the `.app` needs `codesign` and `ditto`. The file of 
 shipped: Charlie's database ships as the `Database` folder beside the program (`bundled-database/`, `fetch-database.sh`). The zips land in `dist/grtmultiplatform/<version>/`.
 The version is `<Version>` in `src/Grt.App/Grt.App.csproj`.
 
+The **Build fork zips** GitHub Actions workflow runs `build-fork-zips.py` on pushes and pull requests.
+It publishes a latest release on default-branch pushes or manual runs when the version has no release yet.
+Its notes contain the full commit messages since the latest release. Fork zips omit the database and plugins,
+and their macOS binaries are not `.app` bundles.
+
 Each zip contains one `GRTMultiPlatform/` folder:
 - the app: `GRTMultiPlatform.exe` (Windows), `GRTMultiPlatform` (Linux), or `GRTMultiPlatform.app` (macOS,
   ad-hoc signed);

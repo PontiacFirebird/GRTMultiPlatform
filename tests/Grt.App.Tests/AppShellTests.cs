@@ -29,13 +29,25 @@ public sealed class AppShellTests
     public void Defaults_AreGmps()
     {
         var shell = new AppShell(new FakeHost());
-        Assert.True(shell.Dimensioning && shell.ValuesTable && shell.PropellantGraph && shell.Inspector && shell.ExpertMode);
+        Assert.True(shell.Dimensioning && shell.ValuesTable && shell.PropellantGraph && shell.Inspector && shell.ShowFileLocation && shell.ExpertMode);
         Assert.False(shell.Effect3D || shell.Glow || shell.MonoIcons || shell.Bnp1Model || shell.CompareGrt);
         Assert.Equal(1, shell.Bnp1HeatLoss);
         Assert.True(shell.Bnp1Covolume);
         Assert.Equal(ChartAxis.Travel, shell.DiagramMode);
         Assert.Equal(Panels.ExpertLayout, shell.ShownPanels);
         Assert.Equal(PaneSplits.Default, shell.ShownSplits);
+        Assert.Equal(AppShell.DefaultInspectorToolbarWidth, shell.InspectorToolbarWidth);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    [InlineData(double.PositiveInfinity)]
+    public void Load_InvalidInspectorWidth_UsesDefault(double width)
+    {
+        var shell = new AppShell(new FakeHost());
+        shell.Load(LastOpen.None with { InspectorToolbarWidth = width });
+        Assert.Equal(AppShell.DefaultInspectorToolbarWidth, shell.InspectorToolbarWidth);
     }
 
     [Fact]
@@ -46,7 +58,7 @@ public sealed class AppShellTests
             ExpertPanels: (int)Panels.CompactLayout, CompactPanels: (int)Panels.ExpertLayout, Effect3D: true, Glow: true,
             DrawingActive: 1, LadderDescending: true, ExpertSplits: PaneSplits.Default with { Left = 30 },
             CompactSplits: PaneSplits.Default with { Compact = 50 }, TraceHermite: true, TraceCalibrate: true,
-            Bnp1Model: true, CompareGrt: true, Inspector: false, Bnp1HeatLoss: 0.5, Bnp1Covolume: false, VerifyNotice: false);
+            Bnp1Model: true, CompareGrt: true, Inspector: false, Bnp1HeatLoss: 0.5, Bnp1Covolume: false, VerifyNotice: false, ShowFileLocation: false, InspectorToolbarPosition: 3);
         var shell = new AppShell(new FakeHost());
         shell.Load(session);
         // The model and Compare are not kept, every start is Gordon's model alone
@@ -59,6 +71,7 @@ public sealed class AppShellTests
         var saved = new AppShell(new FakeHost()).Save(LastOpen.None);
         Assert.Null(saved.Effect3D);
         Assert.Null(saved.Inspector);
+        Assert.Null(saved.ShowFileLocation);
         Assert.Null(saved.VerifyNotice);
         Assert.Null(saved.Bnp1HeatLoss);
         Assert.Null(saved.Bnp1Covolume);

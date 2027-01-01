@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="_Symbolit ja lyhenteet…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Oh_jelman Gordon's Reloading Tool malli" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="_Yksivärikuvakkeet" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="Siirrä ikkunoita" edited="false" />
  <constant name="GMP_Cmd.kNew" value="_Uusi" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="_Uusi välilehti" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="Uusi _ikkuna…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="_Valitse kaikki" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="Laske _osumaryhmät" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="_Näytä kaliiperin tietolehti" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="Näytä tiedoston sijainti" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="_Näytä tiedosto kansiossaan" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="Nä_ytä projekti levyllä…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="Tekstin _ja työkalupalkin koko…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="Tämä ikkuna vain auttaa erottamaan yleiset luotirakenteet ja -materiaalit toisistaan." edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="Tiedot - Luodin rakenne ja materiaali" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:Vakio:Tavallinen kuoriluoti, normaali seinämäpaksuus, lyijyydin;0:icn_bullet_type_jacketed_b:Vakio:Tavallinen osittain kuorellinen luoti, normaali seinämäpaksuus, lyijyydin;2:icn_bullet_type_thickwall:Vahva kuori:Kuoriluoti vahvalla kuorella;2:icn_bullet_type_multicore:Monituminen:Kuoriluoti, jossa useita lyijytumia ja kuorellinen silta;1:icn_bullet_type_lead_a:Umpinainen pehmeä lyijy:Umpinainen **pehmeä lyijy** -luoti;0:icn_bullet_type_lead_b:Umpinainen lyijy - pinnoitettu:Umpinainen lyijyluoti sähkökemiallisella metallipinnoitteella;0:icn_bullet_type_lead_c:Umpinainen lyijy - päällystetty:Umpinainen lyijyluoti polymeeripäällysteellä;2:icn_bullet_type_solid_brass_a:Umpinainen messinki:Umpinainen messinkiluoti;2:icn_bullet_type_solid_brass_b:Umpinainen messinki - jännitysurat:Umpinainen messinkiluoti jännityksenpoistourilla.;3:icn_bullet_type_solid_brass_c:Umpinainen messinki - ohjausvyöt:Umpinainen messinkiluoti ohuilla ohjausvöillä (pieni kitka), eli luodin rungolla on kenttien (porauksen) halkaisija ja ohjausvöillä vakojen halkaisija.&#10;**HUOMIO!&#10;Luodit, joissa on helpotusurat, EIVÄT ole ohjausvyöluoteja!**;4:icn_bullet_type_solid_copper_a:Umpinainen kupari:Umpinainen kupariluoti;4:icn_bullet_type_solid_copper_b:Umpinainen kupari - jännitysurat:Umpinainen kupariluoti jännityksenpoistourilla.;5:icn_bullet_type_solid_copper_c:Umpinainen kupari - ohjausvyöt:Umpinainen kupariluoti ohuilla ohjausvöillä (pieni kitka), eli luodin rungolla on kenttien (porauksen) halkaisija ja ohjausvöillä vakojen halkaisija.&#10;**HUOMIO!&#10;Luodit, joissa on helpotusurat, EIVÄT ole ohjausvyöluoteja!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="Vedä työkaluriville tai Tarkastimen alkuperäiseen paikkaan välilehtien alle. Lukitse sijainti poistamalla valinta Näytä ▸ Siirrä ikkunoita." edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="Muuta Tarkastimen kokoa vetämällä" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="Palauta Tarkastin välilehtien alle pudottamalla se tähän" edited="false" />
  <constant name="GMP_Keys.kAction" value="Toiminto" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="Alempi solu" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="Seuraava solu" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="Vain tätä välilehteä" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="Lataukset lasketaan Gordon's Reloading Toolin mallilla. Vaihda napsauttamalla." edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="Lataukset lasketaan Kolbe-mallilla. Vaihda napsauttamalla." edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="Siirrä vetämällä toisen paneelin reunaan. Lukitse sijainnit poistamalla valinta Näytä ▸ Siirrä ikkunoita." edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64-purku" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64-koodaus" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="Hex-purku" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="Tallenna ryhmän kuva nimellä…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="nykyinen näkymä &amp; zoomaus (rajattu) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="nykyinen zoomaus ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="Lisää laukauskehitykseen" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="Kaikki ruudit" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Luodin siirtymäaika (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT ei ole kelvollinen: alkupaine on yli 10%25 Pmax" edited="false" />
  <constant name="GMP_Synth.kBt" value="Piippuaika (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="Panos" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="XML-virheitä tiedostoa ladattaessa:&#10;&quot;{0}&quot;.&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="Jatka" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="Tietokanta" edited="false" />
  <constant name="GMP_Synth.kDelete" value="_Poista kohde" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="Tuloskaavio" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="Tallenna tulosluettelo HTML-_muodossa…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="Hylkää tulokset, joissa paine on" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="Hylkää tulokset, joissa nopeus on" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="Hylkää tulokset, joissa palanut ruuti on" edited="false" />
- <constant name="GMP_Synth.kFind" value="Etsi" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="valmis ({0} ruutia)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="valmis: {0} löytyi, {1} hylättiin" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="_Lisää varastoon" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="Tämä varasto on tyhjä. Lisää ruuteja välilehdellä &quot;Ruutivarasto&quot;." edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="Ei löytynyt tietokannoista: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="Varaston nimi" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="Varasto nimeltä &quot;{0}&quot; on jo olemassa." edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="_Poista varastosta" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="virheellinen" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="Reaaliaikainen kaavio" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Latauksen ruudin arvo" edited="false" />
  <constant name="GMP_Synth.kLv" value="Täyttösuhde (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="Haetut valmistajat: {0}/{1}, Ruutitietokannan Valmistaja-suodattimessa valittujen mukaan." edited="false" />
  <constant name="GMP_Synth.kMany" value="Huomio, valittuna on yli {0} kohdetta. Käsittely voi kestää hyvin kauan." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks." edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="Käsin: käytä kaikkia varastoni ruuteja" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="Hae samankaltaisia ruuteja" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="Oma ruutivarastoni" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="Pesän tilavuus on virheellinen (lasketaan automaattisesti); tarkista hylsyn tilavuus ja pituus, luodin pituus ja takaosa, luotisyvyys sekä kokonaispituus" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="Käytettäviä ruuteja ei ole. Valitse ne välilehdellä &quot;Ruutitietojen kautta&quot;." edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="Aseta vähintään yksi tavoite: paine, nopeus, BT tai BLT, sekä min että max." edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="_Avaa kokoonpano…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="Kehitettävät ruudit" edited="false" />
  <constant name="GMP_Synth.kPressure" value="Paine (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} / {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="Alue" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="palanut ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="palanut ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="Lajittele" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="hyötysuhde ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="hyötysuhde ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="paine ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="paine ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="nopeus ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="vain omat" edited="false" />
  <constant name="GMP_Synth.kStart" value="Aloita synteesi…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="Ruutitietojen kautta" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="Ruutivarasto" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="Synteesin tulokset" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="Laukauskehityksen kautta" edited="false" />
  <constant name="GMP_Synth.kTarget" value="Tavoite" edited="false" />
  <constant name="GMP_Synth.kTitle" value="Parametrinen ruutihaku" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="Toleranssi (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="Käytettävät ruudit" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="Nopeus (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="Palanut suulla, väh. (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="Luodin etenemisaika 10%25 Pmax:sta (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="Päällä: Kolben mallissa ponnekaasun molekyylitilavuus otetaan huomioon Noble-Abelin kovoluumilla, 0,92 cm³/g. Pois: ihannekaasu, palanut ruuti säilyttää jyviensä oman tilavuuden, sama kaasulaki kuin Gordon's Reloading Toolissa." edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="Kuinka suuren osan piippuun kohdistuvasta lämpöhäviöstä, Kolben lämpöhäviöyhtälön mukaan, malli käyttää: 100 %25 on oletus, 0 %25 jättää lämpöhäviön pois" edited="false" />
  <constant name="GMP_Title.kProject" value="PROJEKTI" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="Siirrä työkalurivin osio: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="Siirrä tätä työkalurivin osiota vetämällä. Lukitse sijainnit poistamalla valinta Näytä ▸ Siirrä ikkunoita." edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="Lisää uusi kieli" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="Isot ja pienet kirjaimet erotetaan" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="Käännös oikein" edited="false" />

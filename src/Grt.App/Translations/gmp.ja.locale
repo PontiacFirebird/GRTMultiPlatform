@@ -738,6 +738,7 @@
  <constant name="GMP_Cmd.kLegend" value="記号と略語(_S)…" edited="false" />
  <constant name="GMP_Cmd.kModelGordons" value="Gordon's Reloading Tool のモデル(_F)" edited="false" />
  <constant name="GMP_Cmd.kMonoIcons" value="モノクロアイコン(_N)" edited="false" />
+ <constant name="GMP_Cmd.kMoveWindows" value="ウィンドウの移動" edited="false" />
  <constant name="GMP_Cmd.kNew" value="新規作成(_N)" edited="false" />
  <constant name="GMP_Cmd.kNewTab" value="新しいタブ(_N)" edited="false" />
  <constant name="GMP_Cmd.kNewWindow" value="新しいウィンドウ(_W)…" edited="false" />
@@ -772,6 +773,7 @@
  <constant name="GMP_Cmd.kSelectAll" value="すべて選択(_S)" edited="false" />
  <constant name="GMP_Cmd.kShotGroups" value="着弾群の計算(_S)" edited="false" />
  <constant name="GMP_Cmd.kShowDatasheet" value="口径データシートを表示(_B)" edited="false" />
+ <constant name="GMP_Cmd.kShowFileLocation" value="ファイルの場所を表示" edited="false" />
  <constant name="GMP_Cmd.kShowFileOnDisk" value="ファイルをフォルダーで表示(_S)" edited="false" />
  <constant name="GMP_Cmd.kShowProjectOnDisk" value="プロジェクトをディスク上で表示(_D)…" edited="false" />
  <constant name="GMP_Cmd.kTextSize" value="テキストとツールバーのサイズ(_O)…" edited="false" />
@@ -1232,6 +1234,9 @@
  <constant name="GMP_InfoMaterial.kDescr" value="このウィンドウは、一般的な弾頭の設計と材質を見分けるためのものです。" edited="false" />
  <constant name="GMP_InfoMaterial.kTitle" value="情報 - 弾頭の構造と材質" edited="false" />
  <constant name="GMP_InfoMaterial.kTypes" value="0:icn_bullet_type_jacketed_a:標準:通常の肉厚のジャケットに鉛コアを入れた一般的なジャケット弾頭;0:icn_bullet_type_jacketed_b:標準:通常の肉厚のジャケットに鉛コアを入れた一般的なセミジャケット弾頭;2:icn_bullet_type_thickwall:厚肉ジャケット:厚いジャケットのジャケット弾頭;2:icn_bullet_type_multicore:マルチコア:複数の鉛コアとジャケット製の隔壁を持つジャケット弾頭;1:icn_bullet_type_lead_a:ソリッド軟鉛:ソリッドの**軟鉛**弾頭;0:icn_bullet_type_lead_b:ソリッド鉛 - メッキ:電解金属被膜を施したソリッド鉛弾頭;0:icn_bullet_type_lead_c:ソリッド鉛 - コーティング:ポリマーコーティングを施したソリッド鉛弾頭;2:icn_bullet_type_solid_brass_a:ソリッド真鍮:ソリッド真鍮弾頭;2:icn_bullet_type_solid_brass_b:ソリッド真鍮 - 応力緩和:応力緩和溝のあるソリッド真鍮弾頭。;3:icn_bullet_type_solid_brass_c:ソリッド真鍮 - 駆動帯:細い駆動帯 (低摩擦) を持つソリッド真鍮弾頭。つまり、弾頭本体の径がランド (ボア) 径で、駆動帯の径がグルーブ径です。&#10;**注意!&#10;応力緩和溝のある弾頭は駆動帯弾頭ではありません!**;4:icn_bullet_type_solid_copper_a:ソリッド銅:ソリッド銅弾頭;4:icn_bullet_type_solid_copper_b:ソリッド銅 - 応力緩和:応力緩和溝のあるソリッド銅弾頭。;5:icn_bullet_type_solid_copper_c:ソリッド銅 - 駆動帯:細い駆動帯 (低摩擦) を持つソリッド銅弾頭。つまり、弾頭本体の径がランド (ボア) 径で、駆動帯の径がグルーブ径です。&#10;**注意!&#10;応力緩和溝のある弾頭は駆動帯弾頭ではありません!**;" edited="false" />
+ <constant name="GMP_InspectorMove.kTip" value="ツールバー、またはタブの下にあるインスペクターの元の位置にドラッグします。表示 ▸ ウィンドウの移動 のチェックを外すと位置が固定されます。" edited="false" />
+ <constant name="GMP_InspectorResize.kTip" value="ドラッグしてインスペクターのサイズを変更" edited="false" />
+ <constant name="GMP_InspectorReturn.kTarget" value="ここにドロップするとインスペクターがタブの下に戻ります" edited="false" />
  <constant name="GMP_Keys.kAction" value="操作" edited="false" />
  <constant name="GMP_Keys.kCellBelow" value="下のセル" edited="false" />
  <constant name="GMP_Keys.kCellNext" value="次のセル" edited="false" />
@@ -1436,6 +1441,7 @@
  <constant name="GMP_Model.kThisTab" value="このタブのみ" edited="false" />
  <constant name="GMP_Model.kTipGordons" value="ロードは Gordon's Reloading Tool のモデルで計算されます。クリックで変更します。" edited="false" />
  <constant name="GMP_Model.kTipKolbe" value="ロードは Kolbe モデルで計算されます。クリックで変更します。" edited="false" />
+ <constant name="GMP_MoveWindows.kTip" value="別のパネルの端にドラッグして移動します。表示 ▸ ウィンドウの移動 のチェックを外すと位置が固定されます。" edited="false" />
  <constant name="GMP_Note.kBase64Decode" value="Base64 デコード" edited="false" />
  <constant name="GMP_Note.kBase64Encode" value="Base64 エンコード" edited="false" />
  <constant name="GMP_Note.kHexDecode" value="16 進デコード" edited="false" />
@@ -1807,7 +1813,7 @@
  <constant name="GMP_SgTab.kSavePicture" value="着弾群の画像に名前を付けて保存…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="現在の表示 &amp; ズーム (切り抜き) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="現在のズーム ({0}%25)" edited="false" />
- <constant name="GMP_Synth.kAdd" value="発射の開発に追加" edited="false" />
+ <constant name="GMP_Synth.kAllPowders" value="すべての火薬" edited="false" />
  <constant name="GMP_Synth.kBlt" value="弾頭リードタイム (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT が無効です: 初期圧力が 10%25 Pmax を超えています" edited="false" />
  <constant name="GMP_Synth.kBt" value="バレルタイム (BT)" edited="false" />
@@ -1821,6 +1827,7 @@
  <constant name="GMP_Synth.kCharge" value="装薬量" edited="false" />
  <constant name="GMP_Synth.kConfigError" value="ファイルの読み込み中に XML エラーが発生しました:&#10;「{0}」。&#10;&#10;{1}" edited="false" />
  <constant name="GMP_Synth.kContinue" value="続行" edited="false" />
+ <constant name="GMP_Synth.kDatabase" value="データベース" edited="false" />
  <constant name="GMP_Synth.kDelete" value="エントリを削除(_D)" edited="false" />
  <constant name="GMP_Synth.kDiagramName" value="結果の図" edited="false" />
  <constant name="GMP_Synth.kExportHtml" value="結果リストを HTML として保存(_H)…" edited="false" />
@@ -1837,21 +1844,27 @@
  <constant name="GMP_Synth.kFilterP" value="圧力が次の値の結果を除外" edited="false" />
  <constant name="GMP_Synth.kFilterV" value="速度が次の値の結果を除外" edited="false" />
  <constant name="GMP_Synth.kFilterZ" value="燃焼した火薬が次の値の結果を除外" edited="false" />
- <constant name="GMP_Synth.kFind" value="検索" edited="false" />
- <constant name="GMP_Synth.kFindStatus" value="準備完了 (火薬 {0} 種)" edited="false" />
  <constant name="GMP_Synth.kFinished" value="完了: {0} 件見つかり、{1} 件破棄されました" edited="false" />
+ <constant name="GMP_Synth.kInvAdd" value="在庫に追加(_A)" edited="false" />
+ <constant name="GMP_Synth.kInvEmpty" value="この在庫は空です。「火薬の在庫」タブで火薬を追加してください。" edited="false" />
+ <constant name="GMP_Synth.kInvMissing" value="データベースに見つかりません: {0}" edited="false" />
+ <constant name="GMP_Synth.kInvName" value="在庫の名前" edited="false" />
+ <constant name="GMP_Synth.kInvNameTaken" value="「{0}」という名前の在庫は既にあります。" edited="false" />
+ <constant name="GMP_Synth.kInvRemove" value="在庫から削除(_R)" edited="false" />
  <constant name="GMP_Synth.kInvalid" value="無効" edited="false" />
  <constant name="GMP_Synth.kLiveDiagram" value="ライブダイアグラム" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="ロードの火薬の値" edited="false" />
  <constant name="GMP_Synth.kLv" value="装填率 (%25)" edited="false" />
- <constant name="GMP_Synth.kMakersFiltered" value="検索するメーカー: {1} 社中 {0} 社 (火薬データベースのメーカーフィルターでチェックしたもの)。" edited="false" />
  <constant name="GMP_Synth.kMany" value="注意: {0} 件を超える項目が選択されています。処理に非常に時間がかかる場合があります。" edited="false" />
  <constant name="GMP_Synth.kMax" value="最大" edited="false" />
  <constant name="GMP_Synth.kMin" value="最小" edited="false" />
+ <constant name="GMP_Synth.kModeManual" value="手動: 在庫のすべての火薬を使用" edited="false" />
+ <constant name="GMP_Synth.kModeSearch" value="類似の火薬を検索" edited="false" />
+ <constant name="GMP_Synth.kMyInventory" value="自分の火薬の在庫" edited="false" />
  <constant name="GMP_Synth.kNoCaseVolume" value="薬室容積が無効です (自動計算); ケース容積と長さ、弾頭長と後部、シーティング深さ、全長を確認してください" edited="false" />
+ <constant name="GMP_Synth.kNoPowders" value="使用する火薬がありません。「火薬データから」タブで選んでください。" edited="false" />
  <constant name="GMP_Synth.kNoTarget" value="目標を少なくとも 1 つ設定してください: 圧力、速度、BT、または BLT。min と max の両方が必要です。" edited="false" />
  <constant name="GMP_Synth.kOpenConfig" value="構成を開く(_O)…" edited="false" />
- <constant name="GMP_Synth.kPowders" value="開発する火薬" edited="false" />
  <constant name="GMP_Synth.kPressure" value="圧力 (Pmax)" edited="false" />
  <constant name="GMP_Synth.kProgress" value="{0} / {1}: {2}" edited="false" />
  <constant name="GMP_Synth.kRange" value="範囲" edited="false" />
@@ -1871,7 +1884,11 @@
  <constant name="GMP_Synth.kSortBltUp" value="BLT ▲" edited="false" />
  <constant name="GMP_Synth.kSortBtDown" value="BT ▼" edited="false" />
  <constant name="GMP_Synth.kSortBtUp" value="BT ▲" edited="false" />
+ <constant name="GMP_Synth.kSortBurntDown" value="燃焼 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortBurntUp" value="燃焼 ▲" edited="false" />
  <constant name="GMP_Synth.kSortBy" value="並べ替え" edited="false" />
+ <constant name="GMP_Synth.kSortEffDown" value="効率 ▼" edited="false" />
+ <constant name="GMP_Synth.kSortEffUp" value="効率 ▲" edited="false" />
  <constant name="GMP_Synth.kSortPDown" value="圧力 ▼" edited="false" />
  <constant name="GMP_Synth.kSortPUp" value="圧力 ▲" edited="false" />
  <constant name="GMP_Synth.kSortVDown" value="速度 ▼" edited="false" />
@@ -1882,11 +1899,13 @@
  <constant name="GMP_Synth.kSourceUser" value="自分のもののみ" edited="false" />
  <constant name="GMP_Synth.kStart" value="合成を開始…" edited="false" />
  <constant name="GMP_Synth.kTabData" value="火薬データから" edited="false" />
+ <constant name="GMP_Synth.kTabInventory" value="火薬の在庫" edited="false" />
  <constant name="GMP_Synth.kTabResults" value="合成結果" edited="false" />
  <constant name="GMP_Synth.kTabShot" value="発射の開発から" edited="false" />
  <constant name="GMP_Synth.kTarget" value="目標" edited="false" />
  <constant name="GMP_Synth.kTitle" value="パラメトリック火薬検索" edited="false" />
  <constant name="GMP_Synth.kTolerance" value="許容差 (‰)" edited="false" />
+ <constant name="GMP_Synth.kUsed" value="使用される火薬" edited="false" />
  <constant name="GMP_Synth.kVelocity" value="速度 (v0)" edited="false" />
  <constant name="GMP_Synth.kZ" value="銃口での燃焼率、最小 (%25)" edited="false" />
  <constant name="GMP_SynthRep.kBlt" value="10%25 Pmax からの弾頭リードタイム (BLT)" edited="false" />
@@ -1939,6 +1958,8 @@
  <constant name="GMP_Tip.kBnp1Covolume" value="オン: Kolbe のモデルでは、発射薬ガスの分子体積を Noble-Abel のコボリューム 0.92 cm³/g で考慮します。オフ: 理想気体で、燃えた火薬は粒そのものの体積を保ちます。Gordon's Reloading Tool と同じ気体の法則です。" edited="false" />
  <constant name="GMP_Tip.kBnp1HeatLoss" value="モデルが使う、Kolbe の熱損失式による銃身への熱損失の割合: 100%25 が既定値、0%25 は熱損失なし" edited="false" />
  <constant name="GMP_Title.kProject" value="プロジェクト" edited="false" />
+ <constant name="GMP_ToolbarGroup.kName" value="ツールバーのセクションを移動: {0}" edited="false" />
+ <constant name="GMP_ToolbarGroup.kTip" value="ドラッグしてツールバーのこのセクションを移動します。表示 ▸ ウィンドウの移動 のチェックを外すと位置が固定されます。" edited="false" />
  <constant name="GMP_Tr.kAddLanguage" value="新しい言語を追加" edited="false" />
  <constant name="GMP_Tr.kCaseSensitive" value="大文字と小文字を区別する" edited="false" />
  <constant name="GMP_Tr.kConfirm" value="翻訳は正しい" edited="false" />

@@ -150,7 +150,7 @@ public sealed partial class AccessKeyTests
             {
                 var t = text(key);
                 if (Strings.AccessKey(t) is { } letter) keyed.Add((key, letter));
-                else if (scope.Every) problems.Add($"{scope.Name}: {key} \"{t}\" has no Alt letter");
+                else if (scope.Every && key is not ("Cmd_MoveWindows" or "Cmd_ShowFileLocation")) problems.Add($"{scope.Name}: {key} \"{t}\" has no Alt letter");
                 if (IsCjk(code) && Strings.AccessKeyAt(t) is var at and >= 0 && !(at > 0 && t[at - 1] == '(' && t.IndexOf(')', at) == at + 2))
                     problems.Add($"{scope.Name}: {key} \"{t}\" is not written \"…(_X)\"");
             }
@@ -163,6 +163,9 @@ public sealed partial class AccessKeyTests
         }
         Assert.True(problems.Count == 0, $"{code}: {problems.Count} problems:\n" + string.Join("\n", problems.Distinct()));
     }
+
+    [Theory, MemberData(nameof(Languages))]
+    public void MoveWindows_HasNoAccessKey(string code) => Assert.Null(Strings.AccessKey(TextsOf(code)("Cmd_MoveWindows")));
 
     /// <summary>The scopes are what the menus are: the main window's menus and their sub-menus, the Gun DB window's,
     /// the measurement tab's row menu and the common buttons are all among them.</summary>
