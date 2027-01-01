@@ -959,7 +959,7 @@
  "GMP_Info.kprojectile_gpressure": "The initial gas pressure (ps) is what it takes to get the bullet moving. It mainly depends on the primer, how hard the bullet is to pull from the case, and how hard it is pressed into the rifling.",
  "GMP_Info.kprojectile_gtailh": "For a bullet with a shaped tail (outer or inner), enter the distance from the bullet base to where the cone starts (outer tail), or the depth of the hollow (inner tail).",
  "GMP_Info.kprojectile_mp": "The bullet mass is everything the barrel has to accelerate, including extras such as a sabot or wads.",
- "GMP_Info.kpropellant_Ba": "Ba, the combustion coefficient, is the measured liveliness of the powder at ignition (start of burn-up function part 1).",
+ "GMP_Info.kpropellant_Ba": "Ba, the combustion coefficient, is the measured liveliness of the powder at ignition (start of burn-up function part 1). Its unit is 1/(s·at): a rate per second for each technical atmosphere of pressure (1 at = 1 kgf/cm2 = 0.980665 bar).",
  "GMP_Info.kpropellant_Qex": "The heat of explosion per mass (Qex) is the total energy the powder holds, measured with a calorimeter.",
  "GMP_Info.kpropellant_a0": "The burn progression factors (a0/a1) set whether the powder burns faster (progressive) or slower (degressive) as it burns away. This burn function models how the real powder burns.",
  "GMP_Info.kpropellant_a1": "The burn progression factors (a0/a1) set whether the powder burns faster (progressive) or slower (degressive) as it burns away. This burn function models how the real powder burns.",

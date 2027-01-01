@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.74 (2027-01-01)
+
+- Fixed: the unit of the **Combustion coefficient (Ba)** is now given. Ba is in 1/(s·at), where 1 at = 1 kgf/cm² = 0.980665 bar: not per bar, and not per standard atmosphere. Help (Propellant and charge, Calculation model) and Ba's Info text (all languages) say so; Kolbe's Ba uses the same unit. Results are unchanged. Reported by BNP1 (#53).
+
 ## 1.1.73 (2027-01-01)
 
 - Changed: with a **Primer Impulse Jump** that runs, the ladder tabs under Results show the load ratio over the case volume the jump runs to, as Gordon's Reloading Tool does (Charlie's 30-30 LEVERevolution load: 85.8 / 88.4 / 90.8 % in place of 93.4 / 96.0 / 98.7 %). The Load ratio in the Results text stays as loaded; pressure, velocity and warnings are unchanged. Asked for by Charlie.
