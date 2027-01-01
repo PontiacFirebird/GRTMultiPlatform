@@ -39,26 +39,84 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: fork-zip-release
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare release notes
+        id: notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+
+          api_status() {
+            curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1"
+          }
+
+          tag="v$VERSION"
+          status="$(api_status "releases/tags/$tag")"
+          if [ "$status" = 200 ]; then
+            echo "Release $tag already exists; skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$status" != 404 ]; then
+            echo "Failed to check release $tag (HTTP $status):" >&2
+            cat "$response" >&2
+            exit 1
+          fi
+
+          if git show-ref --verify --quiet "refs/tags/$tag" &&
+             [ "$(git rev-parse "refs/tags/$tag^{commit}")" != "$GITHUB_SHA" ]; then
+            echo "Tag $tag already points to a different commit." >&2
+            exit 1
+          fi
+
+          status="$(api_status "releases/latest")"
+          if [ "$status" = 200 ]; then
+            previous_tag="$(jq -er '.tag_name' "$response")"
+            git log --format='%B%n' "$previous_tag..$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.txt"
+          elif [ "$status" = 404 ]; then
+            git log --format='%B%n' "$GITHUB_SHA" > "$RUNNER_TEMP/release-notes.txt"
+          else
+            echo "Failed to find the latest release (HTTP $status):" >&2
+            cat "$response" >&2
+            exit 1
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
       - name: Download fork zips
+        if: steps.notes.outputs.publish == 'true'
         uses: actions/download-artifact@v4
         with:
           name: GRTMultiPlatform-fork-zips
           path: dist/grtmultiplatform
 
       - name: Create latest release
+        if: steps.notes.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           gh release create "v$VERSION" "dist/grtmultiplatform/$VERSION/"*.zip \
             --title "GRTMultiPlatform $VERSION" \
-            --generate-notes \
+            --notes-file "$RUNNER_TEMP/release-notes.txt" \
             --latest \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA"
