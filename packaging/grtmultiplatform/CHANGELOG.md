@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.75 (2027-01-01)
+
+- Added: the macOS zips have an **Unblock GRTMultiPlatform.command** script. Open Terminal, drag the script onto it and press Return: it clears the download block from that GRTMultiPlatform folder only (no password, no other macOS setting), so you no longer type the xattr command. README.txt keeps the typed command as a fallback. Suggested by MarcoB.
+
 ## 1.1.74 (2027-01-01)
 
 - Fixed: the unit of the **Combustion coefficient (Ba)** is now given. Ba is in 1/(s·at), where 1 at = 1 kgf/cm² = 0.980665 bar: not per bar, and not per standard atmosphere. Help (Propellant and charge, Calculation model) and Ba's Info text (all languages) say so; Kolbe's Ba uses the same unit. Results are unchanged. Reported by BNP1 (#53).

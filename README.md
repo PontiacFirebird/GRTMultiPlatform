@@ -53,15 +53,19 @@ The apps are not signed or notarised, so Windows and macOS warn the first time.
 
   1. Unzip it and put the `GRTMultiPlatform` folder where you want to keep it.
   2. Open **Terminal** (press Cmd+Space, type `Terminal`, press Return).
-  3. Type this, with a space at the end, and **don't press Return yet**:
+  3. Drag the file `Unblock GRTMultiPlatform.command` from that folder onto the Terminal window, then press Return.
+     Terminal says "Done: GRTMultiPlatform is unblocked." (Double-clicking that file doesn't work: macOS blocks it
+     too.)
+  4. Double-click `GRTMultiPlatform.app`.
+
+  Or by hand, in place of step 3: type this, with a space at the end, and **don't press Return yet**:
 
      ```
      xattr -dr com.apple.quarantine 
      ```
 
-  4. Drag the `GRTMultiPlatform` folder from Finder onto the Terminal window, then press Return. If it worked,
-     Terminal shows no message.
-  5. Double-click `GRTMultiPlatform.app`.
+  then drag the `GRTMultiPlatform` folder onto the Terminal window and press Return. If it worked, Terminal shows no
+  message.
 
   This tells macOS that you trust this download; it doesn't change any other macOS setting. If you skip it, macOS may
   say that it can't check the app or that the app is damaged. If you see that message, choose Cancel or Done, not Move
